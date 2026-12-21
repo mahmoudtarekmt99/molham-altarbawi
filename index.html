@@ -661,7 +661,22 @@ footer img{width:120px;height:64px;object-fit:cover;object-position:center 32%;b
   </section>
 
   <!-- MEETING -->
-  <section class="view" id="view-meeting">
+  
+<section class="view" id="view-drive"><div class="card"><h2>📁 ملفات الملهم في درايف</h2><p>أيقونة لكل ملف — تفتح مجلده في درايف (خاص، بإذن دخول).</p><div class="grid">
+<a href="https://drive.google.com/drive/folders/1qH-RGYWRJdmlq2Tg3Mgbol9RCac4hhFm" target="_blank">🗂️ الملهم التربوي — الرئيسي</a>
+<a href="https://drive.google.com/drive/folders/1MIO_QYKqns5t2uFl6QcilgSGk8Nn4Qwm" target="_blank">🗓️ متابعة الطلاب الأسبوعية</a>
+<a href="https://drive.google.com/drive/folders/1IAMRrENYGZTOuZQRkR2-eXW_4RdWYifm" target="_blank">👤 السيرة الذاتية للملهم</a>
+<a href="https://drive.google.com/drive/folders/1gkt_BszecBOssc5f0nRP-FnBwy7yDTQs" target="_blank">✉️ خطاب ترشيح ملهم</a>
+<a href="https://drive.google.com/drive/folders/1S5gWd_CC5L6ByTSzqNsSnFRojvA7acfu" target="_blank">📸 الشواهد (صور-فيديو)</a>
+<a href="https://drive.google.com/drive/folders/1sj9htxVwfcl29n-3TNFr4eNZsU-TLe96" target="_blank">✅ خطابات موافقة الطلاب</a>
+<a href="https://drive.google.com/drive/folders/1g3lFcbqMR2IRKw8_0ESS_9rpbISkHzvd" target="_blank">📋 بيانات الطلاب</a>
+<button onclick="go('students')">📚 كتب الطلاب</button>
+<button onclick="go('committee')">🗂️ ملف اللجنة ١-٨</button>
+<button onclick="go('competitions')">🏆 المسابقات والتكريم</button>
+<button onclick="go('gallery')">🖼️ معرض الشواهد</button>
+<button onclick="go('parents')">💬 آراء أولياء الأمور</button>
+</div></div></section>
+<section class="view" id="view-meeting">
     <h2>🤝 لقاء الملهم الثاني</h2>
     <p class="sub">موعدنا <b>الخميس ٢٤ ديسمبر ٢٠٢٦</b> بإذن الله — نعرض فيه مبادرتنا وشواهدنا وأبطالنا بكل فخر.</p>
     <div class="banner" style="background:linear-gradient(145deg,#92400e,#f5821f)">
@@ -677,6 +692,27 @@ footer img{width:120px;height:64px;object-fit:cover;object-position:center 32%;b
     </div>
     <div class="privacy">🔒 تذكير: الملفات الرسمية تُسلَّم من درايف المعلم الخاص، ولا تُعرض بيانات أولياء الأمور في هذا التطبيق. صور الطلاب في معرض الشواهد بموافقة ولي الأمر ضمن خطابات الموافقة.</div>
   </section>
+
+<section id="view-committee" class="view"><div class="card"><h2>🗂️ ملف اللجنة — مرقّم ١ إلى ٨</h2>
+<p>نفس ترتيب أقوى الملفات، لكن تفاعلي: كل بند يفتح قسمه في التطبيق.</p>
+<div class="grid">
+<button onclick="go('meeting')">١ 🏫 رؤية ورسالة المدرسة</button>
+<button onclick="go('initiative')">٢ 🌟 ملهم لكل طالب أدرّسه</button>
+<button onclick="go('meeting')">٣ 🎯 رؤية ورسالة المعلم</button>
+<button onclick="go('students')">٤ 📋 استمارة بيانات الطلاب</button>
+<button onclick="go('gallery')">٥ ✉️ موافقات أولياء الأمور وخطابات الترشيح</button>
+<button onclick="go('students')">٦ 📖 كتيب الطالب — كتاب لكل بطل باسمه</button>
+<button onclick="go('competitions')">٧ 🏆 المبادرات والأنشطة والمسابقات</button>
+<button onclick="go('parents')">٨ 💬 رسائل وآراء أولياء الأمور</button>
+</div><p>✅ السيرة الذاتية وخطاب ترشيح المعلم محفوظة خاصة في درايف، لا تُعرض علنًا.</p></div></section>
+
+<section id="view-competitions" class="view"><div class="card"><h2>🏆 المسابقات والمشاركات والتكريم</h2>
+<p>سجل مشاركات أبطالنا الداخلية والخارجية — اضغط أي مسابقة لتسجيل مشارك ونتيجته على هذا الجهاز.</p>
+<div id="compList"></div>
+<h3>🎤 الإذاعة والبودكاست والإلقاء</h3><p>إذاعة مدرسية • بودكاست الملهم • فرسان إتقان للإلقاء والخطابة • يوم اللغة العربية • يوم المعلم • اليوم الوطني • يوم المدير العالمي • اليوم العالمي للفضاء • فريق الكشافة • التعلم عن بعد «من عيوننا نرى إتقان».</p>
+<h3>🎨 موهبتي</h3><p>لكل بطل صفحة موهبة في كتابه: رسم، إلقاء، رياضة، برمجة، خطابة… صوّرها وارفعها في الشواهد.</p>
+<h3>🏅 التكريم والشهادات</h3><p>بطل الأسبوع • تكريم المتفوقين في الحصص عن بعد • شهادات فوز وشكر • Itqan Award لكل بطل مشارك.</p>
+</div></section>
 </main>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="صورة مكبرة من معرض الشواهد">
@@ -746,7 +782,7 @@ function levelPill(l){ return '<span class="pill'+(l==="متميز"||l==="متف
 var SECTIONS=[
   ["home","🏠 الرئيسية"],["students","📚 كتب الطلاب"],["materials","📚 المواد"],
   ["weekly","🗓️ المتابعة"],["quiz","❓ الأسئلة"],["games","🎮 الألعاب"],["grades","📝 الدرجات"],
-  ["points","⭐ النقاط"],["attendance","✅ الحضور"],["initiative","💡 المبادرات"],["gallery","📸 الشواهد"],["parents","💬 آراء أولياء الأمور"],["meeting","🤝 اللقاء"]
+  ["points","⭐ النقاط"],["attendance","✅ الحضور"],["initiative","💡 المبادرات"],["gallery","📸 الشواهد"],["parents","💬 آراء أولياء الأمور"],["committee","🗂️ ملف اللجنة"],["competitions","🏆 المسابقات"],["drive","📁 ملفات درايف"],["meeting","🤝 اللقاء"]
 ];
 var TILES=[
   ["students","📚","كتب الطلاب","كتاب لكل بطل باسمه — افتحه واملأه","t-green"],
@@ -759,7 +795,7 @@ var TILES=[
   ["initiative","💡","المبادرات","بطل الكلمات، مدينة الأبطال، التكريم ورسالة ولي الأمر","t-deep"],
   ["gallery","📸","معرض الشواهد","صور الأنشطة والمسابقات والتكريم — اضغط للتكبير","t-orange"],
   ["games","🎮","الألعاب","ذاكرة وصح/خطأ وترتيب حروف — واكسب نقاطًا","t-plum"],
-  ["parents","💬","آراء أولياء الأمور","شاركنا رأيك وتقييمك بالنجوم","t-rose"]
+  ["committee","🗂️","ملف اللجنة ١-٨","كل متطلبات اللقاء مرقمة وتفاعلية","t-deep"],["competitions","🏆","المسابقات والتكريم","مشاركات، إذاعة، موهبتي وشهادات","t-gold"],["drive","📁","ملفات درايف","أيقونة لكل مجلد في ملف الملهم","t-deep"],["parents","💬","آراء أولياء الأمور","شاركنا رأيك وتقييمك بالنجوم","t-rose"]
 ];
 var currentStudent=null;
 function go(view){
@@ -1534,6 +1570,12 @@ if(_bm && byId(_bm[1])){ openStudent(_bm[1]); } else { go("home"); }
     navigator.serviceWorker.register('/molham-altarbawi/sw.js',{scope:'/molham-altarbawi/'}).catch(function(){});
   }
 })();
+
+const COMPS=["Itqan Word League","بيبراس موهبة","المعرفة الإحصائية","فرسان إتقان للإلقاء والخطابة","بنك إتقان المعرفي","مسابقة إتقان للرسم","رحلتي في إتقان","مبادرة بدار"];
+function renderComps(){const el=document.getElementById('compList');if(!el)return;const data=JSON.parse(localStorage.getItem('molhamComps')||'{}');
+el.innerHTML=COMPS.map(c=>`<div class="row"><b>${c}</b> <span>${data[c]||'—'}</span> <button onclick="logComp('${c}')">سجّل مشاركة</button></div>`).join('');}
+function logComp(c){const v=prompt('اسم الطالب والنتيجة في '+c);if(!v)return;const d=JSON.parse(localStorage.getItem('molhamComps')||'{}');d[c]=v;localStorage.setItem('molhamComps',JSON.stringify(d));renderComps();}
+renderComps();
 </script>
 </body>
 </html>
