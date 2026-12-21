@@ -9,7 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="الملهم التربوي">
-<link rel="manifest" href="./manifest.json?v=3">
+<link rel="manifest" href="/molham-altarbawi/manifest.json">
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/molham-altarbawi/sw.js",{scope:"/molham-altarbawi/"}).catch(function(e){console.warn(e)})}</script>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>الملهم التربوي — أ. محمود طارق</title>
@@ -1443,10 +1444,10 @@ go("home");
   window.addEventListener('appinstalled',function(){btn.style.display='none';});
   btn.addEventListener('click',function(){
     if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});}
-    else{alert('افتح الرابط في متصفح كروم، واضغط ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');}
+    else{alert('التثبيت لا يعمل داخل واتساب. انسخ الرابط وافتحه في تطبيق كروم نفسه، ثم اضغط ⋮ واختر «تثبيت التطبيق».');}
   });
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js?v=3',{scope:'./'}).catch(function(){});
+    navigator.serviceWorker.register('/molham-altarbawi/sw.js',{scope:'/molham-altarbawi/'}).catch(function(){});
   }
 })();
 </script>
