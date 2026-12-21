@@ -342,6 +342,24 @@ footer img{width:120px;height:64px;object-fit:cover;object-position:center 32%;b
 .moodrow{display:flex;gap:8px;flex-wrap:wrap}.moodrow button{font-size:30px;border:2px solid #e0c48f;background:#fff;border-radius:16px;padding:8px 14px}
 .moodrow button.sel{border-color:#f5821f;background:#fff1de}
 .savednote{color:#2e7d4f;font-weight:800;font-size:14px}
+
+/* v7 dream jobs + smart word city */
+.dream-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.dream-card{border:0;border-radius:24px;padding:0;overflow:hidden;text-align:center;color:#fff;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.28);font-family:inherit}
+.dream-scene{padding:24px 14px 8px;background:radial-gradient(circle at 50% 18%,rgba(255,255,255,.55),transparent 34%),linear-gradient(160deg,var(--dc1),var(--dc2))}
+.dream-figure{font-size:92px;line-height:1.15;filter:drop-shadow(0 10px 10px rgba(0,0,0,.3))}
+.dream-tools{font-size:34px;letter-spacing:8px}
+.dream-body{background:rgba(8,15,35,.92);padding:16px}
+.dream-body h3{margin:0 0 6px;font-size:23px}.dream-body p{margin:4px 0;opacity:.92}
+.jobpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:14px 0}
+.jobpick button{border:2px solid #f5821f;background:#fff7ed;border-radius:16px;padding:12px 6px;font-family:inherit;font-weight:800;cursor:pointer;font-size:16px}
+.jobpick button.sel{background:#f5821f;color:#fff}.jobpick span{display:block;font-size:38px}
+.city-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.district{background:linear-gradient(155deg,#16223f,#273b73);color:#fff;border-radius:20px;padding:18px;border:1px solid rgba(255,255,255,.18)}
+.district .ic{font-size:52px}.district h3{margin:8px 0}.district p{line-height:1.8}
+.district label{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);padding:9px;border-radius:12px;cursor:pointer}
+.city-hero{text-align:center;background:linear-gradient(150deg,#0b1530,#7c2d12 65%,#f5821f);color:#fff;border-radius:26px;padding:28px 18px;margin-bottom:18px}
+.city-hero .skyline{font-size:58px;letter-spacing:4px;line-height:1.3}
 </style>
 </head>
 <body>
@@ -407,6 +425,44 @@ footer img{width:120px;height:64px;object-fit:cover;object-position:center 32%;b
   <section class="view" id="view-student">
     <button class="btn soft backbtn" onclick="go('students')">⬅ رجوع لرف الكتب</button>
     <div id="studentPage"></div>
+  </section>
+
+
+  <!-- v7 DREAM JOBS -->
+  <section class="view" id="view-dreams">
+    <h2>🚀 وظيفة أحلامي</h2>
+    <p class="sub">كل بطل في صورة وظيفة أحلامه 👨‍🚀👩‍⚕️ اضغط بطاقة الطالب، اختر وظيفته من داخل كتابه، وستظهر صورته بزيّها وأدواتها هنا وفي كتابه. الاختيار يُحفظ على هذا الجهاز ويمكن تغييره في أي وقت.</p>
+    <div class="dream-grid" id="dreamGrid"></div>
+    <div class="privacy">🌟 لا نُسند وظيفة لأي طالب من عندنا؛ الطالب نفسه يختار حلمه أو يكتبه، والمعلم يراجع الاختيار معه.</div>
+  </section>
+
+  <!-- v7 SMART WORD CITY -->
+  <section class="view" id="view-smartcity">
+    <div class="city-hero"><div class="skyline">🏫🏥✈️🏙️🌳🚀</div>
+      <h2>🏙️ مدينة الكلمات الذكية</h2>
+      <p><b>مشروع معرض «عقول مبدعة»</b> — مدينة يبنيها أبطال رابع أ بأيديهم، وكل حيّ فيها يفتح بكلمات إنجليزية وتحدٍّ ذكي.</p>
+    </div>
+    <div class="card"><h3>💡 الفكرة في جملة</h3>
+      <p>مجسّم مدينة من الكرتون والخامات المعاد تدويرها، مقسّم إلى أحياء (مدرسة، مستشفى، مطار، سوق، حديقة، محطة فضاء). كل طالب مسؤول عن مبنى أو حيّ يرتبط بوظيفة أحلامه، يلصق عليه كلماته الإنجليزية ورمز QR لصوته أو لعبته، ويقدّم ركنه بالإنجليزية في جمل بسيطة. الزائر يجمع «مفاتيح الكلمات» من كل حيّ حتى يفتح بوابة المدينة 🏆</p>
+      <div class="steps">
+        <div class="step"><b>١) اختر حيّك ووظيفتك 🚀</b>من قسم «وظيفة أحلامي»: الطبيب للمستشفى، الطيار للمطار، المهندس للجسر، المعلم للمدرسة…</div>
+        <div class="step"><b>٢) اجمع كلمات الحي 🔤</b>٨–١٠ كلمات إنجليزية بالصورة والمعنى، تُكتب على بطاقات حول المبنى.</div>
+        <div class="step"><b>٣) ابنِ المجسّم 🏗️</b>كرتون، أغطية، أعواد، ألوان وإضاءة LED بسيطة — خامات آمنة ومعاد تدويرها.</div>
+        <div class="step"><b>٤) أضف الذكاء 📱</b>رمز QR على كل مبنى يفتح صوت الطالب ينطق الكلمات أو لعبة Kahoot قصيرة.</div>
+        <div class="step"><b>٥) قدّم بالإنجليزية 🎤</b>“Hello! I am … I want to be a … This is my …” في ٣٠–٦٠ ثانية بثقة.</div>
+        <div class="step"><b>٦) افتح بوابة المدينة 🗝️</b>الزائر يجيب سؤالًا من كل حيّ ويجمع المفاتيح، ومن يكملها يحصل على لقب «حارس مدينة الكلمات».</div>
+      </div>
+    </div>
+    <h3 class="font-h" style="font-size:24px;margin:22px 0 12px">🏘️ أحياء المدينة — علّم على ما اكتمل</h3>
+    <div class="city-grid" id="districtGrid"></div>
+    <div class="card"><h3>🧰 الخامات والسلامة</h3>
+      <p>قاعدة كرتون كبيرة أو فوم، علب وأغطية نظيفة، ورق ملون، أعواد خشبية، صمغ، مقص بإشراف المعلم، إضاءة LED ببطارية، بطاقات كلمات، وطباعة رموز QR. لا كهرباء مكشوفة ولا أدوات حادة بأيدي الطلاب.</p>
+      <h3>🏆 معايير التحكيم (١٠٠ نقطة)</h3>
+      <p>الإبداع والفكرة ٢٥ • الكلمات الإنجليزية ونطقها ٢٥ • جودة المجسّم والخامات المعاد تدويرها ٢٠ • العرض والثقة ٢٠ • العمل الجماعي ١٠.</p>
+      <h3>🗓️ خطة تنفيذ سريعة</h3>
+      <p>يوم ١: اختيار الأحياء والوظائف والكلمات. يوم ٢–٣: البناء والتلوين. يوم ٤: بطاقات الكلمات وQR والتدرب على العرض. يوم ٥: تجميع المدينة وبروفة الزوار والمفاتيح.</p>
+      <button class="btn gold block" onclick="go('dreams')">🚀 اختر وظيفة أحلامك وحيّك في المدينة</button>
+    </div>
   </section>
 
   <!-- MATERIALS -->
@@ -759,7 +815,7 @@ try {
   var saved = localStorage.getItem(KEY);
   state = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(SEED));
   if (!state.students || !state.students.length) state = JSON.parse(JSON.stringify(SEED));
-  if (!Array.isArray(state.opinions)) state.opinions = []; if (!state.books || typeof state.books!=="object") state.books = {};
+  if (!Array.isArray(state.opinions)) state.opinions = []; if(!state.city||typeof state.city!=="object") state.city={}; if (!state.books || typeof state.books!=="object") state.books = {};
 } catch(e){ state = JSON.parse(JSON.stringify(SEED)); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 save();
@@ -780,12 +836,14 @@ function levelPill(l){ return '<span class="pill'+(l==="متميز"||l==="متف
 
 /* ---------- Navigation ---------- */
 var SECTIONS=[
-  ["home","🏠 الرئيسية"],["students","📚 كتب الطلاب"],["materials","📚 المواد"],
+  ["home","🏠 الرئيسية"],["students","📚 كتب الطلاب"],["dreams","🚀 وظيفة أحلامي"],["smartcity","🏙️ مدينة الكلمات"],["materials","📚 المواد"],
   ["weekly","🗓️ المتابعة"],["quiz","❓ الأسئلة"],["games","🎮 الألعاب"],["grades","📝 الدرجات"],
   ["points","⭐ النقاط"],["attendance","✅ الحضور"],["initiative","💡 المبادرات"],["gallery","📸 الشواهد"],["parents","💬 آراء أولياء الأمور"],["committee","🗂️ ملف اللجنة"],["competitions","🏆 المسابقات"],["drive","📁 ملفات درايف"],["meeting","🤝 اللقاء"]
 ];
 var TILES=[
   ["students","📚","كتب الطلاب","كتاب لكل بطل باسمه — افتحه واملأه","t-green"],
+  ["dreams","🚀","وظيفة أحلامي","كل بطل في صورة حلمه — اختر وغيّر في أي وقت","t-gold"],
+  ["smartcity","🏙️","مدينة الكلمات الذكية","مشروع عقول مبدعة: أحياء، كلمات، QR وعرض بالإنجليزية","t-deep"],
   ["materials","📚","المواد والروابط","منصاتنا وألعابنا","t-blue"],
   ["weekly","🗓️","المتابعة الأسبوعية","تقييم وهدف كل أسبوع","t-teal"],
   ["quiz","❓","الأسئلة","لعبة بطل الكلمات","t-plum"],
@@ -805,7 +863,7 @@ function go(view){
   var bs=document.querySelectorAll("#nav button");
   for(var j=0;j<bs.length;j++) bs[j].classList.toggle("active", bs[j].dataset.view===view ||
     (view==="student" && bs[j].dataset.view==="students") ||
-    (view==="subject" && bs[j].dataset.view==="materials"));
+    (view==="subject" && bs[j].dataset.view==="materials") || (view==="student" && bs[j].dataset.view==="dreams" && false));
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function buildNav(){
@@ -972,8 +1030,58 @@ function bookPagesHtml(s){
     '<label>إنجاز جديد</label><input type="text" id="baAch" placeholder="مثال: فزت في لعبة Kahoot">'+
     '<button class="btn block" onclick="addEntry(\'achievements\')">➕ سجّل إنجازي</button>'+
     '<label>💌 رسالتي لمعلمي أ. محمود طارق</label><textarea placeholder="اكتب ما تريد قوله لمعلمك…" oninput="bookField(\'message\',this.value)">'+esc(b.message)+'</textarea></div>';
-  return h;
+  return dreamJobHtml(s)+h;
 }
+
+
+/* ---------- v7: dream job visual + smart word city ---------- */
+var JOBS=[
+ {id:"doctor",ar:"طبيب",en:"Doctor",fig:"👨‍⚕️",tools:"🩺💉🏥",c1:"#0ea5e9",c2:"#14532d",place:"حي المستشفى",sentence:"I want to be a doctor. I help sick people."},
+ {id:"pilot",ar:"طيار",en:"Pilot",fig:"👨‍✈️",tools:"✈️🧭☁️",c1:"#2563eb",c2:"#0f172a",place:"حي المطار",sentence:"I want to be a pilot. I fly a plane."},
+ {id:"engineer",ar:"مهندس",en:"Engineer",fig:"👷",tools:"🏗️📐🔩",c1:"#f59e0b",c2:"#7c2d12",place:"حي الجسور والمباني",sentence:"I want to be an engineer. I build bridges."},
+ {id:"teacher",ar:"معلم",en:"Teacher",fig:"👨‍🏫",tools:"📚✏️🏫",c1:"#f5821f",c2:"#581c87",place:"حي المدرسة",sentence:"I want to be a teacher. I teach children."},
+ {id:"astronaut",ar:"رائد فضاء",en:"Astronaut",fig:"👨‍🚀",tools:"🚀🌙⭐",c1:"#312e81",c2:"#020617",place:"محطة الفضاء",sentence:"I want to be an astronaut. I travel to space."},
+ {id:"scientist",ar:"عالِم",en:"Scientist",fig:"👨‍🔬",tools:"🔬🧪💡",c1:"#059669",c2:"#134e4a",place:"حي المختبر",sentence:"I want to be a scientist. I do experiments."},
+ {id:"programmer",ar:"مبرمج",en:"Programmer",fig:"👨‍💻",tools:"💻🤖🎮",c1:"#7c3aed",c2:"#111827",place:"حي التقنية",sentence:"I want to be a programmer. I make games."},
+ {id:"artist",ar:"فنان",en:"Artist",fig:"👨‍🎨",tools:"🎨🖌️🌈",c1:"#db2777",c2:"#7c2d12",place:"حي الفنون",sentence:"I want to be an artist. I paint pictures."},
+ {id:"footballer",ar:"لاعب كرة",en:"Footballer",fig:"⚽",tools:"🏟️🥅🏆",c1:"#16a34a",c2:"#14532d",place:"حي الملعب",sentence:"I want to be a footballer. I play football."},
+ {id:"firefighter",ar:"رجل إطفاء",en:"Firefighter",fig:"👨‍🚒",tools:"🚒💦🔥",c1:"#dc2626",c2:"#7f1d1d",place:"حي الإطفاء",sentence:"I want to be a firefighter. I save people."},
+ {id:"chef",ar:"طبّاخ",en:"Chef",fig:"👨‍🍳",tools:"🍳🥗🍰",c1:"#ea580c",c2:"#713f12",place:"حي السوق والمطعم",sentence:"I want to be a chef. I cook healthy food."},
+ {id:"farmer",ar:"مزارع",en:"Farmer",fig:"👨‍🌾",tools:"🌱🚜🌻",c1:"#65a30d",c2:"#365314",place:"حي الحديقة والمزرعة",sentence:"I want to be a farmer. I grow plants."}
+];
+function jobOf(s){ var b=bookOf(s.id); for(var i=0;i<JOBS.length;i++) if(JOBS[i].id===b.dreamJob) return JOBS[i]; return null; }
+function setDreamJob(id){ bookOf(currentStudent).dreamJob=id; var j=null; JOBS.forEach(function(x){if(x.id===id)j=x;});
+ if(j) bookOf(currentStudent).dream=j.ar+" — "+j.en; save(); renderStudentPage(); renderDreams(); toast("🚀 صار حلمك واضحًا يا بطل: <b>"+esc(j?j.ar:"")+"</b>"); }
+function dreamCardHtml(s){
+ var j=jobOf(s), b=bookOf(s.id);
+ var fig=j?j.fig:"🦸", tools=j?j.tools:"❓⭐🚀", title=j?(j.ar+" — "+j.en):"اختر وظيفة أحلامك", place=j?j.place:"حيّك في مدينة الكلمات بانتظارك";
+ var c1=j?j.c1:"#f5821f", c2=j?j.c2:"#16223f";
+ return '<button class="dream-card" style="--dc1:'+c1+';--dc2:'+c2+'" onclick="openStudent(\''+s.id+'\')">'+
+ '<div class="dream-scene"><div class="dream-figure">'+fig+'</div><div class="dream-tools">'+tools+'</div></div>'+
+ '<div class="dream-body"><h3>'+esc(s.name)+'</h3><p><b>'+esc(title)+'</b></p><p>🏙️ '+esc(place)+'</p>'+
+ (j?'<p dir="ltr" style="font-weight:700">“'+esc(j.sentence)+'”</p>':'<p>اضغط واختر حلمك من كتابك ✏️</p>')+
+ '<p>'+esc(s.cls)+' • '+esc(s.level)+' • ⭐ '+ar(s.points)+'</p></div></button>';
+}
+function renderDreams(){ var el=document.getElementById("dreamGrid"); if(el) el.innerHTML=state.students.map(dreamCardHtml).join(""); }
+function dreamJobHtml(s){
+ var j=jobOf(s);
+ var h='<div class="bookpage"><h3>🚀 صفحة: وظيفة أحلامي</h3><p>اختر الوظيفة التي تحلم بها، وستظهر في صورتك هنا وفي قسم «وظيفة أحلامي»، وسيكون حيّك في مدينة الكلمات الذكية مرتبطًا بها.</p>';
+ if(j) h+='<div style="max-width:420px;margin:12px auto">'+dreamCardHtml(s)+'</div>';
+ h+='<div class="jobpick">'+JOBS.map(function(x){return '<button class="'+(j&&j.id===x.id?"sel":"")+'" onclick="setDreamJob(\''+x.id+'\')"><span>'+x.fig+'</span>'+x.ar+'<br><small>'+x.en+'</small></button>';}).join("")+'</div>';
+ h+='<p class="hint">حلمك غير موجود؟ اكتبه في خانة «حلمي عندما أكبر» بالأسفل وقل لمعلمك ليضيف صورته.</p></div>';
+ return h;
+}
+var DISTRICTS=[
+ ["school","🏫","حي المدرسة","school, teacher, book, classroom, library, playground","المعلم والمدير"],
+ ["hospital","🏥","حي المستشفى","doctor, nurse, hospital, medicine, healthy, ambulance","الطبيب والممرض"],
+ ["airport","✈️","حي المطار","pilot, plane, airport, ticket, travel, sky","الطيار والمهندس"],
+ ["market","🛒","حي السوق والمطعم","market, chef, food, healthy, shop, money","الطبّاخ والتاجر"],
+ ["park","🌳","حي الحديقة والمزرعة","tree, flower, seed, water, farmer, clean","المزارع وحارس البيئة"],
+ ["space","🚀","محطة الفضاء والتقنية","astronaut, rocket, planet, computer, robot, game","رائد الفضاء والمبرمج"]
+];
+function toggleDistrict(id,checked){ if(!state.city)state.city={}; state.city[id]=checked; save(); toast(checked?"🏙️ اكتمل حيّ في مدينة الكلمات!":"تم إلغاء علامة الحي"); }
+function renderCity(){ var el=document.getElementById("districtGrid"); if(!el)return; if(!state.city)state.city={};
+ el.innerHTML=DISTRICTS.map(function(d){return '<div class="district"><div class="ic">'+d[1]+'</div><h3>'+d[2]+'</h3><p dir="ltr" style="text-align:left"><b>Words:</b> '+d[3]+'</p><p>👨‍🚀 أبطال الحي: '+d[4]+'</p><p>📱 على المبنى: بطاقات كلمات + رمز QR لصوت الطالب أو لعبته.</p><label><input type="checkbox" '+(state.city[d[0]]?"checked":"")+' onchange="toggleDistrict(\''+d[0]+'\',this.checked)"> اكتمل هذا الحي ✅</label></div>';}).join(""); }
 
 /* ---------- Materials ---------- */
 var MATERIALS=[
@@ -1543,7 +1651,7 @@ function renderOpinions(){
 }
 
 /* ---------- Init ---------- */
-function refreshAll(){ renderStudents(); fillSelects(); renderBoard(); renderAttendance(); }
+function refreshAll(){ renderStudents(); renderDreams(); renderCity(); fillSelects(); renderBoard(); renderAttendance(); }
 buildNav(); renderMaterials(); renderRates(); renderGradeStars(); renderChecklist(); renderGallery(); renderSubjects(); startMemory();
 renderOpinionStars(); renderOpinions();
 document.getElementById("search").addEventListener("input", renderStudents);
