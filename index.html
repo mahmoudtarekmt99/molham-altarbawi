@@ -415,6 +415,28 @@ select,input[type=file]{width:100%;padding:12px;border-radius:12px;border:2px so
 .op-filter button{border:2px solid #fdba74;background:#fff7ed;color:#7c2d12;border-radius:999px;padding:10px 18px;font-weight:900;cursor:pointer}
 .op-filter button.active{background:linear-gradient(90deg,#ea580c,#f5821f);color:#fff;border-color:#ea580c}
 .opinion-card .oc-cat{display:inline-block;background:#ffedd5;color:#c2410c;border-radius:999px;padding:3px 12px;font-weight:900;font-size:14px;margin-bottom:8px}
+
+/* ===== v16 ===== */
+.v16grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.v16item{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.v16item img{max-width:100%;border-radius:12px}
+.v16big{font-size:clamp(26px,6vw,44px);font-weight:900;text-align:center;padding:22px;background:linear-gradient(145deg,#2b1d0f,#16223f);border:2px dashed var(--gold);border-radius:20px;margin:12px 0}
+.v16bar{height:22px;background:var(--soft);border:2px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0}
+.v16bar i{display:block;height:100%;background:linear-gradient(90deg,#c75b06,#ffb25e);transition:width .5s}
+.v16row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;margin:8px 0;background:var(--soft);border:1.5px solid var(--line);border-radius:14px}
+.v16wheel{width:min(300px,80vw);height:min(300px,80vw);margin:14px auto;border-radius:50%;border:8px solid var(--gold);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:22px;padding:26px;background:conic-gradient(#f5821f 0 45deg,#1e2a52 45deg 90deg,#22a06b 90deg 135deg,#9333ea 135deg 180deg,#dc2626 180deg 225deg,#0ea5e9 225deg 270deg,#eab308 270deg 315deg,#ec4899 315deg 360deg);color:#fff;text-shadow:0 2px 8px #000;transition:transform 2.4s cubic-bezier(.15,.9,.25,1)}
+.v16house{font-size:44px;line-height:1.2}
+.v16chat{display:flex;flex-direction:column;gap:8px;max-height:380px;overflow:auto;padding:6px}
+.v16msg{max-width:85%;padding:10px 14px;border-radius:16px;background:var(--soft);border:1.5px solid var(--line)}
+.v16msg.me{align-self:flex-start;background:#3a2408;border-color:var(--gold)}
+.v16msg.bot{align-self:flex-end}
+.v16cert{background:linear-gradient(160deg,#fff8ec,#ffe9c9);color:#3a2408;border:6px double #c75b06;border-radius:22px;padding:34px 24px;text-align:center}
+.v16cert h3{font-size:30px;color:#c75b06;margin:6px 0}
+.v16cert .nm{font-size:clamp(28px,6vw,42px);font-weight:900;color:#1e2a52;margin:12px 0}
+.v16print{font-size:52px}
+.v16check{display:flex;gap:10px;align-items:center;padding:10px 12px;margin:8px 0;background:var(--soft);border:1.5px solid var(--line);border-radius:14px}
+.v16check input{width:26px;height:26px;flex:0 0 auto}
+@media print{body.print-cert #view-magazine{display:none!important}body.print-cert #view-certificate,body.print-cert #view-certificate *{visibility:visible}body.print-cert #view-certificate{position:absolute;inset:0;display:block!important}}
 </style>
 </head>
 <body>
@@ -1065,6 +1087,83 @@ select,input[type=file]{width:100%;padding:12px;border-radius:12px;border:2px so
 
 <section class="view" id="view-letter"><h2>💌 رسالة من البطل لنفسه</h2><p class="sub">اكتب هدفك اليوم، وتُقفل الرسالة حتى التاريخ الذي يحدده المعلم، ثم تُفتح لتقارن بنفسك.</p>
 <div class="card"><label>الطالب</label><select id="ltStudent" onchange="renderLetter()"></select><div id="letterBox"></div></div></section>
+
+<section class="view" id="view-starofday"><h2>⭐ نجم اليوم</h2><p class="sub">اختيار عشوائي لبطل يقدم كلمة اليوم أمام الفصل.</p>
+<div class="card"><label>كلمة اليوم (English)</label><input type="text" id="sodWord" placeholder="brave"><button class="btn gold block" onclick="pickStar()">🎲 اختر نجم اليوم</button><div id="sodResult"></div></div>
+<div class="card"><h3>سجل نجوم الأيام</h3><div id="sodLog"></div></div></section>
+
+<section class="view" id="view-wheel"><h2>🎡 عجلة الحظ</h2><p class="sub">دوّر العجلة: تحدي أو مكافأة للبطل المختار.</p>
+<div class="card"><label>البطل</label><select id="whStudent" class="v16stu"></select><div class="v16wheel" id="whWheel">🎡<br>دوّرني!</div><button class="btn gold block" onclick="spinWheel()">🎡 دوّر العجلة</button><div id="whResult"></div></div>
+<div class="card"><h3>آخر النتائج</h3><div id="whLog"></div></div></section>
+
+<section class="view" id="view-surprise"><h2>🎁 صندوق المفاجآت</h2><p class="sub">مكافأة سرية يضعها المعلم، تُفتح بعد إكمال المهمة.</p>
+<div class="card"><h3>إعداد المعلم</h3><label>المهمة</label><input type="text" id="sbMission" placeholder="مثال: اقرأ 5 كلمات بصوت عالٍ"><label>المكافأة السرية</label><input type="text" id="sbReward" placeholder="مثال: 15 نقطة + ملصق بطل"><button class="btn block" onclick="setSurprise()">🔒 اقفل الصندوق</button></div>
+<div class="card"><label>البطل الذي أكمل المهمة</label><select id="sbStudent" class="v16stu"></select><div id="sbBox"></div></div></section>
+
+<section class="view" id="view-classmap"><h2>🌟 خريطة إنجاز الفصل</h2><p class="sub">كل إنجاز جماعي يضيف نجمة على خريطة الفصل حتى الهدف.</p>
+<div class="card"><div id="cmProgress"></div><label>إنجاز جديد</label><input type="text" id="cmText" placeholder="مثال: كل الفصل قرأ كلمات الأسبوع"><label>هدف النجوم</label><input type="number" id="cmGoal" value="30"><button class="btn gold block" onclick="addClassStar()">⭐ أضف نجمة إنجاز</button></div>
+<div class="card"><h3>نجوم الفصل</h3><div id="cmLog"></div></div></section>
+
+<section class="view" id="view-challenge7"><h2>📅 تحدي ٧ أيام</h2><p class="sub">مهمة صغيرة كل يوم لمدة أسبوع، وتقدم كل بطل محفوظ.</p>
+<div class="card"><label>البطل</label><select id="c7Student" class="v16stu" onchange="renderChallenge7()"></select><div id="c7List"></div></div></section>
+
+<section class="view" id="view-secretword"><h2>🔑 كلمة السر</h2><p class="sub">كلمة الأسبوع: استخدمها في جملة إنجليزية واكسب النقاط.</p>
+<div class="card"><h3>إعداد المعلم</h3><label>كلمة السر (English)</label><input type="text" id="swWord" placeholder="adventure"><label>نقاط الاستخدام</label><input type="number" id="swPoints" value="10"><button class="btn block" onclick="setSecretWord()">🔑 فعّل كلمة السر</button><p id="swCurrent"></p></div>
+<div class="card"><label>البطل</label><select id="swStudent" class="v16stu"></select><label>جملتك بالإنجليزية</label><input type="text" id="swSentence" dir="ltr" placeholder="I love adventure."><button class="btn gold block" onclick="useSecretWord()">✔️ تحقق واكسب النقاط</button><div id="swLog"></div></div></section>
+
+<section class="view" id="view-herogallery"><h2>🖼️ معرض الأبطال</h2><p class="sub">أفضل أعمال الأبطال في معرض واحد.</p>
+<div class="card"><label>البطل</label><select id="hgStudent" class="v16stu"></select><label>عنوان العمل</label><input type="text" id="hgTitle" placeholder="مثال: رسم مدينة الكلمات"><label>صورة العمل (تُحفظ على الجهاز)</label><input type="file" id="hgPhoto" accept="image/*"><button class="btn gold block" onclick="addHeroWork()">🖼️ اعرض العمل</button></div>
+<div class="card"><div id="hgGrid" class="v16grid"></div></div></section>
+
+<section class="view" id="view-podcast"><h2>🎧 بودكاست الأبطال</h2><p class="sub">تسجيلات قصيرة يقدم فيها الأبطال كلمة أو قصة. التسجيلات على هذا الجهاز فقط.</p>
+<div class="card"><label>البطل</label><select id="pdStudent" class="v16stu" onchange="renderPodcast()"></select><label>عنوان الحلقة</label><input type="text" id="pdTitle" placeholder="مثال: كلمة اليوم: brave"><div id="pdSupport"></div>
+<button class="btn" id="pdRec" onclick="startPodcast()">🔴 سجّل الحلقة</button> <button class="btn soft" id="pdStop" onclick="stopPodcast()" disabled>⏹️ أوقف واحفظ</button><p class="hint" id="pdStatus"></p></div>
+<div class="card"><h3>حلقات البودكاست</h3><div id="pdList"></div></div></section>
+
+<section class="view" id="view-encourage"><h2>💬 رسائل تشجيع</h2><p class="sub">كل بطل يرسل رسالة تشجيع لزميله.</p>
+<div class="card"><label>من البطل</label><select id="enFrom" class="v16stu"></select><label>إلى الزميل</label><select id="enTo" class="v16stu"></select><label>رسالتك</label><input type="text" id="enText" placeholder="أنت بطل! واصل التقدم 💪"><button class="btn gold block" onclick="sendEncourage()">💌 أرسل التشجيع</button></div>
+<div class="card"><h3>حائط التشجيع</h3><div id="enWall"></div></div></section>
+
+<section class="view" id="view-certificate"><h2>🏅 شهادة بطل الأسبوع</h2><p class="sub">شهادة جاهزة للطباعة باسم البطل.</p>
+<div class="card noprint"><label>البطل</label><select id="ctStudent" class="v16stu" onchange="renderCertificate()"></select><label>الأسبوع/التاريخ</label><input type="text" id="ctWeek" placeholder="الأسبوع الأول — ديسمبر 2026" oninput="renderCertificate()"><label>سبب التكريم</label><input type="text" id="ctReason" placeholder="لتميزه في القراءة والمشاركة" oninput="renderCertificate()"></div>
+<div id="ctPage"></div><button class="btn gold block noprint" onclick="printCertificate()">🖨️ اطبع الشهادة</button></section>
+
+<section class="view" id="view-herocity"><h2>🏘️ مدينة الأبطال الافتراضية</h2><p class="sub">لكل بطل بيت في المدينة يكبر كلما زادت نقاطه.</p>
+<div class="card"><div id="hcGrid" class="v16grid"></div></div></section>
+
+<section class="view" id="view-robot"><h2>🤖 روبوت مُلهم</h2><p class="sub">مساعدك المشجع: اسأله عن كلمة، أو اطلب تحديًا أو تشجيعًا.</p>
+<div class="card"><div class="v16chat" id="rbChat"></div><label>رسالتك لروبوت مُلهم</label><input type="text" id="rbInput" placeholder="مثال: شجعني / أعطني تحديًا / ما معنى brave؟" onkeydown="if(event.key==='Enter')askRobot()"><button class="btn gold block" onclick="askRobot()">🤖 اسأل الروبوت</button>
+<p><button class="btn soft" onclick="robotQuick('شجعني')">💪 شجعني</button> <button class="btn soft" onclick="robotQuick('تحدي')">🎯 تحدي</button> <button class="btn soft" onclick="robotQuick('كلمة جديدة')">📚 كلمة جديدة</button></p></div></section>
+
+<section class="view" id="view-secretmission"><h2>🕵️ المهمة السرية</h2><p class="sub">مهمة مخفية لبطل واحد كل أسبوع — للمعلم فقط حتى يكشفها.</p>
+<div class="card"><label>المهمة (اتركها فارغة لاختيار عشوائي)</label><input type="text" id="smText" placeholder="مثال: علّم زميلًا كلمة جديدة دون أن تخبر أحدًا"><label>نقاط الإنجاز</label><input type="number" id="smPoints" value="15"><button class="btn gold block" onclick="assignSecretMission()">🎲 اختر البطل والمهمة سرًا</button><div id="smCurrent"></div></div>
+<div class="card"><h3>مهام سرية منجزة</h3><div id="smLog"></div></div></section>
+
+<section class="view" id="view-pointsshop"><h2>🛒 سوق النقاط</h2><p class="sub">بدّل نقاطك بمكافآت يحددها المعلم.</p>
+<div class="card"><label>البطل</label><select id="psStudent" class="v16stu" onchange="renderShop()"></select><div id="psBalance"></div><div id="psGrid" class="v16grid"></div></div>
+<div class="card"><h3>إضافة مكافأة (للمعلم)</h3><label>المكافأة</label><input type="text" id="psName" placeholder="مثال: اختيار لعبة الحصة"><label>ثمنها بالنقاط</label><input type="number" id="psCost" value="50"><button class="btn block" onclick="addReward()">➕ أضف للسوق</button><h3>عمليات الشراء</h3><div id="psLog"></div></div></section>
+
+<section class="view" id="view-worldtrip"><h2>🌍 رحلة حول العالم</h2><p class="sub">كل دولة كلمات إنجليزية جديدة — زورها واجمع أختام رحلتك.</p>
+<div class="card"><label>البطل المسافر</label><select id="wtStudent" class="v16stu" onchange="renderWorld()"></select><div id="wtGrid" class="v16grid"></div></div></section>
+
+<section class="view" id="view-theatre"><h2>🎭 مسرح الأبطال</h2><p class="sub">مشاهد تمثيلية قصيرة بالإنجليزية يؤديها الأبطال.</p>
+<div class="card"><div id="thScenes"></div></div>
+<div class="card"><h3>تسجيل عرض</h3><label>البطل</label><select id="thStudent" class="v16stu"></select><label>المشهد</label><select id="thScene"></select><label>ملاحظة المعلم</label><input type="text" id="thNote" placeholder="كيف كان الأداء؟"><button class="btn gold block" onclick="addPerformance()">🎭 سجّل العرض واكسب 10 نقاط</button><div id="thLog"></div></div></section>
+
+<section class="view" id="view-riddle"><h2>🧩 لغز الأسبوع</h2><p class="sub">حل اللغز الإنجليزي وافتح باب الكنز.</p>
+<div class="card"><h3>إعداد المعلم</h3><label>اللغز (English)</label><input type="text" id="rdQ" dir="ltr" placeholder="I have keys but no locks. What am I?"><label>الإجابة</label><input type="text" id="rdA" dir="ltr" placeholder="piano"><label>نقاط الحل</label><input type="number" id="rdPoints" value="15"><button class="btn block" onclick="setRiddle()">🧩 انشر اللغز</button></div>
+<div class="card"><div id="rdBox"></div><label>البطل</label><select id="rdStudent" class="v16stu"></select><label>إجابتك</label><input type="text" id="rdAnswer" dir="ltr" placeholder="Your answer"><button class="btn gold block" onclick="solveRiddle()">🔓 افتح باب الكنز</button><div id="rdLog"></div></div></section>
+
+<section class="view" id="view-noarabic"><h2>🗣️ يوم بلا عربي</h2><p class="sub">تحدي الكلام بالإنجليزية طول الحصة — كل جملة إنجليزية بنقطة في العداد.</p>
+<div class="card"><div id="naGrid"></div><button class="btn block" onclick="convertNoArabic()">⭐ حوّل العداد إلى نقاط وابدأ جلسة جديدة</button></div></section>
+
+<section class="view" id="view-storybook"><h2>📖 كتاب قصص الفصل</h2><p class="sub">كل بطل يكتب صفحة، ويصبح لدينا كتاب جماعي.</p>
+<div class="card"><label>البطل الكاتب</label><select id="sbkStudent" class="v16stu" onchange="renderStorybook()"></select><label>عنوان صفحتي</label><input type="text" id="sbkTitle" placeholder="مغامرة البطل الصغير"><label>قصتي</label><textarea id="sbkText" rows="4" placeholder="كان يا ما كان..."></textarea><button class="btn gold block" onclick="saveStoryPage()">📖 احفظ صفحتي في الكتاب</button></div>
+<div class="card"><h3>📚 صفحات الكتاب</h3><div id="sbkPages"></div></div></section>
+
+<section class="view" id="view-fingerprint"><h2>👆 بصمة البطل</h2><p class="sub">كل بطل يترك بصمة إنجازه على لوحة الفصل.</p>
+<div class="card"><label>البطل</label><select id="fpStudent" class="v16stu"></select><label>لون البصمة</label><select id="fpColor"><option value="🟠">🟠 برتقالي</option><option value="🔵">🔵 أزرق</option><option value="🟢">🟢 أخضر</option><option value="🟣">🟣 بنفسجي</option><option value="🔴">🔴 أحمر</option><option value="🟡">🟡 ذهبي</option></select><label>إنجازي</label><input type="text" id="fpText" placeholder="مثال: قرأت قصة كاملة بالإنجليزية"><button class="btn gold block" onclick="addFingerprint()">👆 اترك بصمتك</button></div>
+<div class="card"><h3>لوحة بصمات الأبطال</h3><div id="fpWall" class="v16grid"></div></div></section>
 </main>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="صورة مكبرة من معرض الشواهد">
@@ -1134,7 +1233,7 @@ function levelPill(l){ return '<span class="pill'+(l==="متميز"||l==="متف
 var SECTIONS=[
   ["home","🏠 الرئيسية"],["students","📚 كتب الطلاب"],["dreams","🚀 وظيفة أحلامي"],["smartcity","🏙️ مدينة الكلمات"],["materials","📚 المواد"],
   ["weekly","🗓️ المتابعة"],["quiz","❓ الأسئلة"],["games","🎮 الألعاب"],["grades","📝 الدرجات"],
-  ["points","⭐ النقاط"],["attendance","✅ الحضور"],["initiative","💡 المبادرات"],["gallery","📸 الشواهد"],["parents","💬 آراء أولياء الأمور"],["committee","🗂️ ملف اللجنة"],["competitions","🏆 المسابقات"],["roles","🎭 أدوار الطلاب"],["tasks","📩 طلبات المهام"],["teacher","🧑‍🏫 لوحة المعلم"],["development","📈 التطور وقياس الأثر"],["drive","📁 ملفات درايف"],["meeting","🤝 اللقاء"],["passport","🛂 جواز البطل"],["treasure","🗺️ خريطة الكنز"],["voice","🎙️ صوت البطل"],["family","👨‍👩‍👧 تحدي العائلة"],["honorseat","🪑 مقعد الشرف"],["ambassador","🌟 سفير الكلمات"],["careers","💼 يوم المهن"],["magazine","📰 مجلة الملهم"],["honorboard","🏆 لوحة الشرف"],["letter","💌 رسالة لنفسي"],["about","🌱 عن مُلهم"],["agreements","🤝 اتفاقات الفريق"],["camp","🏕️ أهداف المعسكر"],["cards","💌 بطاقات تحفيزية"],["occasions","🌙 مناسبات مُلهم"]
+  ["points","⭐ النقاط"],["attendance","✅ الحضور"],["initiative","💡 المبادرات"],["gallery","📸 الشواهد"],["parents","💬 آراء أولياء الأمور"],["committee","🗂️ ملف اللجنة"],["competitions","🏆 المسابقات"],["roles","🎭 أدوار الطلاب"],["tasks","📩 طلبات المهام"],["teacher","🧑‍🏫 لوحة المعلم"],["development","📈 التطور وقياس الأثر"],["drive","📁 ملفات درايف"],["meeting","🤝 اللقاء"],["passport","🛂 جواز البطل"],["treasure","🗺️ خريطة الكنز"],["voice","🎙️ صوت البطل"],["family","👨‍👩‍👧 تحدي العائلة"],["honorseat","🪑 مقعد الشرف"],["ambassador","🌟 سفير الكلمات"],["careers","💼 يوم المهن"],["magazine","📰 مجلة الملهم"],["honorboard","🏆 لوحة الشرف"],["letter","💌 رسالة لنفسي"],["about","🌱 عن مُلهم"],["agreements","🤝 اتفاقات الفريق"],["camp","🏕️ أهداف المعسكر"],["cards","💌 بطاقات تحفيزية"],["occasions","🌙 مناسبات مُلهم"],["starofday","⭐ نجم اليوم"],["wheel","🎡 عجلة الحظ"],["surprise","🎁 صندوق المفاجآت"],["classmap","🌟 خريطة إنجاز الفصل"],["challenge7","📅 تحدي ٧ أيام"],["secretword","🔑 كلمة السر"],["herogallery","🖼️ معرض الأبطال"],["podcast","🎧 بودكاست الأبطال"],["encourage","💬 رسائل تشجيع"],["certificate","🏅 شهادة بطل الأسبوع"],["herocity","🏘️ مدينة الأبطال"],["robot","🤖 روبوت مُلهم"],["secretmission","🕵️ المهمة السرية"],["pointsshop","🛒 سوق النقاط"],["worldtrip","🌍 رحلة حول العالم"],["theatre","🎭 مسرح الأبطال"],["riddle","🧩 لغز الأسبوع"],["noarabic","🗣️ يوم بلا عربي"],["storybook","📖 كتاب قصص الفصل"],["fingerprint","👆 بصمة البطل"]
 ];
 var TILES=[
   ["students","📚","كتب الطلاب","كتاب لكل بطل باسمه — افتحه واملأه","t-green"],
@@ -1149,7 +1248,7 @@ var TILES=[
   ["initiative","💡","المبادرات","بطل الكلمات، مدينة الأبطال، التكريم ورسالة ولي الأمر","t-deep"],
   ["gallery","📸","معرض الشواهد","صور الأنشطة والمسابقات والتكريم — اضغط للتكبير","t-orange"],
   ["games","🎮","الألعاب","ذاكرة وصح/خطأ وترتيب حروف — واكسب نقاطًا","t-plum"],
-  ["committee","🗂️","ملف اللجنة ١-٨","كل متطلبات اللقاء مرقمة وتفاعلية","t-deep"],["competitions","🏆","المسابقات والتكريم","مشاركات، إذاعة، موهبتي وشهادات","t-gold"],["drive","📁","ملفات درايف","أيقونة لكل مجلد في ملف الملهم","t-deep"],["roles","🎭","أدوار الطلاب","قائد، مذيع، مصور شواهد وحارس المدينة — تدوير أسبوعي","t-teal"],["tasks","📩","طلبات المهام والرفع","اطلب فيديو أو صورة من كل طالب مع إذن ولي الأمر","t-orange"],["teacher","🧑‍🏫","لوحة متابعة المعلم","تسليمات الطلاب واعتمادها ومنح النقاط","t-deep"],["development","📈","مراحل التطور وقياس الأثر","ملف إكسيل لكل طالب، قبل/بعد، وشواهد مصورة إبداعية","t-gold"],["parents","💬","آراء أولياء الأمور","شاركنا رأيك وتقييمك بالنجوم","t-rose"],["passport","🛂","جواز سفر البطل","أختام مهارات ومسابقات لكل بطل","t-gold"],["treasure","🗺️","خريطة كنز الكلمات","محطات كلمات حتى كنز بطل الأسبوع","t-orange"],["voice","🎙️","صوت البطل","سجّل قراءتك وقارن تقدمك","t-plum"],["family","👨‍👩‍👧","تحدي العائلة","مهمة أسبوعية مع ولي الأمر","t-rose"],["honorseat","🪑","مقعد الشرف","بطل كل أسبوع يقدم أمام الفصل","t-gold"],["ambassador","🌟","سفير الكلمات","علّم زميلك 5 كلمات واكسب نقاطًا","t-teal"],["careers","💼","يوم المهن الحقيقي","ضيوف يحكون عن وظائفهم","t-blue"],["magazine","📰","مجلة الملهم","أفضل أعمال الشهر جاهزة للطباعة","t-deep"],["honorboard","🏆","لوحة الشرف الحية","ترتيب النقاط على شاشة الفصل","t-gold"],["letter","💌","رسالة من البطل لنفسه","هدف يُقفل ويُفتح في موعده","t-rose"],["about","🌱","عن مُلهم","من نحن، رسالتنا، برامجنا — انضم إلينا","t-green"],["agreements","🤝","اتفاقات فريق مُلهم","عشرة اتفاقات نصنع بها فريقًا يتعلم وينمو","t-teal"],["camp","🏕️","أهداف المعسكر","Camp Goals: شخصية أفضل وسلوك إيجابي","t-green"],["cards","💌","البطاقات التحفيزية","كلمات تصل للقلب وإطارات من صنع الأبطال","t-rose"],["occasions","🌙","مناسبات مُلهم","رمضان والعيد ويوم المعلم بهوية مُلهم","t-gold"]
+  ["committee","🗂️","ملف اللجنة ١-٨","كل متطلبات اللقاء مرقمة وتفاعلية","t-deep"],["competitions","🏆","المسابقات والتكريم","مشاركات، إذاعة، موهبتي وشهادات","t-gold"],["drive","📁","ملفات درايف","أيقونة لكل مجلد في ملف الملهم","t-deep"],["roles","🎭","أدوار الطلاب","قائد، مذيع، مصور شواهد وحارس المدينة — تدوير أسبوعي","t-teal"],["tasks","📩","طلبات المهام والرفع","اطلب فيديو أو صورة من كل طالب مع إذن ولي الأمر","t-orange"],["teacher","🧑‍🏫","لوحة متابعة المعلم","تسليمات الطلاب واعتمادها ومنح النقاط","t-deep"],["development","📈","مراحل التطور وقياس الأثر","ملف إكسيل لكل طالب، قبل/بعد، وشواهد مصورة إبداعية","t-gold"],["parents","💬","آراء أولياء الأمور","شاركنا رأيك وتقييمك بالنجوم","t-rose"],["passport","🛂","جواز سفر البطل","أختام مهارات ومسابقات لكل بطل","t-gold"],["treasure","🗺️","خريطة كنز الكلمات","محطات كلمات حتى كنز بطل الأسبوع","t-orange"],["voice","🎙️","صوت البطل","سجّل قراءتك وقارن تقدمك","t-plum"],["family","👨‍👩‍👧","تحدي العائلة","مهمة أسبوعية مع ولي الأمر","t-rose"],["honorseat","🪑","مقعد الشرف","بطل كل أسبوع يقدم أمام الفصل","t-gold"],["ambassador","🌟","سفير الكلمات","علّم زميلك 5 كلمات واكسب نقاطًا","t-teal"],["careers","💼","يوم المهن الحقيقي","ضيوف يحكون عن وظائفهم","t-blue"],["magazine","📰","مجلة الملهم","أفضل أعمال الشهر جاهزة للطباعة","t-deep"],["honorboard","🏆","لوحة الشرف الحية","ترتيب النقاط على شاشة الفصل","t-gold"],["letter","💌","رسالة من البطل لنفسه","هدف يُقفل ويُفتح في موعده","t-rose"],["about","🌱","عن مُلهم","من نحن، رسالتنا، برامجنا — انضم إلينا","t-green"],["agreements","🤝","اتفاقات فريق مُلهم","عشرة اتفاقات نصنع بها فريقًا يتعلم وينمو","t-teal"],["camp","🏕️","أهداف المعسكر","Camp Goals: شخصية أفضل وسلوك إيجابي","t-green"],["cards","💌","البطاقات التحفيزية","كلمات تصل للقلب وإطارات من صنع الأبطال","t-rose"],["occasions","🌙","مناسبات مُلهم","رمضان والعيد ويوم المعلم بهوية مُلهم","t-gold"],["starofday","⭐","نجم اليوم","بطل يقدم كلمة اليوم","t-gold"],["wheel","🎡","عجلة الحظ","تحدي أو مكافأة","t-plum"],["surprise","🎁","صندوق المفاجآت","مكافأة سرية بعد المهمة","t-rose"],["classmap","🌟","خريطة إنجاز الفصل","نجوم إنجاز جماعي","t-gold"],["challenge7","📅","تحدي ٧ أيام","مهمة صغيرة كل يوم","t-teal"],["secretword","🔑","كلمة السر","استخدمها في جملة واكسب","t-deep"],["herogallery","🖼️","معرض الأبطال","أفضل أعمال الأبطال","t-orange"],["podcast","🎧","بودكاست الأبطال","حلقات قصيرة بأصواتهم","t-plum"],["encourage","💬","رسائل تشجيع","شجع زميلك بكلمة","t-rose"],["certificate","🏅","شهادة بطل الأسبوع","شهادة جاهزة للطباعة","t-gold"],["herocity","🏘️","مدينة الأبطال","بيت يكبر مع نقاطك","t-green"],["robot","🤖","روبوت مُلهم","مساعدك المشجع","t-blue"],["secretmission","🕵️","المهمة السرية","مهمة مخفية لبطل الأسبوع","t-deep"],["pointsshop","🛒","سوق النقاط","بدّل نقاطك بمكافآت","t-orange"],["worldtrip","🌍","رحلة حول العالم","دول وكلمات جديدة","t-blue"],["theatre","🎭","مسرح الأبطال","مشاهد تمثيلية قصيرة","t-plum"],["riddle","🧩","لغز الأسبوع","حل اللغز وافتح الكنز","t-teal"],["noarabic","🗣️","يوم بلا عربي","عداد جمل إنجليزية","t-green"],["storybook","📖","كتاب قصص الفصل","صفحة لكل بطل","t-rose"],["fingerprint","👆","بصمة البطل","بصمة إنجازك على اللوحة","t-gold"]
 ];
 var currentStudent=null;
 function go(view){
@@ -2351,6 +2450,287 @@ function saveLetter(){ var id=document.getElementById("ltStudent").value;
 var V14RENDER={passport:renderPassport,treasure:renderTreasure,voice:renderVoice,family:renderFamily,honorseat:renderHonorSeat,ambassador:renderAmbassador,careers:renderCareers,magazine:renderMagazine,honorboard:renderHonorBoard,letter:renderLetter};
 var _goV14=go; go=function(view){ _goV14(view); if(V14RENDER[view])V14RENDER[view](); };
 v14allOpts(); Object.keys(V14RENDER).forEach(function(k){ try{V14RENDER[k]();}catch(e){} });
+</script>
+<script>
+/* ===== v16: twenty more Molham ideas ===== */
+if(!state.v16) state.v16={};
+var V16=state.v16;
+V16.starLog=V16.starLog||[]; V16.wheelLog=V16.wheelLog||[]; V16.surprise=V16.surprise||null; V16.surpriseLog=V16.surpriseLog||[];
+V16.classStars=V16.classStars||[]; V16.classGoal=V16.classGoal||30; V16.challenge7=V16.challenge7||{};
+V16.secretWord=V16.secretWord||null; V16.secretLog=V16.secretLog||[]; V16.heroWorks=V16.heroWorks||[];
+V16.encourage=V16.encourage||[]; V16.secretMission=V16.secretMission||null; V16.secretDone=V16.secretDone||[];
+V16.shop=V16.shop||[{name:"🎮 اختيار لعبة الحصة",cost:50},{name:"⭐ ملصق بطل",cost:30},{name:"📚 قراءة قصة للفصل",cost:40},{name:"🪑 مقعد الشرف",cost:60}];
+V16.shopLog=V16.shopLog||[]; V16.world=V16.world||{}; V16.performances=V16.performances||[];
+V16.riddle=V16.riddle||null; V16.riddleSolved=V16.riddleSolved||[]; V16.noArabic=V16.noArabic||{};
+V16.story=V16.story||{}; V16.fingerprints=V16.fingerprints||[];
+function v16save(){ state.v16=V16; save(); }
+function v16opts(){ document.querySelectorAll(".v16stu").forEach(function(el){ var v=el.value;
+  el.innerHTML=state.students.map(function(st){return '<option value="'+st.id+'">'+esc(st.name)+'</option>';}).join("");
+  if(v&&byId(v))el.value=v; }); }
+function v16val(id){ return document.getElementById(id).value; }
+function v16addPoints(id,n){ var st=byId(id); if(st){ st.points=Math.max(0,(st.points||0)+n); } v16save(); if(typeof renderStudents==="function")renderStudents(); if(typeof renderHonorBoard==="function")try{renderHonorBoard();}catch(e){} return st; }
+function v16log(el,arr,fmt,empty){ document.getElementById(el).innerHTML=arr.length?arr.slice().reverse().map(fmt).join(""):'<p class="hint">'+empty+'</p>'; }
+
+/* 1 star of the day */
+function pickStar(){ var st=state.students[Math.floor(Math.random()*state.students.length)];
+  var word=v16val("sodWord").trim()||"hero";
+  V16.starLog.push({id:st.id,name:st.name,word:word,date:todayAr()}); v16save();
+  document.getElementById("sodResult").innerHTML='<div class="v16big">⭐ '+esc(st.name)+' ⭐<br><small>نجم اليوم يقدم كلمة: <b dir="ltr">'+esc(word)+'</b></small></div><button class="btn gold block" onclick="v16addPoints(\''+st.id+'\',5);toast(\'⭐ +٥ نقاط لنجم اليوم\')">⭐ امنحه ٥ نقاط بعد التقديم</button>';
+  renderStar(); }
+function renderStar(){ v16log("sodLog",V16.starLog,function(x){return '<div class="v16row"><span>⭐ <b>'+esc(x.name)+'</b> — <span dir="ltr">'+esc(x.word)+'</span></span><span>'+esc(x.date)+'</span></div>';},"لا نجوم بعد — اختر أول نجم اليوم ⭐"); }
+
+/* 2 wheel of luck */
+var WHEEL=[["🎯 تحدي: قل 5 كلمات إنجليزية",0],["⭐ مكافأة: +10 نقاط",10],["🎤 تحدي: غنِّ أو اقرأ جملة بصوت عالٍ",0],["🏅 مكافأة: +5 نقاط",5],["🤝 تحدي: علّم زميلًا كلمة",0],["🎁 مكافأة: ملصق بطل",0],["✍️ تحدي: اكتب جملة على السبورة",0],["🌟 مكافأة: +15 نقطة",15]];
+var whSpinning=false;
+function spinWheel(){ if(whSpinning)return; whSpinning=true;
+  var idx=Math.floor(Math.random()*WHEEL.length), w=document.getElementById("whWheel");
+  w.style.transform="rotate("+(1440+idx*45)+"deg)"; w.innerHTML="🎡<br>...";
+  setTimeout(function(){ whSpinning=false; w.style.transform="rotate(0deg)";
+    var id=v16val("whStudent"), st=byId(id), res=WHEEL[idx];
+    V16.wheelLog.push({name:st.name,result:res[0],date:todayAr()});
+    if(res[1])v16addPoints(id,res[1]); else v16save();
+    document.getElementById("whResult").innerHTML='<div class="v16big">'+esc(st.name)+'<br><small>'+esc(res[0])+'</small></div>';
+    w.innerHTML="🎡<br>"+esc(res[0]); renderWheel();
+  },2500); }
+function renderWheel(){ v16log("whLog",V16.wheelLog.slice(-8),function(x){return '<div class="v16row"><span><b>'+esc(x.name)+'</b> — '+esc(x.result)+'</span><span>'+esc(x.date)+'</span></div>';},"لم تُدر العجلة بعد 🎡"); }
+
+/* 3 surprise box */
+function setSurprise(){ var m=v16val("sbMission").trim(), r=v16val("sbReward").trim();
+  if(!m||!r){toast("🎁 اكتب المهمة والمكافأة السرية");return;}
+  V16.surprise={mission:m,reward:r,date:todayAr()}; v16save(); renderSurprise(); toast("🎁🔒 أُقفل صندوق المفاجآت"); }
+function renderSurprise(){ var box=document.getElementById("sbBox"); if(!box)return;
+  if(!V16.surprise){ box.innerHTML='<div class="v16big">🎁<br><small>لا صندوق مقفل الآن — المعلم يجهز مفاجأة</small></div>'; return; }
+  box.innerHTML='<div class="v16big">🎁🔒<br><small>المهمة: '+esc(V16.surprise.mission)+'</small></div><button class="btn gold block" onclick="openSurprise()">🎉 أكملت المهمة — افتح الصندوق</button>'
+    +(V16.surpriseLog.length?'<h3>صناديق فُتحت</h3>'+V16.surpriseLog.slice().reverse().map(function(x){return '<div class="v16row"><span><b>'+esc(x.name)+'</b> — '+esc(x.reward)+'</span><span>'+esc(x.date)+'</span></div>';}).join(""):""); }
+function openSurprise(){ if(!V16.surprise)return; var st=byId(v16val("sbStudent"));
+  V16.surpriseLog.push({name:st.name,reward:V16.surprise.reward,date:todayAr()});
+  var reward=V16.surprise.reward; V16.surprise=null; v16save();
+  document.getElementById("sbBox").innerHTML='<div class="v16big">🎉🎁🎉<br>'+esc(st.name)+'<br><small>مفاجأتك: '+esc(reward)+'</small></div>';
+  toast("🎁 مبروك <b>"+esc(st.name)+"</b>!"); }
+
+/* 4 class achievement map */
+function addClassStar(){ var t=v16val("cmText").trim(); if(!t){toast("⭐ اكتب إنجاز الفصل");return;}
+  V16.classGoal=Math.max(1,parseInt(v16val("cmGoal"),10)||30);
+  V16.classStars.push({text:t,date:todayAr()}); v16save();
+  document.getElementById("cmText").value=""; renderClassMap();
+  if(V16.classStars.length>=V16.classGoal)toast("🌟🏆 وصل الفصل إلى هدف النجوم!"); }
+function renderClassMap(){ var n=V16.classStars.length,g=V16.classGoal||30,p=Math.min(100,Math.round(n/g*100));
+  document.getElementById("cmGoal").value=g;
+  document.getElementById("cmProgress").innerHTML='<div class="v16big">'+("⭐".repeat(Math.min(n,20))||"🌱")+'<br><small>'+ar(n)+' من '+ar(g)+' نجمة إنجاز ('+ar(p)+'٪)</small></div><div class="v16bar"><i style="width:'+p+'%"></i></div>';
+  v16log("cmLog",V16.classStars,function(x,i){return '<div class="v16row"><span>⭐ '+esc(x.text)+'</span><span>'+esc(x.date)+'</span></div>';},"أول نجمة إنجاز في الطريق 🌟"); }
+
+/* 5 seven-day challenge */
+var C7TASKS=["قل 5 كلمات إنجليزية بصوت عالٍ","علّم أسرتك كلمة جديدة","اكتب جملة عن نفسك بالإنجليزية","اسمع أغنية أو قصة إنجليزية قصيرة","ارسم واكتب أسماء 3 أشياء بالإنجليزية","تحدث مع زميل بالإنجليزية دقيقة","قدم كلمتك المفضلة أمام الفصل"];
+function renderChallenge7(){ var id=v16val("c7Student"), done=V16.challenge7[id]||[];
+  document.getElementById("c7List").innerHTML='<p><b>تقدم '+esc(byId(id).name)+': '+ar(done.length)+' من ٧ أيام</b></p><div class="v16bar"><i style="width:'+Math.round(done.length/7*100)+'%"></i></div>'
+  +C7TASKS.map(function(t,i){return '<label class="v16check"><input type="checkbox" '+(done.indexOf(i)>-1?"checked":"")+' onchange="toggleC7('+i+',this.checked)"><span><b>اليوم '+ar(i+1)+':</b> '+t+'</span></label>';}).join("")
+  +(done.length===7?'<div class="v16big">🏆🎉 أكملت تحدي ٧ أيام يا بطل!</div>':""); }
+function toggleC7(i,on){ var id=v16val("c7Student"); if(!V16.challenge7[id])V16.challenge7[id]=[];
+  var a=V16.challenge7[id], k=a.indexOf(i);
+  if(on&&k<0){a.push(i); v16addPoints(id,2);} if(!on&&k>-1){a.splice(k,1); v16save();}
+  renderChallenge7(); if(on)toast("📅 أحسنت! +٢ نقطة"); }
+
+/* 6 secret word */
+function setSecretWord(){ var w=v16val("swWord").trim().toLowerCase(); if(!w){toast("🔑 اكتب كلمة السر");return;}
+  V16.secretWord={word:w,points:Math.max(1,parseInt(v16val("swPoints"),10)||10),week:todayAr()}; v16save(); renderSecretWord(); toast("🔑 فُعّلت كلمة السر"); }
+function renderSecretWord(){ var el=document.getElementById("swCurrent"); if(!el)return;
+  el.innerHTML=V16.secretWord?'كلمة سر هذا الأسبوع: <b dir="ltr">'+esc(V16.secretWord.word)+'</b> — استخدامها في جملة = '+ar(V16.secretWord.points)+' نقاط 🔑':'لا كلمة سر مفعلة بعد';
+  v16log("swLog",V16.secretLog.slice(-8),function(x){return '<div class="v16row"><span><b>'+esc(x.name)+'</b>: <span dir="ltr">'+esc(x.sentence)+'</span></span><span>+'+ar(x.points)+'⭐</span></div>';},"لا جمل بعد — كن أول من يستخدم كلمة السر 🔑"); }
+function useSecretWord(){ if(!V16.secretWord){toast("🔑 المعلم لم يفعّل كلمة السر بعد");return;}
+  var id=v16val("swStudent"), s=v16val("swSentence").trim();
+  if(s.toLowerCase().indexOf(V16.secretWord.word)<0){toast("🔑 جملتك لا تحتوي كلمة السر بعد — حاول مرة أخرى");return;}
+  V16.secretLog.push({name:byId(id).name,sentence:s,points:V16.secretWord.points,date:todayAr()});
+  v16addPoints(id,V16.secretWord.points); document.getElementById("swSentence").value=""; renderSecretWord();
+  toast("🔑🎉 أحسنت يا <b>"+esc(byId(id).name)+"</b>! +"+ar(V16.secretWord.points)+" نقاط"); }
+
+/* 7 heroes gallery */
+function addHeroWork(){ var id=v16val("hgStudent"), title=v16val("hgTitle").trim();
+  if(!title){toast("🖼️ اكتب عنوان العمل");return;}
+  var f=document.getElementById("hgPhoto").files[0];
+  function done(img){ V16.heroWorks.push({name:byId(id).name,title:title,img:img||"",date:todayAr()}); v16save();
+    document.getElementById("hgTitle").value=""; document.getElementById("hgPhoto").value=""; renderHeroGallery(); toast("🖼️ عُرض عمل <b>"+esc(byId(id).name)+"</b> في معرض الأبطال"); }
+  if(!f){done("");return;}
+  var img=new Image(), url=URL.createObjectURL(f);
+  img.onload=function(){ var c=document.createElement("canvas"), sc=Math.min(1,700/img.width);
+    c.width=img.width*sc; c.height=img.height*sc; c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(url); done(c.toDataURL("image/jpeg",0.72)); };
+  img.onerror=function(){done("");}; img.src=url; }
+function renderHeroGallery(){ document.getElementById("hgGrid").innerHTML=V16.heroWorks.length?V16.heroWorks.slice().reverse().map(function(x){
+  return '<div class="v16item">'+(x.img?'<img src="'+x.img+'" alt="">':'<div class="v16house">🖼️</div>')+'<b>'+esc(x.title)+'</b><br>'+esc(x.name)+'<br><small>'+esc(x.date)+'</small></div>';}).join(""):'<p class="hint">المعرض ينتظر أول عمل بطل 🖼️</p>'; }
+
+/* 8 podcast (IndexedDB) */
+var pdDB=null,pdRec=null,pdChunks=[];
+function pdOpen(cb){ if(pdDB)return cb(pdDB); if(!window.indexedDB)return cb(null);
+  var rq=indexedDB.open("molham-podcast",1);
+  rq.onupgradeneeded=function(){ rq.result.createObjectStore("episodes",{keyPath:"id",autoIncrement:true}); };
+  rq.onsuccess=function(){ pdDB=rq.result; cb(pdDB); };
+  rq.onerror=function(){ cb(null); }; }
+function renderPodcast(){ var sup=document.getElementById("pdSupport"); if(!sup)return;
+  var ok=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+  sup.innerHTML=ok?'':'<p class="hint">⚠️ هذا المتصفح لا يدعم التسجيل — جرّب كروم واسمح بالميكروفون.</p>';
+  document.getElementById("pdRec").disabled=!ok;
+  pdOpen(function(db){ var list=document.getElementById("pdList"); if(!db){list.innerHTML='<p class="hint">تعذر فتح مخزن التسجيلات على هذا الجهاز.</p>';return;}
+    var out=[]; var cur=db.transaction("episodes").objectStore("episodes").openCursor();
+    cur.onsuccess=function(){ var c=cur.result; if(c){out.push(c.value);c.continue();}
+      else list.innerHTML=out.length?out.slice().reverse().map(function(x){
+        return '<div class="v16row"><span>🎧 <b>'+esc(x.title)+'</b> — '+esc(x.name)+'<br><audio controls src="'+URL.createObjectURL(x.blob)+'"></audio></span><span>'+esc(x.date)+'</span></div>';}).join(""):'<p class="hint">لا حلقات بعد — سجّل أول حلقة 🎧</p>'; }; }); }
+function startPodcast(){ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    pdChunks=[]; pdRec=new MediaRecorder(stream);
+    pdRec.ondataavailable=function(e){pdChunks.push(e.data);};
+    pdRec.onstop=function(){ stream.getTracks().forEach(function(t){t.stop();});
+      var blob=new Blob(pdChunks,{type:pdRec.mimeType||"audio/webm"});
+      pdOpen(function(db){ if(!db)return;
+        db.transaction("episodes","readwrite").objectStore("episodes").add({name:byId(v16val("pdStudent")).name,title:v16val("pdTitle").trim()||"حلقة بطل",blob:blob,date:todayAr()}).onsuccess=function(){
+          document.getElementById("pdStatus").textContent="✅ حُفظت الحلقة على هذا الجهاز"; renderPodcast(); }; }); };
+    pdRec.start(); document.getElementById("pdRec").disabled=true; document.getElementById("pdStop").disabled=false;
+    document.getElementById("pdStatus").textContent="🔴 جارٍ التسجيل... تحدث يا بطل";
+  }).catch(function(){ document.getElementById("pdStatus").textContent="⚠️ لم يُسمح بالميكروفون — اسمح به ثم حاول مجددًا"; }); }
+function stopPodcast(){ if(pdRec&&pdRec.state!=="inactive")pdRec.stop();
+  document.getElementById("pdRec").disabled=false; document.getElementById("pdStop").disabled=true; }
+
+/* 9 encouragement */
+function sendEncourage(){ var f=v16val("enFrom"),t=v16val("enTo"),txt=v16val("enText").trim();
+  if(f===t){toast("💬 اختر زميلًا آخر لتشجعه");return;}
+  if(!txt){toast("💬 اكتب رسالة التشجيع");return;}
+  V16.encourage.push({from:byId(f).name,to:byId(t).name,text:txt,date:todayAr()}); v16save();
+  document.getElementById("enText").value=""; renderEncourage(); toast("💌 وصل تشجيعك إلى <b>"+esc(byId(t).name)+"</b>"); }
+function renderEncourage(){ v16log("enWall",V16.encourage.slice(-12),function(x){return '<div class="v16row"><span>💌 <b>'+esc(x.from)+'</b> ← <b>'+esc(x.to)+'</b><br>'+esc(x.text)+'</span><span>'+esc(x.date)+'</span></div>';},"حائط التشجيع ينتظر أول رسالة 💌"); }
+
+/* 10 certificate */
+function renderCertificate(){ var st=byId(v16val("ctStudent")); if(!st)return;
+  var week=v16val("ctWeek").trim()||"هذا الأسبوع", reason=v16val("ctReason").trim()||"لتميزه ومشاركته الرائعة";
+  document.getElementById("ctPage").innerHTML='<div class="v16cert"><div style="font-size:54px">🏅</div><h3>شهادة بطل الأسبوع</h3><p>الملهم التربوي — أ. محمود طارق</p><p>تُمنح هذه الشهادة إلى البطل</p><div class="nm">'+esc(st.name)+'</div><p>'+esc(reason)+'</p><p><b>'+esc(week)+'</b> • ⭐ '+ar(st.points||0)+' نقطة</p><p>🌟 واصل التألق يا بطل 🌟</p></div>'; }
+function printCertificate(){ document.body.classList.add("print-cert"); window.print();
+  setTimeout(function(){document.body.classList.remove("print-cert");},600); }
+
+/* 11 hero city */
+function houseOf(p){ if(p>=200)return["🏰","قصر البطل"]; if(p>=120)return["🏡","بيت كبير"]; if(p>=60)return["🏠","بيت البطل"]; if(p>=25)return["🛖","كوخ ينمو"]; return["⛺","خيمة البداية"]; }
+function renderHeroCity(){ document.getElementById("hcGrid").innerHTML=state.students.slice().sort(function(a,b){return (b.points||0)-(a.points||0);}).map(function(st){
+  var h=houseOf(st.points||0);
+  return '<div class="v16item"><div class="v16house">'+h[0]+'</div><b>'+esc(st.name)+'</b><br>'+h[1]+'<br>⭐ '+ar(st.points||0)+' نقطة</div>';}).join(""); }
+
+/* 12 robot */
+var RBWORDS=[["brave","شجاع"],["kind","لطيف"],["smart","ذكي"],["happy","سعيد"],["strong","قوي"],["friend","صديق"],["dream","حلم"],["hero","بطل"]];
+function rbSay(text,me){ var c=document.getElementById("rbChat");
+  c.innerHTML+='<div class="v16msg '+(me?"me":"bot")+'">'+(me?"🧑 ":"🤖 ")+esc(text)+'</div>'; c.scrollTop=c.scrollHeight; }
+function robotReply(q){ q=q.toLowerCase();
+  for(var i=0;i<RBWORDS.length;i++) if(q.indexOf(RBWORDS[i][0])>-1) return "كلمة "+RBWORDS[i][0]+" معناها: "+RBWORDS[i][1]+" 🌟 جرّب تقولها في جملة!";
+  if(q.indexOf("تحدي")>-1||q.indexOf("challenge")>-1){ var ch=["قل 5 ألوان بالإنجليزية 🎨","عدّ من 1 إلى 20 بالإنجليزية 🔢","قل جملة عن عائلتك 🏠","سمِّ 5 حيوانات بالإنجليزية 🦁","صف ما ترتديه اليوم 👕"]; return "تحديك يا بطل: "+ch[Math.floor(Math.random()*ch.length)]; }
+  if(q.indexOf("كلمة")>-1||q.indexOf("word")>-1){ var w=RBWORDS[Math.floor(Math.random()*RBWORDS.length)]; return "كلمة جديدة لك: "+w[0]+" = "+w[1]+" 📚 كررها 3 مرات!"; }
+  if(q.indexOf("شجع")>-1||q.indexOf("تعب")>-1||q.indexOf("صعب")>-1){ var e=["أنت بطل حقيقي، وكل خطوة صغيرة تقربك من حلمك 💪","الغلط جزء من التعلم — جرّب مرة أخرى وستنجح 🌟","أنا فخور بك! واصل يا بطل 🚀","تذكر: الأبطال لا يستسلمون أبدًا 🏆"]; return e[Math.floor(Math.random()*e.length)]; }
+  if(q.indexOf("سلام")>-1||q.indexOf("hello")>-1||q.indexOf("hi")>-1) return "Hello hero! 👋 أنا روبوت مُلهم، اطلب تحديًا أو كلمة جديدة أو تشجيعًا.";
+  if(q.indexOf("شكر")>-1||q.indexOf("thank")>-1) return "You're welcome, hero! 🌟 أنا دائمًا هنا لتشجيعك.";
+  return "سؤال جميل يا بطل! جرّب تسألني: شجعني، أو أعطني تحديًا، أو ما معنى brave؟ 🤖"; }
+function askRobot(){ var inp=document.getElementById("rbInput"), q=inp.value.trim(); if(!q)return;
+  rbSay(q,true); inp.value=""; setTimeout(function(){rbSay(robotReply(q),false);},350); }
+function robotQuick(q){ rbSay(q,true); setTimeout(function(){rbSay(robotReply(q),false);},350); }
+function renderRobot(){ var c=document.getElementById("rbChat"); if(c&&!c.innerHTML) rbSay("Hello hero! 👋 أنا روبوت مُلهم، مساعدك المشجع. اطلب تحديًا أو كلمة جديدة أو تشجيعًا.",false); }
+
+/* 13 secret mission */
+var SMISSIONS=["علّم زميلًا كلمة إنجليزية جديدة دون أن تخبر أحدًا","ساعد زميلًا في ترتيب الفصل","اقرأ جملة إنجليزية أمام الفصل بثقة","اكتب كلمة تشجيع لزميل وضعها في حقيبته","اجمع 3 كلمات جديدة من الدرس وعلّمها لصديق"];
+function assignSecretMission(){ var st=state.students[Math.floor(Math.random()*state.students.length)];
+  var txt=v16val("smText").trim()||SMISSIONS[Math.floor(Math.random()*SMISSIONS.length)];
+  V16.secretMission={id:st.id,name:st.name,text:txt,points:Math.max(1,parseInt(v16val("smPoints"),10)||15),date:todayAr(),revealed:false};
+  v16save(); renderSecretMission(); toast("🕵️ اختير البطل والمهمة سرًا"); }
+function renderSecretMission(){ var box=document.getElementById("smCurrent"); if(!box)return;
+  if(!V16.secretMission) box.innerHTML='<div class="v16big">🕵️<br><small>لا مهمة سرية الآن</small></div>';
+  else if(!V16.secretMission.revealed) box.innerHTML='<div class="v16big">🕵️🔒<br><small>المهمة مقفلة — المعلم يكشفها للبطل وحده</small></div><button class="btn gold block" onclick="revealSecretMission()">👁️ اكشف للبطل</button>';
+  else box.innerHTML='<div class="v16big">🕵️ '+esc(V16.secretMission.name)+'<br><small>مهمتك السرية: '+esc(V16.secretMission.text)+' ('+ar(V16.secretMission.points)+' نقطة)</small></div><button class="btn gold block" onclick="completeSecretMission()">✔️ أنجز البطل المهمة</button>';
+  v16log("smLog",V16.secretDone,function(x){return '<div class="v16row"><span>🕵️ <b>'+esc(x.name)+'</b> — '+esc(x.text)+'</span><span>+'+ar(x.points)+'⭐</span></div>';},"لا مهام سرية منجزة بعد 🕵️"); }
+function revealSecretMission(){ if(V16.secretMission){V16.secretMission.revealed=true; v16save(); renderSecretMission();} }
+function completeSecretMission(){ if(!V16.secretMission)return; var m=V16.secretMission;
+  V16.secretDone.push({name:m.name,text:m.text,points:m.points,date:todayAr()}); V16.secretMission=null;
+  v16addPoints(m.id,m.points); renderSecretMission(); toast("🕵️🎉 أنجز <b>"+esc(m.name)+"</b> المهمة السرية! +"+ar(m.points)+" نقاط"); }
+
+/* 14 points shop */
+function renderShop(){ var st=byId(v16val("psStudent")); if(!st)return;
+  document.getElementById("psBalance").innerHTML='<div class="v16big">⭐ '+ar(st.points||0)+'<br><small>رصيد '+esc(st.name)+' من النقاط</small></div>';
+  document.getElementById("psGrid").innerHTML=V16.shop.map(function(r,i){
+    var can=(st.points||0)>=r.cost;
+    return '<div class="v16item"><b>'+esc(r.name)+'</b><br>⭐ '+ar(r.cost)+' نقطة<br><button class="btn '+(can?"gold":"soft")+'" '+(can?'onclick="buyReward('+i+')"':"disabled")+'>'+(can?"اشتري 🛒":"نقاطك لا تكفي")+'</button></div>';}).join("");
+  v16log("psLog",V16.shopLog.slice(-8),function(x){return '<div class="v16row"><span><b>'+esc(x.name)+'</b> اشترى '+esc(x.reward)+'</span><span>−'+ar(x.cost)+'⭐</span></div>';},"لا مشتريات بعد 🛒"); }
+function buyReward(i){ var id=v16val("psStudent"), st=byId(id), r=V16.shop[i]; if(!r||(st.points||0)<r.cost)return;
+  V16.shopLog.push({name:st.name,reward:r.name,cost:r.cost,date:todayAr()});
+  v16addPoints(id,-r.cost); renderShop(); toast("🛒🎉 مبروك <b>"+esc(st.name)+"</b>: "+esc(r.name)); }
+function addReward(){ var n=v16val("psName").trim(), c=Math.max(1,parseInt(v16val("psCost"),10)||50);
+  if(!n){toast("🛒 اكتب اسم المكافأة");return;}
+  V16.shop.push({name:n,cost:c}); v16save(); document.getElementById("psName").value=""; renderShop(); toast("🛒 أُضيفت المكافأة إلى السوق"); }
+
+/* 15 world trip */
+var COUNTRIES=[["🇸🇦 السعودية","desert, camel, dates, mosque"],["🇪🇬 مصر","pyramid, river, sun, history"],["🇬🇧 بريطانيا","rain, bus, queen, tea"],["🇺🇸 أمريكا","city, movie, park, flag"],["🇯🇵 اليابان","robot, train, cherry, island"],["🇫🇷 فرنسا","tower, art, bread, museum"],["🇦🇺 أستراليا","kangaroo, beach, koala, sea"],["🇧🇷 البرازيل","forest, football, river, carnival"]];
+function renderWorld(){ var id=v16val("wtStudent"), visited=V16.world[id]||[];
+  document.getElementById("wtGrid").innerHTML='<p style="grid-column:1/-1"><b>أختام رحلة '+esc(byId(id).name)+': '+ar(visited.length)+' من '+ar(COUNTRIES.length)+' دول</b></p>'
+  +COUNTRIES.map(function(c,i){ var v=visited.indexOf(i)>-1;
+    return '<div class="v16item"><b>'+c[0]+'</b><br><span dir="ltr">'+c[1]+'</span><br>'+(v?'✅ زرتها':'<button class="btn gold" onclick="visitCountry('+i+')">✈️ زورها واكسب 5 نقاط</button>')+'</div>';}).join(""); }
+function visitCountry(i){ var id=v16val("wtStudent"); if(!V16.world[id])V16.world[id]=[];
+  if(V16.world[id].indexOf(i)<0){V16.world[id].push(i); v16addPoints(id,5);}
+  renderWorld(); toast("✈️🌍 وصلت إلى "+COUNTRIES[i][0]+"! +٥ نقاط"); }
+
+/* 16 theatre */
+var SCENES=[["🍽️ في المطعم","Waiter: Hello! What would you like? — Customer: I would like soup and salad, please."],
+["🏫 في المدرسة","Teacher: Open your book, please. — Student: OK, teacher. I am ready!"],
+["🧺 في النزهة","A: Look at the sea! — B: Let's eat sandwiches on the blanket."],
+["🦖 في المتحف","A: Wow, a dinosaur! — B: It is big and scary, but it is a model."]];
+function renderTheatre(){ document.getElementById("thScenes").innerHTML=SCENES.map(function(s){
+    return '<div class="v16row"><span><b>'+s[0]+'</b><br><span dir="ltr">'+esc(s[1])+'</span></span></div>';}).join("");
+  var sel=document.getElementById("thScene"), v=sel.value;
+  sel.innerHTML=SCENES.map(function(s,i){return '<option value="'+i+'">'+s[0]+'</option>';}).join("");
+  if(v)sel.value=v;
+  v16log("thLog",V16.performances.slice(-8),function(x){return '<div class="v16row"><span>🎭 <b>'+esc(x.name)+'</b> — '+esc(x.scene)+(x.note?'<br>'+esc(x.note):"")+'</span><span>'+esc(x.date)+'</span></div>';},"المسرح ينتظر أول عرض 🎭"); }
+function addPerformance(){ var id=v16val("thStudent"), scene=SCENES[parseInt(v16val("thScene"),10)||0][0];
+  V16.performances.push({name:byId(id).name,scene:scene,note:v16val("thNote").trim(),date:todayAr()});
+  v16addPoints(id,10); document.getElementById("thNote").value=""; renderTheatre();
+  toast("🎭👏 أحسنت يا <b>"+esc(byId(id).name)+"</b>! +١٠ نقاط"); }
+
+/* 17 riddle */
+function setRiddle(){ var q=v16val("rdQ").trim(), a=v16val("rdA").trim().toLowerCase();
+  if(!q||!a){toast("🧩 اكتب اللغز والإجابة");return;}
+  V16.riddle={q:q,a:a,points:Math.max(1,parseInt(v16val("rdPoints"),10)||15),week:todayAr()}; V16.riddleSolved=[]; v16save(); renderRiddle(); toast("🧩 نُشر لغز الأسبوع"); }
+function renderRiddle(){ var box=document.getElementById("rdBox"); if(!box)return;
+  box.innerHTML=V16.riddle?'<div class="v16big">🧩<br><span dir="ltr">'+esc(V16.riddle.q)+'</span><br><small>الحل = '+ar(V16.riddle.points)+' نقاط وفتح باب الكنز 🔓</small></div>':'<div class="v16big">🧩<br><small>لا لغز منشور الآن</small></div>';
+  v16log("rdLog",V16.riddleSolved,function(x){return '<div class="v16row"><span>🔓 <b>'+esc(x.name)+'</b> فتح باب الكنز</span><span>+'+ar(x.points)+'⭐</span></div>';},"لم يحل اللغز أحد بعد 🧩"); }
+function solveRiddle(){ if(!V16.riddle){toast("🧩 لا لغز منشور الآن");return;}
+  var id=v16val("rdStudent"), ans=v16val("rdAnswer").trim().toLowerCase().replace(/^the |^a |^an /,"");
+  if(V16.riddleSolved.some(function(x){return x.id===id;})){toast("🔓 أنت فتحت باب الكنز من قبل يا بطل");return;}
+  if(ans!==V16.riddle.a){toast("🧩 ليست الإجابة بعد — فكر مرة أخرى يا بطل");return;}
+  V16.riddleSolved.push({id:id,name:byId(id).name,points:V16.riddle.points,date:todayAr()});
+  v16addPoints(id,V16.riddle.points); document.getElementById("rdAnswer").value=""; renderRiddle();
+  toast("🔓🎉 فتح <b>"+esc(byId(id).name)+"</b> باب الكنز! +"+ar(V16.riddle.points)+" نقاط"); }
+
+/* 18 no-Arabic day */
+function renderNoArabic(){ document.getElementById("naGrid").innerHTML=state.students.map(function(st){
+  var n=V16.noArabic[st.id]||0;
+  return '<div class="v16row"><span><b>'+esc(st.name)+'</b> — 🗣️ '+ar(n)+' جملة إنجليزية</span><span><button class="btn gold" onclick="bumpNoArabic(\''+st.id+'\',1)">+١ جملة</button> <button class="btn soft" onclick="bumpNoArabic(\''+st.id+'\',-1)">−١</button></span></div>';}).join(""); }
+function bumpNoArabic(id,d){ V16.noArabic[id]=Math.max(0,(V16.noArabic[id]||0)+d); v16save(); renderNoArabic(); }
+function convertNoArabic(){ var total=0;
+  state.students.forEach(function(st){ var n=V16.noArabic[st.id]||0; if(n){st.points=(st.points||0)+n; total+=n;} });
+  V16.noArabic={}; v16save(); renderNoArabic(); if(typeof renderStudents==="function")renderStudents();
+  toast("🗣️⭐ حُوّلت "+ar(total)+" جملة إنجليزية إلى نقاط للأبطال"); }
+
+/* 19 class storybook */
+function saveStoryPage(){ var id=v16val("sbkStudent"), title=v16val("sbkTitle").trim(), text=v16val("sbkText").trim();
+  if(!title||!text){toast("📖 اكتب عنوان صفحتك وقصتك");return;}
+  V16.story[id]={title:title,text:text,date:todayAr()}; v16save(); renderStorybook();
+  toast("📖 أُضيفت صفحة <b>"+esc(byId(id).name)+"</b> إلى كتاب قصص الفصل"); }
+function renderStorybook(){ var id=v16val("sbkStudent"), mine=V16.story[id];
+  if(mine){ document.getElementById("sbkTitle").value=mine.title; document.getElementById("sbkText").value=mine.text; }
+  var pages=state.students.filter(function(st){return V16.story[st.id];});
+  document.getElementById("sbkPages").innerHTML='<p><b>'+ar(pages.length)+' من '+ar(state.students.length)+' صفحات مكتوبة</b></p>'
+  +(pages.length?pages.map(function(st,i){ var p=V16.story[st.id];
+    return '<div class="card"><h3>📄 صفحة '+ar(i+1)+': '+esc(p.title)+'</h3><p>'+esc(p.text)+'</p><p class="hint">بقلم البطل '+esc(st.name)+' — '+esc(p.date)+'</p></div>';}).join(""):'<p class="hint">الكتاب ينتظر أول صفحة 📖</p>'); }
+
+/* 20 fingerprint */
+function addFingerprint(){ var id=v16val("fpStudent"), txt=v16val("fpText").trim();
+  if(!txt){toast("👆 اكتب إنجازك");return;}
+  V16.fingerprints.push({name:byId(id).name,color:v16val("fpColor"),text:txt,date:todayAr()}); v16save();
+  document.getElementById("fpText").value=""; renderFingerprint(); toast("👆 تركت بصمتك يا <b>"+esc(byId(id).name)+"</b>"); }
+function renderFingerprint(){ document.getElementById("fpWall").innerHTML=V16.fingerprints.length?V16.fingerprints.slice().reverse().map(function(x){
+  return '<div class="v16item"><div class="v16print">'+x.color+'</div><b>'+esc(x.name)+'</b><br>'+esc(x.text)+'<br><small>'+esc(x.date)+'</small></div>';}).join(""):'<p class="hint">لوحة البصمات تنتظر أول بصمة 👆</p>'; }
+
+/* wiring */
+var V16RENDER={starofday:renderStar,wheel:renderWheel,surprise:renderSurprise,classmap:renderClassMap,challenge7:renderChallenge7,secretword:renderSecretWord,herogallery:renderHeroGallery,podcast:renderPodcast,encourage:renderEncourage,certificate:renderCertificate,herocity:renderHeroCity,robot:renderRobot,secretmission:renderSecretMission,pointsshop:renderShop,worldtrip:renderWorld,theatre:renderTheatre,riddle:renderRiddle,noarabic:renderNoArabic,storybook:renderStorybook,fingerprint:renderFingerprint};
+var _goV16=go; go=function(view){ _goV16(view); v16opts(); if(V16RENDER[view])V16RENDER[view](); };
+v16opts(); Object.keys(V16RENDER).forEach(function(k){ try{V16RENDER[k]();}catch(e){} });
 </script>
 <button id="installBtn" style="position:fixed;bottom:18px;inset-inline-end:18px;z-index:9999;background:#f5821f;color:#fff;border:0;border-radius:999px;padding:14px 22px;font-weight:900;font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer">📲 ثبّت التطبيق</button>
 <script>
