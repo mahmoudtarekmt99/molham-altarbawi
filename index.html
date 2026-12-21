@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="الملهم التربوي">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="./manifest.json?v=3">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>الملهم التربوي — أ. محمود طارق</title>
@@ -1446,7 +1446,7 @@ go("home");
     else{alert('افتح الرابط في متصفح كروم، واضغط ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');}
   });
   if('serviceWorker' in navigator){
-    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+    navigator.serviceWorker.register('./sw.js?v=3',{scope:'./'}).catch(function(){});
   }
 })();
 </script>
