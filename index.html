@@ -360,6 +360,19 @@ footer img{width:120px;height:64px;object-fit:cover;object-position:center 32%;b
 .district label{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);padding:9px;border-radius:12px;cursor:pointer}
 .city-hero{text-align:center;background:linear-gradient(150deg,#0b1530,#7c2d12 65%,#f5821f);color:#fff;border-radius:26px;padding:28px 18px;margin-bottom:18px}
 .city-hero .skyline{font-size:58px;letter-spacing:4px;line-height:1.3}
+
+/* v8 roles competitions initiatives tasks teacher */
+.role-grid,.comp-grid,.task-grid{display:grid;gap:14px}@media(min-width:700px){.role-grid,.comp-grid,.task-grid{grid-template-columns:1fr 1fr}}
+.role-card,.comp-card,.task-card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px}
+.role-card h3,.comp-card h3,.task-card h3{margin:4px 0 8px}.role-ic,.comp-ic{font-size:42px}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;background:#fff3e0;color:#7c2d12;font-weight:800;margin:3px}
+.badge.ok{background:#dcfce7;color:#14532d}.badge.wait{background:#fef9c3;color:#713f12}.badge.bad{background:#fee2e2;color:#7f1d1d}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:700px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+.stat-box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;text-align:center}.stat-box b{font-size:30px;display:block}
+.task-card video,.task-card img{max-width:100%;border-radius:14px;margin-top:10px}.task-card audio{width:100%;margin-top:10px}
+.perm{background:#fffbeb;border:2px dashed #f59e0b;border-radius:16px;padding:14px;margin:12px 0}
+select,input[type=file]{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);margin:6px 0 12px;font:inherit}
+.dash-table{width:100%;border-collapse:collapse}.dash-table td,.dash-table th{padding:10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
 </style>
 </head>
 <body>
@@ -683,6 +696,14 @@ footer img{width:120px;height:64px;object-fit:cover;object-position:center 32%;b
     </div>
   </section>
 
+
+    <div class="card"><h3>💡 مبادراتنا الموسعة — تابع وشارك</h3>
+    <p>كل مبادرة لها هدف ودور طلابي وخطوات. غيّر الحالة وعلّم الخطوات، ويُحفظ التقدم على هذا الجهاز.</p>
+    <div id="initiativeList"></div>
+    <h3>➕ اقترح مبادرة جديدة</h3>
+    <label>اسم المبادرة</label><input type="text" id="newInitName" placeholder="مثال: قارئ الأسبوع">
+    <label>هدفها</label><input type="text" id="newInitGoal" placeholder="مثال: نشجع القراءة اليومية">
+    <button class="btn block" onclick="addInitiative()">إضافة المبادرة 💡</button></div>
   <!-- EVIDENCE GALLERY -->
   <section class="view" id="view-gallery">
     <h2>📸 معرض الشواهد</h2>
@@ -762,13 +783,70 @@ footer img{width:120px;height:64px;object-fit:cover;object-position:center 32%;b
 <button onclick="go('parents')">٨ 💬 رسائل وآراء أولياء الأمور</button>
 </div><p>✅ السيرة الذاتية وخطاب ترشيح المعلم محفوظة خاصة في درايف، لا تُعرض علنًا.</p></div></section>
 
-<section id="view-competitions" class="view"><div class="card"><h2>🏆 المسابقات والمشاركات والتكريم</h2>
-<p>سجل مشاركات أبطالنا الداخلية والخارجية — اضغط أي مسابقة لتسجيل مشارك ونتيجته على هذا الجهاز.</p>
-<div id="compList"></div>
-<h3>🎤 الإذاعة والبودكاست والإلقاء</h3><p>إذاعة مدرسية • بودكاست الملهم • فرسان إتقان للإلقاء والخطابة • يوم اللغة العربية • يوم المعلم • اليوم الوطني • يوم المدير العالمي • اليوم العالمي للفضاء • فريق الكشافة • التعلم عن بعد «من عيوننا نرى إتقان».</p>
-<h3>🎨 موهبتي</h3><p>لكل بطل صفحة موهبة في كتابه: رسم، إلقاء، رياضة، برمجة، خطابة… صوّرها وارفعها في الشواهد.</p>
+<section id="view-competitions" class="view">
+<h2>🏆 المسابقات والمشاركات والتكريم</h2>
+<p class="sub">مسابقات داخلية وخارجية، إذاعة وموهبتي وتكريم — سجّل مشاركة كل بطل ونتيجته، وتابعها من لوحة المعلم.</p>
+<div class="card"><h3>⏰ قريبًا</h3>
+<p><span class="badge wait">الثلاثاء ٢٢ ديسمبر</span> <b>مسابقة اللغة الإنجليزية لصف رابع</b> خلال اليوم الدراسي ٩:٠٠–٩:٠٥ — الرابط على جروب أولياء الأمور.</p>
+<p><span class="badge wait">الثلاثاء ٢٢ ديسمبر بعد الحصص</span> <b>تصفيات Itqan Word League</b> — فئات ٣–٦ و٧–٩ و١٠–١٢، ويتأهل ٣ من كل فريق في كل فئة.</p></div>
+<div id="compGrid" class="comp-grid"></div>
+<div class="card"><h3>➕ تسجيل مشاركة طالب</h3>
+<label>الطالب</label><select id="compStudent"></select>
+<label>المسابقة</label><select id="compName"></select>
+<label>النتيجة / المركز</label><input type="text" id="compResult" placeholder="مثال: مشارك / المركز الأول / تأهل للنهائي">
+<label>التاريخ</label><input type="date" id="compDate">
+<button class="btn block" onclick="addCompRecord()">حفظ المشاركة 🏆</button>
+<div id="compRecords"></div></div>
+<div class="card"><h3>🎤 الإذاعة والبودكاست والإلقاء</h3><p>إذاعة مدرسية • بودكاست الملهم • فرسان إتقان للإلقاء والخطابة • يوم اللغة العربية • يوم المعلم • اليوم الوطني • يوم المدير العالمي • اليوم العالمي للفضاء • فريق الكشافة • التعلم عن بعد «من عيوننا نرى إتقان».</p>
+<h3>🎨 موهبتي</h3><p>لكل بطل صفحة موهبة في كتابه: رسم، إلقاء، رياضة، برمجة، خطابة… صوّرها وارفعها من «طلبات المهام» بعد إذن ولي الأمر.</p>
 <h3>🏅 التكريم والشهادات</h3><p>بطل الأسبوع • تكريم المتفوقين في الحصص عن بعد • شهادات فوز وشكر • Itqan Award لكل بطل مشارك.</p>
-</div></section>
+<button class="btn gold block" onclick="go('tasks')">📩 اطلب من الطلاب رفع فيديو / صورة مشاركتهم</button></div>
+</section>
+
+<section id="view-roles" class="view">
+<h2>🎭 أدوار الطلاب</h2>
+<p class="sub">لكل بطل دور ومسؤولية أسبوعية: قيادة، مساعدة، إذاعة، تصوير شواهد، وحارس مدينة الكلمات. عيّن الدور، بدّله كل أسبوع، ويظهر في كتاب الطالب.</p>
+<div class="card"><button class="btn gold" onclick="rotateRoles()">🔄 تدوير الأدوار على الطلاب</button>
+<button class="btn soft" onclick="clearRoles()">مسح التعيينات</button>
+<p class="hint">التدوير يوزع الأدوار بالترتيب على الطلاب الحاليين. يمكنك تغيير أي دور يدويًا من القائمة تحت كل بطاقة.</p></div>
+<div id="roleGrid" class="role-grid"></div>
+</section>
+
+<section id="view-tasks" class="view">
+<h2>📩 طلبات المهام ورفع الأعمال</h2>
+<p class="sub">المعلم يطلب مهمة من طالب محدد — فيديو، صورة، تسجيل صوتي، رسمة أو ملف — والطالب يرفعها من هنا أو من كتابه، مع إذن ولي الأمر للتصوير والنشر.</p>
+<div class="card"><h3>➕ طلب مهمة جديد</h3>
+<label>الطالب</label><select id="taskStudent"></select>
+<label>نوع الرفع المطلوب</label><select id="taskType">
+<option value="video">🎥 فيديو</option><option value="photo">📸 صورة</option><option value="audio">🎙️ تسجيل صوتي</option>
+<option value="drawing">🎨 رسمة / عمل فني</option><option value="file">📄 ملف / واجب</option></select>
+<label>عنوان المهمة</label><input type="text" id="taskTitle" placeholder="مثال: فيديو أقرأ كلمات الوحدة ٣">
+<label>التعليمات</label><input type="text" id="taskNote" placeholder="مثال: ٣٠ ثانية، بصوت واضح، واذكر اسمك في البداية">
+<label>آخر موعد</label><input type="date" id="taskDue">
+<button class="btn block" onclick="addTaskRequest()">إرسال الطلب للطالب 📩</button></div>
+<div class="perm"><h3>✅ إذن ولي الأمر — التصوير والنشر</h3>
+<p>لا يُنشر فيديو أو صورة طالب في معرض الشواهد أو المنصات إلا بموافقة ولي الأمر. الرفع هنا للمعلم فقط حتى تُعتمد الموافقة.</p>
+<label>اسم الطالب</label><select id="permStudent"></select>
+<label>اسم ولي الأمر</label><input type="text" id="permParent" placeholder="اسم ولي الأمر">
+<label><input type="checkbox" id="permPhoto" style="width:auto"> أوافق على تصوير ابني في الأنشطة المدرسية</label><br>
+<label><input type="checkbox" id="permPublish" style="width:auto"> أوافق على نشر صوره/فيديوهاته في معرض الشواهد ومنصات المعلم</label><br>
+<button class="btn gold block" onclick="savePermission()">حفظ الإذن ✅</button>
+<div id="permList"></div></div>
+<h3>📥 كل الطلبات والتسليمات</h3><div id="taskList" class="task-grid"></div>
+</section>
+
+<section id="view-teacher" class="view">
+<h2>🧑‍🏫 لوحة متابعة المعلم</h2>
+<p class="sub">متابعة تسليمات الطلاب: من سلّم، من تأخر، من يحتاج إذن ولي أمر، واعتماد الأعمال ومنح النقاط — في مكان واحد.</p>
+<div id="teacherStats" class="stat-grid"></div>
+<div class="card"><h3>🔍 تصفية التسليمات</h3>
+<label>الحالة</label><select id="dashFilter" onchange="renderTeacher()">
+<option value="all">الكل</option><option value="pending">بانتظار الرفع</option><option value="submitted">تم الرفع — بانتظار الاعتماد</option>
+<option value="approved">معتمد ✅</option><option value="redo">يحتاج إعادة ↩️</option><option value="noperm">بدون إذن نشر</option></select>
+<div id="dashTasks"></div></div>
+<div class="card"><h3>👦 متابعة كل طالب</h3><div id="dashStudents"></div></div>
+<div class="card"><h3>🏆 آخر المشاركات والمبادرات والأدوار</h3><div id="dashSummary"></div></div>
+</section>
 </main>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="صورة مكبرة من معرض الشواهد">
@@ -815,7 +893,7 @@ try {
   var saved = localStorage.getItem(KEY);
   state = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(SEED));
   if (!state.students || !state.students.length) state = JSON.parse(JSON.stringify(SEED));
-  if (!Array.isArray(state.opinions)) state.opinions = []; if(!state.city||typeof state.city!=="object") state.city={}; if (!state.books || typeof state.books!=="object") state.books = {};
+  if (!Array.isArray(state.opinions)) state.opinions = []; if(!state.city||typeof state.city!=="object") state.city={}; if (!state.books || typeof state.books!=="object") state.books = {}; if(!state.roles)state.roles={}; if(!state.compRecords)state.compRecords=[]; if(!state.initiatives)state.initiatives={}; if(!state.customInitiatives)state.customInitiatives=[]; if(!state.taskRequests)state.taskRequests=[]; if(!state.permissions)state.permissions={};
 } catch(e){ state = JSON.parse(JSON.stringify(SEED)); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 save();
@@ -838,7 +916,7 @@ function levelPill(l){ return '<span class="pill'+(l==="متميز"||l==="متف
 var SECTIONS=[
   ["home","🏠 الرئيسية"],["students","📚 كتب الطلاب"],["dreams","🚀 وظيفة أحلامي"],["smartcity","🏙️ مدينة الكلمات"],["materials","📚 المواد"],
   ["weekly","🗓️ المتابعة"],["quiz","❓ الأسئلة"],["games","🎮 الألعاب"],["grades","📝 الدرجات"],
-  ["points","⭐ النقاط"],["attendance","✅ الحضور"],["initiative","💡 المبادرات"],["gallery","📸 الشواهد"],["parents","💬 آراء أولياء الأمور"],["committee","🗂️ ملف اللجنة"],["competitions","🏆 المسابقات"],["drive","📁 ملفات درايف"],["meeting","🤝 اللقاء"]
+  ["points","⭐ النقاط"],["attendance","✅ الحضور"],["initiative","💡 المبادرات"],["gallery","📸 الشواهد"],["parents","💬 آراء أولياء الأمور"],["committee","🗂️ ملف اللجنة"],["competitions","🏆 المسابقات"],["roles","🎭 أدوار الطلاب"],["tasks","📩 طلبات المهام"],["teacher","🧑‍🏫 لوحة المعلم"],["drive","📁 ملفات درايف"],["meeting","🤝 اللقاء"]
 ];
 var TILES=[
   ["students","📚","كتب الطلاب","كتاب لكل بطل باسمه — افتحه واملأه","t-green"],
@@ -853,7 +931,7 @@ var TILES=[
   ["initiative","💡","المبادرات","بطل الكلمات، مدينة الأبطال، التكريم ورسالة ولي الأمر","t-deep"],
   ["gallery","📸","معرض الشواهد","صور الأنشطة والمسابقات والتكريم — اضغط للتكبير","t-orange"],
   ["games","🎮","الألعاب","ذاكرة وصح/خطأ وترتيب حروف — واكسب نقاطًا","t-plum"],
-  ["committee","🗂️","ملف اللجنة ١-٨","كل متطلبات اللقاء مرقمة وتفاعلية","t-deep"],["competitions","🏆","المسابقات والتكريم","مشاركات، إذاعة، موهبتي وشهادات","t-gold"],["drive","📁","ملفات درايف","أيقونة لكل مجلد في ملف الملهم","t-deep"],["parents","💬","آراء أولياء الأمور","شاركنا رأيك وتقييمك بالنجوم","t-rose"]
+  ["committee","🗂️","ملف اللجنة ١-٨","كل متطلبات اللقاء مرقمة وتفاعلية","t-deep"],["competitions","🏆","المسابقات والتكريم","مشاركات، إذاعة، موهبتي وشهادات","t-gold"],["drive","📁","ملفات درايف","أيقونة لكل مجلد في ملف الملهم","t-deep"],["roles","🎭","أدوار الطلاب","قائد، مذيع، مصور شواهد وحارس المدينة — تدوير أسبوعي","t-teal"],["tasks","📩","طلبات المهام والرفع","اطلب فيديو أو صورة من كل طالب مع إذن ولي الأمر","t-orange"],["teacher","🧑‍🏫","لوحة متابعة المعلم","تسليمات الطلاب واعتمادها ومنح النقاط","t-deep"],["parents","💬","آراء أولياء الأمور","شاركنا رأيك وتقييمك بالنجوم","t-rose"]
 ];
 var currentStudent=null;
 function go(view){
@@ -910,8 +988,8 @@ function addStudent(){
 function fillSelects(){
   var opts=state.students.map(function(s){
     return '<option value="'+s.id+'">'+esc(s.name)+' — '+esc(s.cls)+'</option>'; }).join("");
-  ["wStudent","qStudent","gStudent","gameStudent"].forEach(function(id){
-    var el=document.getElementById(id), v=el.value; el.innerHTML=opts;
+  ["wStudent","qStudent","gStudent","gameStudent","compStudent","taskStudent","permStudent"].forEach(function(id){
+    var el=document.getElementById(id); if(!el)return; var v=el.value; el.innerHTML=opts;
     if(v && byId(v)) el.value=v;
   });
 }
@@ -937,7 +1015,7 @@ function renderStudentPage(){
   var html='<div class="card"><div class="profile-head">'+
     '<span class="avatar">'+face(s)+'</span>'+
     '<div><h2>'+esc(s.name)+'</h2><div style="margin-top:6px">'+levelPill(s.level)+
-    ' <span class="pill">🏫 '+esc(s.cls)+'</span></div></div>'+
+    ' <span class="pill">🏫 '+esc(s.cls)+'</span>'+(roleOf(s)?' <span class="pill gold">'+roleOf(s).ic+' '+esc(roleOf(s).name)+'</span>':'')+'</div></div>'+
     '<div class="points-box"><b>'+ar(s.points)+'</b><span>نقاط المنصة ⭐</span></div></div>'+
     '<div class="pm"><button class="plus" onclick="changePoints(5)">+٥ نقاط ⭐</button>'+
     '<button class="plus" onclick="changePoints(10)">+١٠ نقاط 🏅</button>'+
@@ -1030,7 +1108,7 @@ function bookPagesHtml(s){
     '<label>إنجاز جديد</label><input type="text" id="baAch" placeholder="مثال: فزت في لعبة Kahoot">'+
     '<button class="btn block" onclick="addEntry(\'achievements\')">➕ سجّل إنجازي</button>'+
     '<label>💌 رسالتي لمعلمي أ. محمود طارق</label><textarea placeholder="اكتب ما تريد قوله لمعلمك…" oninput="bookField(\'message\',this.value)">'+esc(b.message)+'</textarea></div>';
-  return dreamJobHtml(s)+h;
+  return dreamJobHtml(s)+roleBookHtml(s)+studentTasksHtml(s)+h;
 }
 
 
@@ -1650,8 +1728,181 @@ function renderOpinions(){
       '<p>حائط الآراء بانتظار أول كلمة منكم يا شركاءنا في رحلة البطل. اكتب رأيك في النموذج بالأعلى، وقيّم تجربتك بالنجوم، وسيظهر رأيك هنا مباشرة.</p></div>';
 }
 
+
+/* ---------- v8: competitions, initiatives, roles, tasks, teacher ---------- */
+var COMPETITIONS=[
+ {id:"wordleague",ic:"🔤",name:"Itqan Word League",desc:"مسابقة التهجئة الإنجليزية — تصفيات الثلاثاء ٢٢ ديسمبر بعد الحصص، ٣ يتأهلون من كل فريق.",cat:"خارجية"},
+ {id:"english4",ic:"🇬🇧",name:"مسابقة اللغة الإنجليزية — صف رابع",desc:"الثلاثاء ٢٢ ديسمبر ٩:٠٠–٩:٠٥ خلال اليوم الدراسي، الرابط على جروب أولياء الأمور.",cat:"مدرسية"},
+ {id:"wordhero",ic:"🦸",name:"بطل الكلمات الأسبوعي",desc:"أعلى نقاط منصة وأفضل أداء في Kahoot كلمات الوحدة كل أسبوع.",cat:"داخلية"},
+ {id:"kahoot",ic:"🎮",name:"تحدي Kahoot — وحدات ١–٣",desc:"ألعاب كلمات مصوّرة لرابع وخامس، صورة واختيارات تحتها.",cat:"داخلية"},
+ {id:"bebras",ic:"🦫",name:"بيبراس موهبة",desc:"مسابقة التفكير المعلوماتي وحل المشكلات.",cat:"خارجية"},
+ {id:"stats",ic:"📊",name:"المعرفة الإحصائية",desc:"أرقام ورسوم بيانية وتفكير منطقي.",cat:"خارجية"},
+ {id:"oratory",ic:"🎤",name:"فرسان إتقان للإلقاء والخطابة",desc:"إلقاء وخطابة بثقة أمام الجمهور.",cat:"مدرسية"},
+ {id:"bank",ic:"🏦",name:"بنك إتقان المعرفي",desc:"أسئلة معرفية عامة وفرق متنافسة.",cat:"مدرسية"},
+ {id:"drawing",ic:"🎨",name:"مسابقة إتقان للرسم",desc:"موهبتي بالرسم والألوان.",cat:"مدرسية"},
+ {id:"city",ic:"🏙️",name:"مدينة الكلمات — عقول مبدعة",desc:"مشروع المعرض: حيّ وكلمات وQR وعرض بالإنجليزية.",cat:"معرض"},
+ {id:"reading",ic:"📚",name:"قارئ الأسبوع",desc:"قراءة قصص إنجليزية قصيرة وتسجيل صوتي.",cat:"داخلية"},
+ {id:"radio",ic:"📻",name:"الإذاعة والبودكاست",desc:"فقرات إذاعية وبودكاست الملهم بأصوات الأبطال.",cat:"مدرسية"}
+];
+var INITIATIVES=[
+ {id:"wordhero",ic:"🦸",name:"بطل الكلمات — Word Hero",goal:"إتقان كلمات الوحدة بالصورة والصوت واللعبة ونقاط المنصة.",role:"قائد بطل الكلمات"},
+ {id:"smartcity",ic:"🏙️",name:"مدينة الكلمات الذكية — عقول مبدعة",goal:"مدينة يبنيها الأبطال ويقدمون أحياءها بالإنجليزية.",role:"حارس مدينة الكلمات"},
+ {id:"mybook",ic:"📖",name:"كتابي أنا — كتاب لكل بطل",goal:"كل طالب يملأ كتابه باسمه: أهدافه وكلماته وإنجازاته.",role:"أمين المكتبة"},
+ {id:"dreamjob",ic:"🚀",name:"وظيفة أحلامي",goal:"كل بطل في صورة حلمه ويقدم نفسه بالإنجليزية.",role:"سفير المبادرات"},
+ {id:"radio",ic:"🎙️",name:"إذاعة وبودكاست الملهم",goal:"أصوات الأبطال في الإذاعة والبودكاست والإلقاء.",role:"مذيع الإذاعة"},
+ {id:"talent",ic:"🎨",name:"موهبتي",goal:"اكتشاف موهبة كل بطل وتصويرها وتكريمها.",role:"فنان الفصل"},
+ {id:"reader",ic:"📚",name:"قارئ الأسبوع",goal:"روتين قراءة يومي قصير بالإنجليزية.",role:"أمين المكتبة"},
+ {id:"clean",ic:"🌳",name:"بيئتي نظيفة وجميلة",goal:"حي الحديقة والمزرعة وحماية البيئة بكلمات إنجليزية.",role:"حارس البيئة"},
+ {id:"remote",ic:"💻",name:"منصات التعلم عن بُعد",goal:"مكتبة From Zero to Hero و١٠٠٠ كلمة وألعاب تصل للبيت.",role:"مسؤول الألعاب"},
+ {id:"heroWeek",ic:"🌟",name:"تكريم بطل الأسبوع",goal:"احتفاء أسبوعي بالأعلى نقاطًا والأكثر مشاركة.",role:"مسؤول النقاط"},
+ {id:"parentMsg",ic:"💌",name:"رسالة أسبوعية لولي الأمر",goal:"إطلاع ولي الأمر على تقدم ابنه وهدفه القادم.",role:"سفير المبادرات"},
+ {id:"evidence",ic:"📸",name:"شواهدنا تحكي قصتنا",goal:"توثيق الأنشطة والمسابقات والتكريم بالصور بموافقة ولي الأمر.",role:"مصور الشواهد"}
+];
+var ROLES=[
+ {id:"leader",ic:"👑",name:"قائد الفصل",en:"Class Leader",duties:"يساعد المعلم في تنظيم الفصل ويشجع زملاءه.",phrase:"I am the class leader. I help my friends.",pts:10},
+ {id:"assistant",ic:"🧑‍🏫",name:"مساعد المعلم",en:"Teacher Helper",duties:"يوزع الأوراق ويساعد في تجهيز النشاط.",phrase:"I help my teacher.",pts:10},
+ {id:"wordhero",ic:"🦸",name:"قائد بطل الكلمات",en:"Word Hero Leader",duties:"يقود تدريب كلمات الوحدة ويشجع فريقه في Kahoot.",phrase:"I love English words!",pts:15},
+ {id:"librarian",ic:"📚",name:"أمين المكتبة",en:"Librarian",duties:"ينظم كتب الطلاب وقصص القراءة.",phrase:"I read every day.",pts:10},
+ {id:"points",ic:"⭐",name:"مسؤول النقاط",en:"Points Keeper",duties:"يتابع لوحة النقاط ويهنئ بطل الأسبوع.",phrase:"Great job, hero!",pts:10},
+ {id:"attendance",ic:"✅",name:"مسؤول الحضور",en:"Attendance Helper",duties:"يساعد في تسجيل الحضور بداية الحصة.",phrase:"Are you here today?",pts:10},
+ {id:"photographer",ic:"📸",name:"مصور الشواهد",en:"Evidence Photographer",duties:"يصور الأنشطة بإذن المعلم وولي الأمر فقط.",phrase:"Smile, please!",pts:15},
+ {id:"announcer",ic:"🎤",name:"مذيع الإذاعة",en:"Radio Announcer",duties:"يقدم فقرة الإذاعة أو البودكاست بثقة.",phrase:"Good morning, everyone!",pts:15},
+ {id:"cityguard",ic:"🏙️",name:"حارس مدينة الكلمات",en:"Word City Guard",duties:"مسؤول عن حيّه في مدينة الكلمات وبطاقاته وQR.",phrase:"Welcome to Word City!",pts:15},
+ {id:"games",ic:"🎮",name:"مسؤول الألعاب",en:"Games Captain",duties:"يساعد زملاءه في فتح الألعاب والروابط.",phrase:"Let's play and learn!",pts:10},
+ {id:"ambassador",ic:"💡",name:"سفير المبادرات",en:"Initiatives Ambassador",duties:"يشرح مبادراتنا للزوار وأولياء الأمور.",phrase:"This is our initiative.",pts:15},
+ {id:"kindness",ic:"🤝",name:"سفير اللطف والنظام",en:"Kindness Ambassador",duties:"ينشر الهدوء واللطف ويساعد من يحتاج.",phrase:"Be kind and helpful.",pts:10},
+ {id:"orator",ic:"🎙️",name:"نجم الإلقاء",en:"Oratory Star",duties:"يتدرب على الإلقاء ويمثل الفصل في فرسان إتقان.",phrase:"I speak with confidence.",pts:15},
+ {id:"artist",ic:"🎨",name:"فنان الفصل",en:"Class Artist",duties:"يزين لوحات المدينة وأركان المعرض.",phrase:"I draw and create.",pts:10}
+];
+function roleById(id){for(var i=0;i<ROLES.length;i++)if(ROLES[i].id===id)return ROLES[i];return null;}
+function roleOf(s){return roleById((state.roles||{})[s.id]);}
+function studentOptions(sel){return '<option value="">— بدون تعيين —</option>'+state.students.map(function(s){return '<option value="'+s.id+'"'+(s.id===sel?' selected':'')+'>'+esc(s.name)+'</option>';}).join('');}
+function renderRoles(){var el=document.getElementById('roleGrid');if(!el)return;
+ el.innerHTML=ROLES.map(function(r){
+  var sid='';Object.keys(state.roles||{}).forEach(function(k){if(state.roles[k]===r.id)sid=k;});
+  var s=sid?byId(sid):null;
+  return '<div class="role-card"><div class="role-ic">'+r.ic+'</div><h3>'+esc(r.name)+' — '+esc(r.en)+'</h3>'+
+  '<p>'+esc(r.duties)+'</p><p dir="ltr" style="text-align:left;font-weight:700">“'+esc(r.phrase)+'”</p>'+
+  '<span class="badge">⭐ '+ar(r.pts)+' نقاط عند إتمام الدور</span>'+(s?'<span class="badge ok">البطل: '+esc(s.name)+'</span>':'<span class="badge wait">بانتظار بطل</span>')+
+  '<label>عيّن طالبًا</label><select onchange="assignRole(\''+r.id+'\',this.value)">'+studentOptions(sid)+'</select></div>';
+ }).join('');}
+function assignRole(roleId,studentId){if(!state.roles)state.roles={};
+ Object.keys(state.roles).forEach(function(k){if(state.roles[k]===roleId||k===studentId)delete state.roles[k];});
+ if(studentId)state.roles[studentId]=roleId;save();renderRoles();renderTeacher();toast('🎭 تم تعيين الدور');}
+function rotateRoles(){state.roles={};state.students.forEach(function(s,i){state.roles[s.id]=ROLES[i%ROLES.length].id;});save();renderRoles();renderTeacher();toast('🔄 تم تدوير الأدوار على الأبطال');}
+function clearRoles(){state.roles={};save();renderRoles();renderTeacher();}
+function roleBookHtml(s){var r=roleOf(s);
+ return '<div class="bookpage"><h3>🎭 صفحة: دوري في الفصل</h3>'+
+ (r?'<div style="font-size:54px;text-align:center">'+r.ic+'</div><h3 style="text-align:center">'+esc(r.name)+' — '+esc(r.en)+'</h3><p>'+esc(r.duties)+'</p><p dir="ltr" style="text-align:left;font-weight:700">“'+esc(r.phrase)+'”</p><p><span class="badge">⭐ '+ar(r.pts)+' نقاط عند إتمام دوري هذا الأسبوع</span></p>'
+ :'<p>لم يُعيَّن لك دور بعد — اختر دورك أو اطلب من معلمك تعيينه من قسم «أدوار الطلاب».</p>')+
+ '<label>اختر دوري</label><select onchange="assignRole(this.value,\''+s.id+'\');renderStudentPage()"><option value="">— اختر —</option>'+
+ ROLES.map(function(x){return '<option value="'+x.id+'"'+(r&&r.id===x.id?' selected':'')+'>'+x.ic+' '+esc(x.name)+'</option>';}).join('')+'</select></div>';}
+
+function renderCompetitions(){var el=document.getElementById('compGrid');if(!el)return;
+ el.innerHTML=COMPETITIONS.map(function(c){var n=(state.compRecords||[]).filter(function(x){return x.comp===c.name;}).length;
+  return '<div class="comp-card"><div class="comp-ic">'+c.ic+'</div><h3>'+esc(c.name)+'</h3><p>'+esc(c.desc)+'</p><span class="badge">'+esc(c.cat)+'</span><span class="badge ok">'+ar(n)+' مشاركات مسجلة</span></div>';}).join('');
+ var sel=document.getElementById('compName');if(sel)sel.innerHTML=COMPETITIONS.map(function(c){return '<option>'+esc(c.name)+'</option>';}).join('');
+ var rec=document.getElementById('compRecords');if(rec)rec.innerHTML=(state.compRecords||[]).slice().reverse().map(function(x,i){
+  var s=byId(x.studentId);return '<div class="record">🏆 <b>'+esc(s?s.name:'طالب')+'</b> — '+esc(x.comp)+' — '+esc(x.result||'مشارك')+' <small>'+esc(x.date||'')+'</small> <button onclick="delCompRecord('+((state.compRecords.length-1-i))+')">🗑️</button></div>';}).join('')||'<p>لا مشاركات مسجلة بعد 🌱</p>';}
+function addCompRecord(){var sid=document.getElementById('compStudent').value;if(!sid){toast('اختر الطالب');return;}
+ state.compRecords.push({studentId:sid,comp:document.getElementById('compName').value,result:document.getElementById('compResult').value.trim(),date:document.getElementById('compDate').value});
+ save();renderCompetitions();renderTeacher();toast('🏆 سُجلت المشاركة');}
+function delCompRecord(i){state.compRecords.splice(i,1);save();renderCompetitions();renderTeacher();}
+
+function allInitiatives(){return INITIATIVES.concat(state.customInitiatives||[]);}
+function renderInitiatives(){var el=document.getElementById('initiativeList');if(!el)return;
+ el.innerHTML=allInitiatives().map(function(x){var st=(state.initiatives||{})[x.id]||{status:'جارية الآن',steps:{}};
+  return '<div class="init-card" style="margin-bottom:12px"><span class="init-ic">'+x.ic+'</span><div style="flex:1"><h3>'+esc(x.name)+'</h3><p>'+esc(x.goal)+'</p>'+
+  '<span class="badge">🎭 دور الطالب: '+esc(x.role||'سفير المبادرات')+'</span> <span class="badge ok">'+esc(st.status)+'</span>'+
+  '<label>الحالة</label><select onchange="setInitStatus(\''+x.id+'\',this.value)">'+['قيد التجهيز','جارية الآن','أسبوعيًا','اكتملت ✅'].map(function(v){return '<option'+(v===st.status?' selected':'')+'>'+v+'</option>';}).join('')+'</select>'+
+  ['التخطيط','التنفيذ','التوثيق بالشواهد','التكريم'].map(function(step){return '<label style="display:block"><input type="checkbox" style="width:auto" '+(st.steps&&st.steps[step]?'checked':'')+' onchange="toggleInitStep(\''+x.id+'\',\''+step+'\',this.checked)"> '+step+'</label>';}).join('')+
+  '</div></div>';}).join('');}
+function initState(id){if(!state.initiatives)state.initiatives={};if(!state.initiatives[id])state.initiatives[id]={status:'جارية الآن',steps:{}};return state.initiatives[id];}
+function setInitStatus(id,v){initState(id).status=v;save();renderInitiatives();renderTeacher();}
+function toggleInitStep(id,step,v){var s=initState(id);if(!s.steps)s.steps={};s.steps[step]=v;save();renderTeacher();}
+function addInitiative(){var n=document.getElementById('newInitName').value.trim();if(!n){toast('اكتب اسم المبادرة');return;}
+ state.customInitiatives.push({id:'custom'+Date.now(),ic:'💡',name:n,goal:document.getElementById('newInitGoal').value.trim()||'مبادرة من أبطالنا',role:'سفير المبادرات'});
+ save();renderInitiatives();toast('💡 أُضيفت المبادرة');}
+
+/* tasks + upload + permission (IndexedDB for files) */
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open('molham-files',1);r.onupgradeneeded=function(){r.result.createObjectStore('files');};r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}
+function idbPut(k,blob){return idb().then(function(db){return new Promise(function(res,rej){var tx=db.transaction('files','readwrite');tx.objectStore('files').put(blob,k);tx.oncomplete=res;tx.onerror=function(){rej(tx.error);};});});}
+function idbGet(k){return idb().then(function(db){return new Promise(function(res,rej){var q=db.transaction('files').objectStore('files').get(k);q.onsuccess=function(){res(q.result);};q.onerror=function(){rej(q.error);};});});}
+var TASK_TYPES={video:'🎥 فيديو',photo:'📸 صورة',audio:'🎙️ تسجيل صوتي',drawing:'🎨 رسمة',file:'📄 ملف'};
+function permOf(sid){return (state.permissions||{})[sid]||null;}
+function addTaskRequest(){var sid=document.getElementById('taskStudent').value,title=document.getElementById('taskTitle').value.trim();
+ if(!sid||!title){toast('اختر الطالب واكتب عنوان المهمة');return;}
+ state.taskRequests.push({id:'t'+Date.now(),studentId:sid,type:document.getElementById('taskType').value,title:title,note:document.getElementById('taskNote').value.trim(),due:document.getElementById('taskDue').value,status:'pending',fileName:'',fileType:'',uploadedAt:'',feedback:''});
+ save();renderTasks();renderTeacher();toast('📩 أُرسل طلب المهمة إلى الطالب');}
+function acceptFor(type){return type==='video'?'video/*':type==='audio'?'audio/*':(type==='photo'||type==='drawing')?'image/*':'*/*';}
+function taskCardHtml(x,compact){var s=byId(x.studentId),perm=permOf(x.studentId);
+ var status=x.status==='approved'?'<span class="badge ok">معتمد ✅</span>':x.status==='submitted'?'<span class="badge wait">تم الرفع — بانتظار اعتماد المعلم</span>':x.status==='redo'?'<span class="badge bad">يحتاج إعادة ↩️</span>':'<span class="badge wait">بانتظار الرفع ⏳</span>';
+ return '<div class="task-card"><h3>'+(TASK_TYPES[x.type]||'📄')+' '+esc(x.title)+'</h3>'+
+ '<p>👦 <b>'+esc(s?s.name:'طالب')+'</b>'+(x.due?' • آخر موعد: '+esc(x.due):'')+'</p>'+(x.note?'<p>📝 '+esc(x.note)+'</p>':'')+
+ status+(perm&&perm.publish?'<span class="badge ok">إذن نشر ✅</span>':'<span class="badge bad">بدون إذن نشر — للمعلم فقط</span>')+
+ (x.fileName?'<p>📎 '+esc(x.fileName)+' <small>'+esc(x.uploadedAt||'')+'</small></p><div id="prev-'+x.id+'"></div><button class="btn soft" onclick="previewTask(\''+x.id+'\',this)">👀 عرض / تشغيل الملف</button>':'')+
+ (x.feedback?'<p>💬 ملاحظة المعلم: '+esc(x.feedback)+'</p>':'')+
+ '<label>ارفع عملك هنا</label><input type="file" accept="'+acceptFor(x.type)+'" onchange="uploadTask(\''+x.id+'\',this)">'+
+ '<p class="hint">يُحفظ الملف على هذا الجهاز. لا يُنشر إلا بإذن ولي الأمر واعتماد المعلم.</p>'+
+ '<div><button class="btn gold" onclick="reviewTask(\''+x.id+'\',\'approved\')">اعتماد ✅ +١٠ نقاط</button> '+
+ '<button class="btn soft" onclick="reviewTask(\''+x.id+'\',\'redo\')">طلب إعادة ↩️</button> '+
+ '<button class="btn soft" onclick="deleteTask(\''+x.id+'\')">🗑️ حذف</button></div></div>';}
+function renderTasks(){var el=document.getElementById('taskList');if(!el)return;
+ el.innerHTML=(state.taskRequests||[]).slice().reverse().map(function(x){return taskCardHtml(x);}).join('')||'<div class="empty">لا طلبات مهام بعد — أنشئ أول طلب من الأعلى 📩</div>';}
+function studentTasksHtml(s){var list=(state.taskRequests||[]).filter(function(x){return x.studentId===s.id;});
+ var perm=permOf(s.id);
+ return '<div class="bookpage"><h3>📩 صفحة: طلبات مهامي ورفع أعمالي</h3>'+
+ '<p>'+(perm&&perm.publish?'✅ إذن ولي الأمر بالنشر موجود':'🔒 لا يوجد إذن نشر بعد — أعمالك تصل لمعلمك فقط حتى يوافق ولي أمرك')+'</p>'+
+ (list.length?list.slice().reverse().map(function(x){return taskCardHtml(x,true);}).join(''):'<p>لا مهام مطلوبة منك الآن 🌟</p>')+
+ '<button class="btn gold block" onclick="go(\'tasks\')">📩 كل طلبات المهام وإذن ولي الأمر</button></div>';}
+function uploadTask(id,input){var f=input.files&&input.files[0];if(!f)return;
+ var x=null;(state.taskRequests||[]).forEach(function(t){if(t.id===id)x=t;});if(!x)return;
+ idbPut(id,f).then(function(){x.fileName=f.name;x.fileType=f.type;x.status='submitted';x.uploadedAt=new Date().toLocaleString('ar-EG');save();renderTasks();renderTeacher();if(currentStudent)renderStudentPage();toast('🎉 تم رفع عملك يا بطل! بانتظار اعتماد المعلم');})
+ .catch(function(){toast('تعذر حفظ الملف على هذا الجهاز');});}
+function previewTask(id,btn){idbGet(id).then(function(blob){var box=btn?btn.parentElement.querySelector('[id^="prev-"]'):document.getElementById('prev-'+id);if(!box)return;
+ if(!blob){box.innerHTML='<p>الملف غير موجود على هذا الجهاز — رُفع من جهاز آخر.</p>';return;}
+ var url=URL.createObjectURL(blob),type=blob.type||'';
+ box.innerHTML=type.indexOf('video')===0?'<video controls src="'+url+'"></video>':type.indexOf('image')===0?'<img src="'+url+'" alt="عمل الطالب">':type.indexOf('audio')===0?'<audio controls src="'+url+'"></audio>':'<a class="btn gold" href="'+url+'" download>⬇️ تحميل الملف</a>';});}
+function reviewTask(id,status){var x=null;(state.taskRequests||[]).forEach(function(t){if(t.id===id)x=t;});if(!x)return;
+ if(status==='approved'&&x.status!=='approved'){var s=byId(x.studentId);if(s)s.points+=10;}
+ x.status=status;x.feedback=status==='approved'?'أحسنت يا بطل! عمل معتمد 🌟':'حاول مرة أخرى وارفع نسخة جديدة 💪';
+ save();renderTasks();renderTeacher();renderStudents();if(currentStudent)renderStudentPage();toast(status==='approved'?'✅ اعتُمد العمل وأُضيفت ١٠ نقاط':'↩️ طُلبت إعادة العمل');}
+function deleteTask(id){state.taskRequests=(state.taskRequests||[]).filter(function(x){return x.id!==id;});save();renderTasks();renderTeacher();}
+function savePermission(){var sid=document.getElementById('permStudent').value;if(!sid){toast('اختر الطالب');return;}
+ if(!state.permissions)state.permissions={};
+ state.permissions[sid]={parent:document.getElementById('permParent').value.trim(),photo:document.getElementById('permPhoto').checked,publish:document.getElementById('permPublish').checked,date:new Date().toLocaleDateString('ar-EG')};
+ save();renderPermissions();renderTasks();renderTeacher();toast('✅ حُفظ إذن ولي الأمر');}
+function renderPermissions(){var el=document.getElementById('permList');if(!el)return;
+ el.innerHTML=state.students.map(function(s){var p=permOf(s.id);
+  return '<div class="record">👦 <b>'+esc(s.name)+'</b> — '+(p?('ولي الأمر: '+esc(p.parent||'—')+' • تصوير: '+(p.photo?'✅':'❌')+' • نشر: '+(p.publish?'✅':'❌')+' <small>'+esc(p.date||'')+'</small>'):'<span class="badge bad">لا إذن مسجل</span>')+'</div>';}).join('');}
+
+/* teacher dashboard */
+function renderTeacher(){var stats=document.getElementById('teacherStats');if(!stats)return;
+ var tasks=state.taskRequests||[];
+ var pending=tasks.filter(function(x){return x.status==='pending';}).length;
+ var submitted=tasks.filter(function(x){return x.status==='submitted';}).length;
+ var approved=tasks.filter(function(x){return x.status==='approved';}).length;
+ var redo=tasks.filter(function(x){return x.status==='redo';}).length;
+ var noperm=state.students.filter(function(s){var p=permOf(s.id);return !(p&&p.publish);}).length;
+ stats.innerHTML=[['📩',tasks.length,'طلبات مهام'],['⏳',pending,'بانتظار الرفع'],['📥',submitted,'بانتظار الاعتماد'],['✅',approved,'معتمدة'],['↩️',redo,'تحتاج إعادة'],['🔒',noperm,'بدون إذن نشر'],['🏆',(state.compRecords||[]).length,'مشاركات مسابقات'],['🎭',Object.keys(state.roles||{}).length,'أدوار معينة']]
+  .map(function(x){return '<div class="stat-box"><span style="font-size:28px">'+x[0]+'</span><b>'+ar(x[1])+'</b><span>'+x[2]+'</span></div>';}).join('');
+ var f=(document.getElementById('dashFilter')||{}).value||'all';
+ var list=tasks.filter(function(x){if(f==='all')return true;if(f==='noperm'){var p=permOf(x.studentId);return !(p&&p.publish);}return x.status===f;});
+ document.getElementById('dashTasks').innerHTML=list.length?'<div class="task-grid">'+list.slice().reverse().map(function(x){return taskCardHtml(x);}).join('')+'</div>':'<div class="empty">لا تسليمات بهذه الحالة 🌱</div>';
+ document.getElementById('dashStudents').innerHTML='<table class="dash-table"><tr><th>الطالب</th><th>الدور</th><th>مهام</th><th>سلّم/معتمد</th><th>إذن نشر</th><th>نقاط</th></tr>'+
+  state.students.map(function(s){var mine=tasks.filter(function(x){return x.studentId===s.id;});
+   var done=mine.filter(function(x){return x.status==='submitted'||x.status==='approved';}).length;
+   var ap=mine.filter(function(x){return x.status==='approved';}).length;var r=roleOf(s),p=permOf(s.id);
+   return '<tr><td><button class="btn soft" onclick="openStudent(\''+s.id+'\')">'+esc(s.name)+'</button><br><small>'+esc(s.cls)+' • '+esc(s.level)+'</small></td>'+
+   '<td>'+(r?r.ic+' '+esc(r.name):'—')+'</td><td>'+ar(mine.length)+'</td><td>'+ar(done)+' / '+ar(ap)+' ✅</td><td>'+(p&&p.publish?'✅':'🔒')+'</td><td>⭐ '+ar(s.points)+'</td></tr>';}).join('')+'</table>';
+ document.getElementById('dashSummary').innerHTML=
+  '<p>🏆 <b>المسابقات:</b> '+ar((state.compRecords||[]).length)+' مشاركة مسجلة — <button class="btn soft" onclick="go(\'competitions\')">افتح المسابقات</button></p>'+
+  '<p>💡 <b>المبادرات:</b> '+ar(allInitiatives().length)+' مبادرة — <button class="btn soft" onclick="go(\'initiative\')">افتح المبادرات</button></p>'+
+  '<p>🎭 <b>الأدوار:</b> '+ar(Object.keys(state.roles||{}).length)+' دورًا معينًا من '+ar(ROLES.length)+' — <button class="btn soft" onclick="go(\'roles\')">افتح الأدوار</button></p>'+
+  '<p class="hint">تنبيه: التسليمات والملفات محفوظة على جهاز/متصفح الرفع نفسه (IndexedDB + localStorage)، ولا تنتقل تلقائيًا بين الأجهزة.</p>';}
+
 /* ---------- Init ---------- */
-function refreshAll(){ renderStudents(); renderDreams(); renderCity(); fillSelects(); renderBoard(); renderAttendance(); }
+function refreshAll(){ renderStudents(); renderDreams(); renderCity(); fillSelects(); renderBoard(); renderAttendance(); renderRoles(); renderCompetitions(); renderInitiatives(); renderTasks(); renderPermissions(); renderTeacher(); }
 buildNav(); renderMaterials(); renderRates(); renderGradeStars(); renderChecklist(); renderGallery(); renderSubjects(); startMemory();
 renderOpinionStars(); renderOpinions();
 document.getElementById("search").addEventListener("input", renderStudents);
@@ -1679,11 +1930,6 @@ if(_bm && byId(_bm[1])){ openStudent(_bm[1]); } else { go("home"); }
   }
 })();
 
-const COMPS=["Itqan Word League","بيبراس موهبة","المعرفة الإحصائية","فرسان إتقان للإلقاء والخطابة","بنك إتقان المعرفي","مسابقة إتقان للرسم","رحلتي في إتقان","مبادرة بدار"];
-function renderComps(){const el=document.getElementById('compList');if(!el)return;const data=JSON.parse(localStorage.getItem('molhamComps')||'{}');
-el.innerHTML=COMPS.map(c=>`<div class="row"><b>${c}</b> <span>${data[c]||'—'}</span> <button onclick="logComp('${c}')">سجّل مشاركة</button></div>`).join('');}
-function logComp(c){const v=prompt('اسم الطالب والنتيجة في '+c);if(!v)return;const d=JSON.parse(localStorage.getItem('molhamComps')||'{}');d[c]=v;localStorage.setItem('molhamComps',JSON.stringify(d));renderComps();}
-renderComps();
 </script>
 </body>
 </html>
