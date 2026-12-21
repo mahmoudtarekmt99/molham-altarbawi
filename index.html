@@ -847,6 +847,16 @@ select,input[type=file]{width:100%;padding:12px;border-radius:12px;border:2px so
 <div class="card"><h3>👦 متابعة كل طالب</h3><div id="dashStudents"></div></div>
 <div class="card"><h3>🏆 آخر المشاركات والمبادرات والأدوار</h3><div id="dashSummary"></div></div>
 </section>
+
+<section id="view-development" class="view">
+<h2>📈 مراحل تطور الطالب وقياس الأثر</h2>
+<p class="sub">رحلة كل بطل في ٦ مراحل مصورة: من خط الأساس إلى القياس البعدي والتكريم — أدخل درجات قبل/بعد من ١٠٠ وستُحسب نتائج الأثر فورًا، ثم نزّل ملف إكسيل لكل طالب.</p>
+<div class="card"><h3>📸 رحلتنا بالصور</h3><div id="devPhotos" class="task-grid"></div>
+<p class="hint">الشواهد المصورة للعرض داخل التطبيق؛ نشر صورة أي طالب يحتاج إذن ولي أمره من قسم «طلبات المهام».</p></div>
+<div class="card"><h3>📊 نتائج قياس الأثر — كل الطلاب</h3><div id="impactSummary"></div>
+<button class="btn gold block" onclick="downloadAllExcel()">⬇️ تنزيل ملف إكسيل قياس الأثر لكل الطلاب</button></div>
+<div id="devStudents"></div>
+</section>
 </main>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="صورة مكبرة من معرض الشواهد">
@@ -916,7 +926,7 @@ function levelPill(l){ return '<span class="pill'+(l==="متميز"||l==="متف
 var SECTIONS=[
   ["home","🏠 الرئيسية"],["students","📚 كتب الطلاب"],["dreams","🚀 وظيفة أحلامي"],["smartcity","🏙️ مدينة الكلمات"],["materials","📚 المواد"],
   ["weekly","🗓️ المتابعة"],["quiz","❓ الأسئلة"],["games","🎮 الألعاب"],["grades","📝 الدرجات"],
-  ["points","⭐ النقاط"],["attendance","✅ الحضور"],["initiative","💡 المبادرات"],["gallery","📸 الشواهد"],["parents","💬 آراء أولياء الأمور"],["committee","🗂️ ملف اللجنة"],["competitions","🏆 المسابقات"],["roles","🎭 أدوار الطلاب"],["tasks","📩 طلبات المهام"],["teacher","🧑‍🏫 لوحة المعلم"],["drive","📁 ملفات درايف"],["meeting","🤝 اللقاء"]
+  ["points","⭐ النقاط"],["attendance","✅ الحضور"],["initiative","💡 المبادرات"],["gallery","📸 الشواهد"],["parents","💬 آراء أولياء الأمور"],["committee","🗂️ ملف اللجنة"],["competitions","🏆 المسابقات"],["roles","🎭 أدوار الطلاب"],["tasks","📩 طلبات المهام"],["teacher","🧑‍🏫 لوحة المعلم"],["development","📈 التطور وقياس الأثر"],["drive","📁 ملفات درايف"],["meeting","🤝 اللقاء"]
 ];
 var TILES=[
   ["students","📚","كتب الطلاب","كتاب لكل بطل باسمه — افتحه واملأه","t-green"],
@@ -931,7 +941,7 @@ var TILES=[
   ["initiative","💡","المبادرات","بطل الكلمات، مدينة الأبطال، التكريم ورسالة ولي الأمر","t-deep"],
   ["gallery","📸","معرض الشواهد","صور الأنشطة والمسابقات والتكريم — اضغط للتكبير","t-orange"],
   ["games","🎮","الألعاب","ذاكرة وصح/خطأ وترتيب حروف — واكسب نقاطًا","t-plum"],
-  ["committee","🗂️","ملف اللجنة ١-٨","كل متطلبات اللقاء مرقمة وتفاعلية","t-deep"],["competitions","🏆","المسابقات والتكريم","مشاركات، إذاعة، موهبتي وشهادات","t-gold"],["drive","📁","ملفات درايف","أيقونة لكل مجلد في ملف الملهم","t-deep"],["roles","🎭","أدوار الطلاب","قائد، مذيع، مصور شواهد وحارس المدينة — تدوير أسبوعي","t-teal"],["tasks","📩","طلبات المهام والرفع","اطلب فيديو أو صورة من كل طالب مع إذن ولي الأمر","t-orange"],["teacher","🧑‍🏫","لوحة متابعة المعلم","تسليمات الطلاب واعتمادها ومنح النقاط","t-deep"],["parents","💬","آراء أولياء الأمور","شاركنا رأيك وتقييمك بالنجوم","t-rose"]
+  ["committee","🗂️","ملف اللجنة ١-٨","كل متطلبات اللقاء مرقمة وتفاعلية","t-deep"],["competitions","🏆","المسابقات والتكريم","مشاركات، إذاعة، موهبتي وشهادات","t-gold"],["drive","📁","ملفات درايف","أيقونة لكل مجلد في ملف الملهم","t-deep"],["roles","🎭","أدوار الطلاب","قائد، مذيع، مصور شواهد وحارس المدينة — تدوير أسبوعي","t-teal"],["tasks","📩","طلبات المهام والرفع","اطلب فيديو أو صورة من كل طالب مع إذن ولي الأمر","t-orange"],["teacher","🧑‍🏫","لوحة متابعة المعلم","تسليمات الطلاب واعتمادها ومنح النقاط","t-deep"],["development","📈","مراحل التطور وقياس الأثر","ملف إكسيل لكل طالب، قبل/بعد، وشواهد مصورة إبداعية","t-gold"],["parents","💬","آراء أولياء الأمور","شاركنا رأيك وتقييمك بالنجوم","t-rose"]
 ];
 var currentStudent=null;
 function go(view){
@@ -1901,8 +1911,55 @@ function renderTeacher(){var stats=document.getElementById('teacherStats');if(!s
   '<p>🎭 <b>الأدوار:</b> '+ar(Object.keys(state.roles||{}).length)+' دورًا معينًا من '+ar(ROLES.length)+' — <button class="btn soft" onclick="go(\'roles\')">افتح الأدوار</button></p>'+
   '<p class="hint">تنبيه: التسليمات والملفات محفوظة على جهاز/متصفح الرفع نفسه (IndexedDB + localStorage)، ولا تنتقل تلقائيًا بين الأجهزة.</p>';}
 
+
+/* ---------- Development stages + impact measurement (v9) ---------- */
+var DEV_STAGES=[["🌱","التشخيص وخط الأساس","قياس قبلي وملاحظة"],["🚀","الانطلاق","هدف شخصي ووظيفة الأحلام"],["🎮","الممارسة الموجهة","كلمات وألعاب وواجبات"],["🏆","المشاركة والتحدي","مسابقات وعرض وإذاعة"],["🏙️","القيادة والإبداع","دور ومبادرة ومدينة الكلمات"],["🌟","قياس الأثر والتكريم","قياس بعدي وشهادة"]];
+var DEV_INDICATORS=["المفردات الإنجليزية","القراءة والفهم","التحدث والطلاقة","الكتابة","الثقة والمشاركة","إنجاز الواجبات والحضور","نقاط المنصة والتفاعل"];
+function devOf(id){ if(!state.development)state.development={}; if(!state.development[id])state.development[id]={stages:["لم تبدأ","لم تبدأ","لم تبدأ","لم تبدأ","لم تبدأ","لم تبدأ"],pre:[],post:[],note:""}; return state.development[id]; }
+function devAvg(a){ var v=(a||[]).filter(function(x){return x!==""&&x!=null&&!isNaN(+x)}); return v.length?v.reduce(function(t,x){return t+ +x},0)/v.length:null; }
+function devGain(d){ var a=devAvg(d.pre),b=devAvg(d.post); return (a==null||b==null||a===0)?null:(b-a)/a; }
+function fmt1(x){ return x==null?"—":ar(x.toFixed(1)); }
+function setStage(id,i,v){ devOf(id).stages[i]=v; save(); renderDevelopment(); }
+function setImpact(id,kind,i,v){ devOf(id)[kind][i]=v===""?"":Math.max(0,Math.min(100,+v)); save(); renderDevelopment(); }
+function renderDevelopment(){
+ var ph=document.getElementById('devPhotos'); if(!ph)return;
+ var caps=["🌱 بداية الرحلة","🎮 ممارسة وتفاعل","🏆 مسابقات وتكريم","🚀 أحلام ومدينة الكلمات","🎤 عرض وإلقاء","🌟 أثر واحتفال"];
+ ph.innerHTML=(typeof SHOTS!=="undefined"?SHOTS.slice(0,6):[]).map(function(sh,i){
+  return '<figure style="margin:0"><img src="'+sh[0]+'" alt="'+esc(caps[i])+'" loading="lazy" style="width:100%;height:150px;object-fit:cover;border-radius:16px"><figcaption><b>'+caps[i]+'</b><br><small>'+esc(sh[1])+'</small></figcaption></figure>';}).join("");
+ var rows=state.students.map(function(st){ var d=devOf(st.id),a=devAvg(d.pre),b=devAvg(d.post),g=devGain(d);
+  var done=d.stages.filter(function(x){return x==="مكتملة"}).length;
+  return '<tr><td><b>'+esc(st.name)+'</b><br><small>'+esc(st.level)+' • ⭐ '+ar(st.points)+'</small></td><td>'+ar(done)+' / ٦</td><td>'+fmt1(a)+'</td><td>'+fmt1(b)+'</td><td>'+(a==null||b==null?"—":fmt1(b-a))+'</td><td><b>'+(g==null?"بانتظار القياس":ar((g*100).toFixed(1))+"٪")+'</b></td></tr>';}).join("");
+ document.getElementById('impactSummary').innerHTML='<div style="overflow:auto"><table><tr><th>الطالب</th><th>مراحل مكتملة</th><th>قبلي /١٠٠</th><th>بعدي /١٠٠</th><th>الفرق</th><th>التحسن</th></tr>'+rows+'</table></div><p class="hint">لا تظهر نتيجة إلا بعد إدخال درجات مقاسة فعليًا قبل وبعد.</p>';
+ document.getElementById('devStudents').innerHTML=state.students.map(function(st){ var d=devOf(st.id),g=devGain(d);
+  var stages=DEV_STAGES.map(function(sg,i){
+   var opts=["لم تبدأ","جارية","مكتملة","تحتاج دعم"].map(function(o){return '<option '+(d.stages[i]===o?"selected":"")+'>'+o+'</option>'}).join("");
+   return '<div class="card" style="text-align:center"><div style="font-size:34px">'+sg[0]+'</div><b>'+ar(i+1)+'. '+sg[1]+'</b><p>'+sg[2]+'</p><select onchange="setStage(\''+st.id+'\','+i+',this.value)">'+opts+'</select></div>';}).join("");
+  var inds=DEV_INDICATORS.map(function(ind,i){
+   var pre=d.pre[i]==null?"":d.pre[i],post=d.post[i]==null?"":d.post[i];
+   var diff=(pre===""||post==="")?"—":ar((+post-+pre).toFixed(1));
+   return '<tr><td style="text-align:right"><b>'+ind+'</b></td><td><input type="number" min="0" max="100" value="'+pre+'" onchange="setImpact(\''+st.id+'\',\'pre\','+i+',this.value)" style="width:76px"></td><td><input type="number" min="0" max="100" value="'+post+'" onchange="setImpact(\''+st.id+'\',\'post\','+i+',this.value)" style="width:76px"></td><td><b>'+diff+'</b></td></tr>';}).join("");
+  return '<div class="card"><h3>👦 '+esc(st.name)+' <small>('+esc(st.cls)+' — '+esc(st.level)+' — ⭐ '+ar(st.points)+')</small></h3>'+
+   '<div class="task-grid">'+stages+'</div>'+
+   '<h4>📊 قياس الأثر قبل / بعد</h4><div style="overflow:auto"><table><tr><th>المؤشر</th><th>قبلي /١٠٠</th><th>بعدي /١٠٠</th><th>الفرق</th></tr>'+inds+'</table></div>'+
+   '<p><b>النتيجة:</b> قبلي '+fmt1(devAvg(d.pre))+' ← بعدي '+fmt1(devAvg(d.post))+' — التحسن '+(g==null?"بانتظار إدخال القياسين":ar((g*100).toFixed(1))+"٪")+'</p>'+
+   '<button class="btn gold block" onclick="downloadStudentExcel(\''+st.id+'\')">⬇️ تنزيل ملف إكسيل مراحل تطور '+esc(st.name)+'</button></div>';}).join("");
+}
+function excelDownload(filename,html){
+ var blob=new Blob(["\ufeff<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body dir='rtl'>"+html+"</body></html>"],{type:"application/vnd.ms-excel;charset=utf-8"});
+ var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
+}
+function studentExcelHtml(st){ var d=devOf(st.id),g=devGain(d);
+ var h='<h1>مراحل تطور الطالب — '+esc(st.name)+'</h1><p>الملهم التربوي — أ. محمود طارق | '+esc(st.cls)+' | '+esc(st.level)+' | نقاط المنصة: '+st.points+'</p>';
+ h+='<h2>مراحل التطور</h2><table border="1"><tr><th>المرحلة</th><th>الوصف</th><th>الحالة</th></tr>'+DEV_STAGES.map(function(sg,i){return '<tr><td>'+sg[0]+' '+sg[1]+'</td><td>'+sg[2]+'</td><td>'+esc(d.stages[i])+'</td></tr>'}).join("")+'</table>';
+ h+='<h2>قياس الأثر</h2><table border="1"><tr><th>المؤشر</th><th>قبلي /100</th><th>بعدي /100</th><th>الفرق</th></tr>'+DEV_INDICATORS.map(function(ind,i){var a=d.pre[i],b=d.post[i];return '<tr><td>'+ind+'</td><td>'+(a==null?"":a)+'</td><td>'+(b==null?"":b)+'</td><td>'+((a==null||a===""||b==null||b==="")?"":(+b-+a))+'</td></tr>'}).join("");
+ h+='<tr><th>المتوسط</th><th>'+(devAvg(d.pre)==null?"":devAvg(d.pre).toFixed(1))+'</th><th>'+(devAvg(d.post)==null?"":devAvg(d.post).toFixed(1))+'</th><th>'+(g==null?"":(g*100).toFixed(1)+"% تحسن")+'</th></tr></table>';
+ return h;
+}
+function downloadStudentExcel(id){ var st=byId(id); if(st) excelDownload('مراحل-تطور-'+st.name.replace(/\s+/g,'-')+'.xls',studentExcelHtml(st)); }
+function downloadAllExcel(){ excelDownload('قياس-الأثر-كل-الطلاب.xls',state.students.map(studentExcelHtml).join('<hr>')); }
+
 /* ---------- Init ---------- */
-function refreshAll(){ renderStudents(); renderDreams(); renderCity(); fillSelects(); renderBoard(); renderAttendance(); renderRoles(); renderCompetitions(); renderInitiatives(); renderTasks(); renderPermissions(); renderTeacher(); }
+function refreshAll(){ renderStudents(); renderDreams(); renderCity(); fillSelects(); renderBoard(); renderAttendance(); renderRoles(); renderCompetitions(); renderInitiatives(); renderTasks(); renderPermissions(); renderTeacher(); renderDevelopment(); }
 buildNav(); renderMaterials(); renderRates(); renderGradeStars(); renderChecklist(); renderGallery(); renderSubjects(); startMemory();
 renderOpinionStars(); renderOpinions();
 document.getElementById("search").addEventListener("input", renderStudents);
