@@ -896,7 +896,7 @@ var SEED = {
     {id:"s1", name:"أنس محمد",            cls:"رابع أ", level:"متميز",        points:120},
     {id:"s2", name:"ركان فهد الثقفي",     cls:"رابع أ", level:"متميز",        points:115},
     {id:"s3", name:"بتال تركي الروقي",    cls:"رابع أ", level:"متفوق",        points:100},
-    {id:"s4", name:"عبدالرحمن فريج",      cls:"رابع أ", level:"متوسط",        points:80},
+    {id:"s4", name:"عبد الرحمن فريج المطيري",      cls:"رابع أ", level:"متوسط",        points:80},
     {id:"s5", name:"فهد يزيد القحطاني",   cls:"رابع أ", level:"متوسط",        points:75},
     {id:"s6", name:"محمد مبارك القحطاني", cls:"رابع أ", level:"في خطة الدعم", points:60}
   ],
@@ -2005,6 +2005,7 @@ function importBackup(input){
   r.readAsText(f);
 }
 var ROSTER=[{"name": "أنس محمد", "cls": "رابع ابتدائي", "level": "متميز"}, {"name": "ركان فهد الثقفي", "cls": "رابع ابتدائي", "level": "متميز"}, {"name": "محمد مبارك القحطاني", "cls": "رابع ابتدائي", "level": "ذوي الأداء المنخفض"}, {"name": "عبد الرحمن فريج المطيري", "cls": "رابع ابتدائي", "level": "متوسط"}, {"name": "عبد الله سلطان المطيري", "cls": "رابع ابتدائي", "level": "ذوي الأداء المنخفض"}, {"name": "حمد بحيران العجمي", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "بدر عالي غزاي", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "فهد يزيد القحطاني", "cls": "رابع ابتدائي", "level": "متوسط"}, {"name": "عمر عبدالله الظفيري", "cls": "رابع ابتدائي", "level": "متوسط"}, {"name": "راكان فيحان العصيمي", "cls": "رابع ابتدائي", "level": "متوسط"}, {"name": "بتال تركي الروقي", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "محمد مهدي ال سليمان", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "سعود عبد الله العجمي", "cls": "رابع ابتدائي", "level": "ذوي الأداء المنخفض"}, {"name": "يوسف سعيد المطيري", "cls": "رابع ابتدائي", "level": "ذوي الأداء المنخفض"}, {"name": "تركي عبدالله الحربي", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "فسورة حاتم الحربي", "cls": "رابع ابتدائي", "level": "متوسط"}, {"name": "فهد متعب السبيعي", "cls": "رابع ابتدائي", "level": "متوسط"}];
+(function(){var full="عبد الرحمن فريج المطيري",short="عبدالرحمن فريج";var keep=null;state.students.forEach(function(st){if(st.name===short||st.name===full){if(!keep||st.id==="s4")keep=st;}});if(keep){keep.name=full;state.students=state.students.filter(function(st){return st===keep||(st.name!==short&&st.name!==full);});}})();
 (function(){ROSTER.forEach(function(r,i){var found=null;
 state.students.forEach(function(st){if(st.name===r.name||r.name.indexOf(st.name)>-1||st.name.indexOf(r.name)>-1)found=st;});
 if(found){found.name=r.name;found.cls=r.cls;found.level=r.level;}
