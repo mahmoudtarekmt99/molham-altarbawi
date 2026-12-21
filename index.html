@@ -323,6 +323,25 @@ button.subject:hover{border-color:var(--gold)}
 footer{text-align:center;color:var(--muted);padding:8px 16px 4px;line-height:1.9;font-size:15px}
 footer .heart{color:var(--gold);font-size:19px}
 footer img{width:120px;height:64px;object-fit:cover;object-position:center 32%;border-radius:14px;border:2px solid var(--gold);display:block;margin:0 auto 10px}
+
+/* v5 student books */
+.shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(min-width:700px){.shelf{grid-template-columns:repeat(3,1fr)}}
+.bookcover{position:relative;border:0;border-radius:8px 18px 18px 8px;padding:26px 16px 20px 26px;min-height:230px;color:#fff;text-align:center;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%}
+.bookcover:before{content:"";position:absolute;inset-inline-start:10px;top:0;bottom:0;width:8px;background:rgba(0,0,0,.35);border-radius:4px}
+.bookcover .bk{font-size:44px}.bookcover .bt{font-family:Cairo,sans-serif;font-size:15px;opacity:.92}
+.bookcover .bn{font-family:Cairo,sans-serif;font-size:23px;font-weight:900;line-height:1.35}
+.bookcover .bm{font-size:14px;opacity:.95}.bookcover .bp{background:rgba(255,255,255,.2);border-radius:999px;padding:4px 14px;font-weight:800}
+.bookpage{background:linear-gradient(180deg,#fff8ec,#fffdf6);color:#2b1d0f;border:2px solid #e8c98f;border-radius:8px 22px 22px 8px;padding:22px 20px 22px 30px;margin-bottom:16px;box-shadow:var(--shadow);position:relative}
+.bookpage:before{content:"";position:absolute;inset-inline-start:12px;top:14px;bottom:14px;width:3px;background:repeating-linear-gradient(180deg,#e8c98f 0 10px,transparent 10px 22px)}
+.bookpage h3{color:#9a4a00}.bookpage label{color:#5b3a12}
+.bookpage input[type=text],.bookpage textarea,.bookpage select{background:#fff;color:#2b1d0f;border-color:#e0c48f}
+.progress{height:16px;background:#f3e2c2;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#f5821f,#ffb25e)}
+.entry{background:#fff;border:1.5px solid #ecd3a3;border-radius:14px;padding:10px 14px;margin:8px 0;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.entry small{color:#8a6a3b}.entry button{border:0;background:#fde8d7;border-radius:10px;padding:6px 12px;min-height:40px}
+.moodrow{display:flex;gap:8px;flex-wrap:wrap}.moodrow button{font-size:30px;border:2px solid #e0c48f;background:#fff;border-radius:16px;padding:8px 14px}
+.moodrow button.sel{border-color:#f5821f;background:#fff1de}
+.savednote{color:#2e7d4f;font-weight:800;font-size:14px}
 </style>
 </head>
 <body>
@@ -363,8 +382,8 @@ footer img{width:120px;height:64px;object-fit:cover;object-position:center 32%;b
 
   <!-- STUDENTS -->
   <section class="view" id="view-students">
-    <h2>👦 صفحات الطلاب</h2>
-    <p class="sub">اضغط على اسم أي بطل لفتح صفحته: نقاطه، متابعته الأسبوعية، درجاته وتقييماته، وحضوره.</p>
+    <h2>📚 كتب الطلاب</h2>
+    <p class="sub">لكل طالب كتاب باسمه 📖 اضغط على كتابك وافتحه واملأ صفحاته بنفسك: أنا البطل، أهدافي، كلماتي الجديدة، مهامي، وإنجازاتي — ويُحفظ كل ما تكتبه على هذا الجهاز.</p>
     <div class="searchbar"><input type="search" id="search" placeholder="🔍 ابحث باسم الطالب…" aria-label="بحث باسم الطالب"></div>
     <div class="students" id="studentList"></div>
     <div class="card" style="margin-top:20px">
@@ -386,7 +405,7 @@ footer img{width:120px;height:64px;object-fit:cover;object-position:center 32%;b
 
   <!-- STUDENT PAGE -->
   <section class="view" id="view-student">
-    <button class="btn soft backbtn" onclick="go('students')">⬅ رجوع لكل الطلاب</button>
+    <button class="btn soft backbtn" onclick="go('students')">⬅ رجوع لرف الكتب</button>
     <div id="studentPage"></div>
   </section>
 
@@ -704,7 +723,7 @@ try {
   var saved = localStorage.getItem(KEY);
   state = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(SEED));
   if (!state.students || !state.students.length) state = JSON.parse(JSON.stringify(SEED));
-  if (!Array.isArray(state.opinions)) state.opinions = [];
+  if (!Array.isArray(state.opinions)) state.opinions = []; if (!state.books || typeof state.books!=="object") state.books = {};
 } catch(e){ state = JSON.parse(JSON.stringify(SEED)); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 save();
@@ -725,12 +744,12 @@ function levelPill(l){ return '<span class="pill'+(l==="متميز"||l==="متف
 
 /* ---------- Navigation ---------- */
 var SECTIONS=[
-  ["home","🏠 الرئيسية"],["students","👦 الطلاب"],["materials","📚 المواد"],
+  ["home","🏠 الرئيسية"],["students","📚 كتب الطلاب"],["materials","📚 المواد"],
   ["weekly","🗓️ المتابعة"],["quiz","❓ الأسئلة"],["games","🎮 الألعاب"],["grades","📝 الدرجات"],
   ["points","⭐ النقاط"],["attendance","✅ الحضور"],["initiative","💡 المبادرات"],["gallery","📸 الشواهد"],["parents","💬 آراء أولياء الأمور"],["meeting","🤝 اللقاء"]
 ];
 var TILES=[
-  ["students","👦","صفحات الطلاب","صفحة لكل بطل باسمه","t-green"],
+  ["students","📚","كتب الطلاب","كتاب لكل بطل باسمه — افتحه واملأه","t-green"],
   ["materials","📚","المواد والروابط","منصاتنا وألعابنا","t-blue"],
   ["weekly","🗓️","المتابعة الأسبوعية","تقييم وهدف كل أسبوع","t-teal"],
   ["quiz","❓","الأسئلة","لعبة بطل الكلمات","t-plum"],
@@ -763,15 +782,23 @@ function buildNav(){
 }
 
 /* ---------- Students ---------- */
+function bookOf(id){ if(!state.books) state.books={}; if(!state.books[id]) state.books[id]={hobby:"",subject:"",dream:"",word:"",goal:"",mood:"",message:"",words:[],tasks:[],achievements:[]}; return state.books[id]; }
+function bookProgress(id){ var b=bookOf(id), f=["hobby","subject","dream","word","goal","mood","message"], n=0;
+  f.forEach(function(k){ if(b[k]) n++; }); if(b.words.length)n++; if(b.tasks.length)n++; if(b.achievements.length)n++;
+  return Math.round(n/10*100); }
+var BOOKCOLORS=["linear-gradient(150deg,#b45309,#f5821f)","linear-gradient(150deg,#1e2a52,#3b4a8a)","linear-gradient(150deg,#7c2d12,#ea580c)","linear-gradient(150deg,#14532d,#22a06b)","linear-gradient(150deg,#581c87,#9333ea)","linear-gradient(150deg,#7f1d1d,#dc2626)"];
 function renderStudents(){
   var q=(document.getElementById("search").value||"").trim();
   var list=state.students.filter(function(s){ return !q || s.name.indexOf(q)>-1; });
-  document.getElementById("studentList").innerHTML = list.length ? list.map(function(s){
-    return '<button class="student" onclick="openStudent(\''+s.id+'\')">'+
-      '<span class="avatar">'+face(s)+'</span>'+
-      '<span><span class="nm">'+esc(s.name)+'</span><span class="meta" style="display:block">'+esc(s.cls)+' &nbsp;'+levelPill(s.level)+'</span></span>'+
-      '<span class="pts"><b>'+ar(s.points)+'</b><span>نقطة ⭐</span></span></button>';
-  }).join("") : '<div class="empty">لا يوجد بطل بهذا الاسم بعد 🔍<br>جرّب اسمًا آخر أو أضف طالبًا جديدًا بالأسفل.</div>';
+  document.getElementById("studentList").className="shelf";
+  document.getElementById("studentList").innerHTML = list.length ? list.map(function(s,i){
+    return '<button class="bookcover" style="background:'+BOOKCOLORS[i%BOOKCOLORS.length]+'" onclick="openStudent(\''+s.id+'\')">'+
+      '<span class="bk">📖</span><span class="bt">كتاب البطل — الملهم التربوي</span>'+
+      '<span class="bn">'+esc(s.name)+'</span>'+
+      '<span class="bm">'+esc(s.cls)+' • '+esc(s.level)+'</span>'+
+      '<span class="bp">⭐ '+ar(s.points)+' نقطة • امتلأ كتابي '+ar(bookProgress(s.id))+'٪</span>'+
+      '<span class="bm">اضغط لفتح كتابي وملئه ✏️</span></button>';
+  }).join("") : '<div class="empty">لا يوجد كتاب بهذا الاسم بعد 🔍</div>';
   document.getElementById("statStudents").textContent=ar(state.students.length);
   document.getElementById("statPoints").textContent=ar(state.students.reduce(function(a,s){return a+s.points;},0));
 }
@@ -782,9 +809,9 @@ function addStudent(){
     cls:document.getElementById("newClass").value.trim()||"رابع أ",
     level:document.getElementById("newLevel").value,
     points:Math.max(0, parseInt(document.getElementById("newPoints").value,10)||0)};
-  state.students.push(s); save(); refreshAll();
+  state.students.push(s); bookOf(s.id); save(); refreshAll();
   document.getElementById("newName").value="";
-  toast("🎉 أهلًا بالبطل الجديد <b>"+esc(s.name)+"</b>! تمت إضافته إلى صفحات الطلاب.");
+  toast("🎉 أهلًا بالبطل الجديد <b>"+esc(s.name)+"</b>! تم إنشاء كتابه باسمه على رف الكتب.");
 }
 function fillSelects(){
   var opts=state.students.map(function(s){
@@ -853,7 +880,63 @@ function renderStudentPage(){
     '<div class="mini"><b>'+ar(att.late)+'</b><span>متأخر ⏰</span></div>'+
     '<div class="mini"><b>'+ar(att.absent)+'</b><span>غائب ❌</span></div></div></div>';
 
-  document.getElementById("studentPage").innerHTML=html;
+  document.getElementById("studentPage").innerHTML=bookPagesHtml(s)+html;
+}
+
+
+/* ---------- v5: fill my book ---------- */
+var BOOKLET_URL="https://formflow-preserve-pdf.lovable.app/";
+function bookField(k,v){ var b=bookOf(currentStudent); b[k]=v; save();
+  var n=document.getElementById("savedNote"); if(n)n.textContent="✔ حُفظ في كتابي"; }
+function setMood(m){ bookField("mood",m); renderStudentPage(); }
+function addEntry(kind){
+  var b=bookOf(currentStudent);
+  if(kind==="words"){ var w=document.getElementById("bwWord").value.trim(), m=document.getElementById("bwMean").value.trim();
+    if(!w){toast("✏️ اكتب الكلمة أولًا يا بطل!");return;} b.words.push({w:w,m:m,date:new Date().toLocaleDateString("ar-EG")}); }
+  if(kind==="tasks"){ var t=document.getElementById("btTask").value.trim();
+    if(!t){toast("✏️ اكتب المهمة أولًا يا بطل!");return;} b.tasks.push({t:t,done:false,date:new Date().toLocaleDateString("ar-EG")}); }
+  if(kind==="achievements"){ var a=document.getElementById("baAch").value.trim();
+    if(!a){toast("✏️ اكتب إنجازك أولًا يا بطل!");return;} b.achievements.push({a:a,date:new Date().toLocaleDateString("ar-EG")}); }
+  save(); renderStudentPage(); toast("🎉 أُضيف إلى كتابك يا بطل!");
+}
+function toggleTask(i){ var b=bookOf(currentStudent); b.tasks[i].done=!b.tasks[i].done; save(); renderStudentPage(); }
+function delEntry(kind,i){ bookOf(currentStudent)[kind].splice(i,1); save(); renderStudentPage(); }
+function copyBookLink(id){ var link=location.origin+location.pathname+"#book-"+id;
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(link).then(function(){toast("🔗 نُسخ رابط كتابك — ابعته للطالب يدخل على كتابه مباشرة");}); }
+  else prompt("رابط كتاب الطالب:",link); }
+function bookPagesHtml(s){
+  var b=bookOf(s.id), pr=bookProgress(s.id);
+  function fld(label,k,ph){ return '<label>'+label+'</label><input type="text" value="'+esc(b[k])+'" placeholder="'+ph+'" oninput="bookField(\''+k+'\',this.value)">'; }
+  var h='<div class="bookpage"><h3>📖 كتابي أنا: '+esc(s.name)+'</h3>'+
+    '<p>أهلًا يا بطل 👋 هذا كتابك الخاص، املأ صفحاته بنفسك وسيُحفظ كل ما تكتبه هنا على هذا الجهاز.</p>'+
+    '<div class="progress"><i style="width:'+pr+'%"></i></div><p class="savednote" id="savedNote">امتلأ كتابي '+ar(pr)+'٪</p>'+
+    '<div class="pm"><a class="btn gold" target="_blank" rel="noopener" href="'+BOOKLET_URL+'">📕 افتح كتيب الملهم التفاعلي واملأه</a>'+
+    '<button class="btn soft" onclick="copyBookLink(\''+s.id+'\')">🔗 انسخ رابط كتابي</button></div>'+
+    '<p class="hint">في الكتيب التفاعلي: اكتب على النقاط، ارسم، وأضف صورك — وحمّل PDF قبل مغادرة الصفحة لأن كتابتك هناك لهذه الجلسة، ولكل طالب كتابته الخاصة.</p></div>';
+  h+='<div class="bookpage"><h3>🌟 صفحة: أنا البطل</h3>'+
+    fld("🎨 هوايتي المفضلة","hobby","مثال: كرة القدم والرسم")+
+    fld("📚 مادتي المفضلة","subject","مثال: اللغة الإنجليزية")+
+    fld("🚀 حلمي عندما أكبر","dream","مثال: مهندس / طبيب / معلم")+
+    fld("🔤 كلمة إنجليزية أحبها","word","مثال: Hero = بطل")+'</div>';
+  h+='<div class="bookpage"><h3>🎯 صفحة: هدفي هذا الأسبوع</h3>'+
+    '<label>هدفي</label><textarea placeholder="مثال: أحفظ ١٠ كلمات إنجليزية وأقرأ قصة قصيرة" oninput="bookField(\'goal\',this.value)">'+esc(b.goal)+'</textarea>'+
+    '<label>😊 كيف أشعر اليوم؟</label><div class="moodrow">'+
+    ["😀","🙂","😐","😴","💪"].map(function(m){return '<button class="'+(b.mood===m?"sel":"")+'" onclick="setMood(\''+m+'\')">'+m+'</button>';}).join("")+'</div></div>';
+  h+='<div class="bookpage"><h3>🔤 صفحة: كلماتي الجديدة</h3>'+
+    (b.words.length?b.words.map(function(x,i){return '<div class="entry"><span><b>'+esc(x.w)+'</b> — '+esc(x.m)+' <small>'+esc(x.date||"")+'</small></span><button onclick="delEntry(\'words\','+i+')">🗑️</button></div>';}).join(""):'<p>لا كلمات بعد — أضف أول كلمة تعلمتها اليوم 🌱</p>')+
+    '<label>الكلمة بالإنجليزية</label><input type="text" id="bwWord" placeholder="مثال: brave">'+
+    '<label>معناها</label><input type="text" id="bwMean" placeholder="مثال: شجاع">'+
+    '<button class="btn block" onclick="addEntry(\'words\')">➕ أضف الكلمة إلى كتابي</button></div>';
+  h+='<div class="bookpage"><h3>✅ صفحة: مهامي وواجبي</h3>'+
+    (b.tasks.length?b.tasks.map(function(x,i){return '<div class="entry"><span>'+(x.done?"✅":"⬜")+' '+esc(x.t)+' <small>'+esc(x.date||"")+'</small></span><span><button onclick="toggleTask('+i+')">'+(x.done?"إلغاء":"تم ✔")+'</button> <button onclick="delEntry(\'tasks\','+i+')">🗑️</button></span></div>';}).join(""):'<p>لا مهام بعد — اكتب واجب اليوم 📝</p>')+
+    '<label>مهمة جديدة</label><input type="text" id="btTask" placeholder="مثال: حل واجب الإنجليزية صفحة ٢٠">'+
+    '<button class="btn block" onclick="addEntry(\'tasks\')">➕ أضف المهمة</button></div>';
+  h+='<div class="bookpage"><h3>🏆 صفحة: إنجازاتي ورسالتي لمعلمي</h3>'+
+    (b.achievements.length?b.achievements.map(function(x,i){return '<div class="entry"><span>🏅 '+esc(x.a)+' <small>'+esc(x.date||"")+'</small></span><button onclick="delEntry(\'achievements\','+i+')">🗑️</button></div>';}).join(""):'<p>لا إنجازات مسجلة بعد — أول إنجاز قريب يا بطل 💪</p>')+
+    '<label>إنجاز جديد</label><input type="text" id="baAch" placeholder="مثال: فزت في لعبة Kahoot">'+
+    '<button class="btn block" onclick="addEntry(\'achievements\')">➕ سجّل إنجازي</button>'+
+    '<label>💌 رسالتي لمعلمي أ. محمود طارق</label><textarea placeholder="اكتب ما تريد قوله لمعلمك…" oninput="bookField(\'message\',this.value)">'+esc(b.message)+'</textarea></div>';
+  return h;
 }
 
 /* ---------- Materials ---------- */
@@ -1433,7 +1516,8 @@ document.getElementById("attDate").value =
   today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
 document.getElementById("attDate").addEventListener("change", renderAttendance);
 refreshAll();
-go("home");
+var _bm=(location.hash||"").match(/book-([A-Za-z0-9_-]+)/);
+if(_bm && byId(_bm[1])){ openStudent(_bm[1]); } else { go("home"); }
 </script>
 <button id="installBtn" style="position:fixed;bottom:18px;inset-inline-end:18px;z-index:9999;background:#f5821f;color:#fff;border:0;border-radius:999px;padding:14px 22px;font-weight:900;font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer">📲 ثبّت التطبيق</button>
 <script>
