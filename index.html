@@ -1184,6 +1184,48 @@ select,input[type=file]{width:100%;padding:12px;border-radius:12px;border:2px so
 <section class="view" id="view-charter"><h2>🤝 ميثاق الشراكة</h2><p class="sub">اتفاق بين المعلم وولي الأمر والبطل على أهداف واضحة، يوقّع عليه كل بطل مع أسرته.</p>
 <div class="card"><h3>📜 بنود الميثاق</h3><div id="chClauses"></div></div>
 <div class="card"><label>البطل</label><select id="chStudent" class="v17stu" onchange="renderCharter()"></select><label>هدف البطل هذا الفصل 🎯</label><input type="text" id="chGoal" placeholder="مثال: أقرأ ١٠٠ كلمة إنجليزية بثقة"><label>توقيع المعلم</label><input type="text" id="chTeacher" placeholder="أ. محمود طارق"><label>توقيع ولي الأمر</label><input type="text" id="chParent" placeholder="اسم ولي الأمر"><label>توقيع البطل</label><input type="text" id="chHero" placeholder="اسم البطل"><label class="v16check"><input type="checkbox" id="chAgree"> نوافق على بنود الميثاق ونلتزم بها معًا 🤝</label><button class="btn gold block" onclick="signCharter()">✍️ وقّع الميثاق</button><div id="chStatus"></div></div></section>
+
+<section class="view" id="view-museum"><h2>🏛️ متحف الكلمات</h2><p class="sub">كل كلمة لها بطاقة متحف: صورة ووصف وصوت البطل وهو ينطقها. التسجيلات على هذا الجهاز فقط.</p>
+<div class="card"><label>البطل</label><select id="muStudent" class="v18stu"></select><label>الكلمة بالإنجليزية</label><input type="text" id="muWord" dir="ltr" placeholder="brave"><label>الصورة (إيموجي)</label><input type="text" id="muEmoji" placeholder="🦁"><label>معناها ووصفها</label><input type="text" id="muDesc" placeholder="شجاع — لا يخاف"><label>جملة مثال بالإنجليزية</label><input type="text" id="muExample" dir="ltr" placeholder="I am brave."><button class="btn gold block" onclick="addMuseum()">🏛️ أضف بطاقة المتحف</button>
+<button class="btn soft block" id="muRecBtn" onclick="toggleRec('museum','muStudent','muWord')">🎙️ سجّل صوتك وأنت تنطق الكلمة</button><p class="hint" id="muRecHint"></p></div>
+<div class="card"><h3>🏛️ قاعة المتحف</h3><div id="muGrid" class="v16grid"></div><div id="muAudio"></div></div></section>
+
+<section class="view" id="view-ship"><h2>⛵ سفينة الأبطال</h2><p class="sub">فصلنا سفينة واحدة، ولكل بطل دور في الرحلة حتى نصل إلى جزيرة الكلمات.</p>
+<div class="card"><label>وجهة رحلتنا هذا الأسبوع 🏝️</label><input type="text" id="shipDest" placeholder="مثال: جزيرة الكلمات — ١٠٠ كلمة جديدة"><button class="btn gold block" onclick="saveShip()">⛵ احفظ الوجهة</button><div id="shipDestView"></div></div>
+<div class="card"><label>البطل</label><select id="shipStudent" class="v18stu"></select><label>دوره على السفينة</label><select id="shipRole"></select><button class="btn gold block" onclick="assignShipRole()">⚓ عيّن الدور</button><button class="btn soft block" onclick="rotateShipRoles()">🔄 دوّر أدوار الطاقم</button></div>
+<div class="card"><h3>⚓ طاقم السفينة</h3><div id="shipCrew" class="v16grid"></div></div></section>
+
+<section class="view" id="view-inventions"><h2>🔬 مختبر الاختراعات</h2><p class="sub">كل بطل مخترع: يخترع أداة تحل مشكلة ويقدمها بالإنجليزية.</p>
+<div class="card"><label>المخترع</label><select id="invStudent" class="v18stu"></select><label>اسم الاختراع بالإنجليزية</label><input type="text" id="invName" dir="ltr" placeholder="Homework Helper Robot"><label>المشكلة التي يحلها</label><input type="text" id="invProblem" placeholder="يساعدني أن أنظم واجبي"><label>جملة التقديم بالإنجليزية</label><input type="text" id="invPitch" dir="ltr" placeholder="This is my invention. It helps me every day."><button class="btn gold block" onclick="addInvention()">🔬 اعرض اختراعي (+١٠ نقاط)</button></div>
+<div class="card"><h3>💡 معرض الاختراعات</h3><div id="invList"></div></div></section>
+
+<section class="view" id="view-radio"><h2>📻 راديو مُلهم</h2><p class="sub">إذاعة أسبوعية قصيرة بصوت الأبطال: كلمة اليوم، خبر الفصل، وتشجيع. الحلقات على هذا الجهاز فقط.</p>
+<div class="card"><label>المذيع</label><select id="raStudent" class="v18stu"></select><label>عنوان الحلقة</label><input type="text" id="raTitle" placeholder="حلقة هذا الأسبوع: كلمة اليوم"><label>نص الإذاعة (اقرأه أثناء التسجيل)</label><textarea id="raScript" rows="3" dir="ltr" placeholder="Hello heroes! Welcome to Molhem Radio. Our word today is..."></textarea>
+<button class="btn gold block" id="raRecBtn" onclick="toggleRec('radio','raStudent','raTitle')">🎙️ ابدأ تسجيل الحلقة</button><p class="hint" id="raRecHint"></p></div>
+<div class="card"><h3>📻 حلقات راديو مُلهم</h3><div id="raList"></div></div></section>
+
+<section class="view" id="view-schooltreasure"><h2>🗝️ كنز المدرسة</h2><p class="sub">بحث عن الكنز داخل المدرسة بتعليمات بالإنجليزية — اتبع المحطات بالترتيب حتى تجد الكنز.</p>
+<div class="card"><label>البطل أو الفريق</label><select id="stStudent" class="v18stu" onchange="renderSchoolTreasure()"></select><div id="stStations"></div></div></section>
+
+<section class="view" id="view-wishes"><h2>🌠 جدار الأمنيات</h2><p class="sub">أمنية كل بطل على الجدار، ومعها خطوة صغيرة لتحقيقها.</p>
+<div class="card"><label>البطل</label><select id="wiStudent" class="v18stu"></select><label>أمنيتي 🌠</label><input type="text" id="wiWish" placeholder="أتمنى أن أقرأ قصة إنجليزية كاملة"><label>خطوتي الأولى لتحقيقها</label><input type="text" id="wiStep" placeholder="أقرأ ٥ كلمات كل يوم"><button class="btn gold block" onclick="addWish()">🌠 علّق أمنيتي على الجدار</button></div>
+<div class="card"><h3>🌠 جدار أمنيات الأبطال</h3><div id="wiWall" class="v16grid"></div></div></section>
+
+<section class="view" id="view-kitchen"><h2>👨‍🍳 مطبخ الكلمات</h2><p class="sub">وصفة بسيطة بالمقادير والخطوات بالإنجليزية — اطبخ بالكلمات!</p>
+<div class="card"><label>الشيف البطل</label><select id="kiStudent" class="v18stu"></select><label>اسم الوصفة بالإنجليزية</label><input type="text" id="kiName" dir="ltr" placeholder="Fruit Salad"><label>المقادير بالإنجليزية (سطر لكل مكوّن)</label><textarea id="kiIngredients" rows="4" dir="ltr" placeholder="an apple&#10;a banana&#10;some grapes"></textarea><label>الخطوات بالإنجليزية</label><textarea id="kiSteps" rows="3" dir="ltr" placeholder="First, wash the fruit. Then cut it. Finally, eat and enjoy!"></textarea><button class="btn gold block" onclick="addRecipe()">👨‍🍳 انشر وصفتي (+٥ نقاط)</button></div>
+<div class="card"><h3>📖 كتاب وصفات الأبطال</h3><div id="kiList"></div></div></section>
+
+<section class="view" id="view-cinema"><h2>🎬 سينما الأبطال</h2><p class="sub">فيلم قصير من تمثيل الأبطال — أضف رابط الفيلم أو ارفع ملفه على هذا الجهاز.</p>
+<div class="card"><label>البطل</label><select id="ciStudent" class="v18stu"></select><label>عنوان الفيلم</label><input type="text" id="ciTitle" placeholder="مثال: The Brave Hero"><label>رابط الفيلم (اختياري)</label><input type="text" id="ciLink" dir="ltr" placeholder="https://..."><label>أو ارفع ملف الفيديو من الجهاز</label><input type="file" id="ciFile" accept="video/*"><button class="btn gold block" onclick="addFilm()">🎬 اعرض فيلمنا في السينما</button><p class="hint">الملفات المرفوعة تُحفظ على هذا الجهاز فقط ولا تنتقل لجهاز آخر.</p></div>
+<div class="card"><h3>🍿 أفلام الأبطال</h3><div id="ciList"></div></div></section>
+
+<section class="view" id="view-valuesgarden"><h2>🌳 حديقة القيم</h2><p class="sub">كل قيمة شجرة في حديقتنا، وتكبر كلما تصرف الأبطال بها.</p>
+<div class="card"><div id="vgTrees" class="v16grid"></div></div>
+<div class="card"><label>البطل</label><select id="vgStudent" class="v18stu"></select><label>القيمة</label><select id="vgValue"></select><label>التصرف الجميل</label><input type="text" id="vgNote" placeholder="ساعد زميله في قراءة الكلمات"><button class="btn gold block" onclick="addValueAct()">🌱 اسقِ الشجرة (+٥ نقاط)</button><div id="vgLog"></div></div></section>
+
+<section class="view" id="view-telescope"><h2>🔭 تليسكوب المستقبل</h2><p class="sub">انظر بالتليسكوب: كيف ترى نفسك بعد ١٠ سنين؟ ارسم بالكلمات واحكِ بالإنجليزية.</p>
+<div class="card"><label>البطل</label><select id="teStudent" class="v18stu" onchange="renderTelescope()"></select><label>أنا بعد ١٠ سنين (إيموجي يمثلني)</label><input type="text" id="teEmoji" placeholder="👨‍⚕️🚀"><label>حلمي وخطتي</label><textarea id="teText" rows="3" placeholder="بعد ١٠ سنين هكون... وخطتي أن..."></textarea><label>جملتي بالإنجليزية</label><input type="text" id="teEnglish" dir="ltr" placeholder="In ten years, I will be a doctor. I will help people."><button class="btn gold block" onclick="saveTelescope()">🔭 احفظ صورة مستقبلي</button></div>
+<div class="card"><h3>🌌 سماء أحلام الأبطال</h3><div id="teGrid" class="v16grid"></div></div></section>
 </main>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="صورة مكبرة من معرض الشواهد">
@@ -1253,7 +1295,7 @@ function levelPill(l){ return '<span class="pill'+(l==="متميز"||l==="متف
 var SECTIONS=[
   ["home","🏠 الرئيسية"],["students","📚 كتب الطلاب"],["dreams","🚀 وظيفة أحلامي"],["smartcity","🏙️ مدينة الكلمات"],["materials","📚 المواد"],
   ["weekly","🗓️ المتابعة"],["quiz","❓ الأسئلة"],["games","🎮 الألعاب"],["grades","📝 الدرجات"],
-  ["points","⭐ النقاط"],["attendance","✅ الحضور"],["initiative","💡 المبادرات"],["gallery","📸 الشواهد"],["parents","💬 آراء أولياء الأمور"],["committee","🗂️ ملف اللجنة"],["competitions","🏆 المسابقات"],["roles","🎭 أدوار الطلاب"],["tasks","📩 طلبات المهام"],["teacher","🧑‍🏫 لوحة المعلم"],["development","📈 التطور وقياس الأثر"],["drive","📁 ملفات درايف"],["meeting","🤝 اللقاء"],["passport","🛂 جواز البطل"],["treasure","🗺️ خريطة الكنز"],["voice","🎙️ صوت البطل"],["family","👨‍👩‍👧 تحدي العائلة"],["honorseat","🪑 مقعد الشرف"],["ambassador","🌟 سفير الكلمات"],["careers","💼 يوم المهن"],["magazine","📰 مجلة الملهم"],["honorboard","🏆 لوحة الشرف"],["letter","💌 رسالة لنفسي"],["about","🌱 عن مُلهم"],["agreements","🤝 اتفاقات الفريق"],["camp","🏕️ أهداف المعسكر"],["cards","💌 بطاقات تحفيزية"],["occasions","🌙 مناسبات مُلهم"],["starofday","⭐ نجم اليوم"],["wheel","🎡 عجلة الحظ"],["surprise","🎁 صندوق المفاجآت"],["classmap","🌟 خريطة إنجاز الفصل"],["challenge7","📅 تحدي ٧ أيام"],["secretword","🔑 كلمة السر"],["herogallery","🖼️ معرض الأبطال"],["podcast","🎧 بودكاست الأبطال"],["encourage","💬 رسائل تشجيع"],["certificate","🏅 شهادة بطل الأسبوع"],["herocity","🏘️ مدينة الأبطال"],["robot","🤖 روبوت مُلهم"],["secretmission","🕵️ المهمة السرية"],["pointsshop","🛒 سوق النقاط"],["worldtrip","🌍 رحلة حول العالم"],["theatre","🎭 مسرح الأبطال"],["riddle","🧩 لغز الأسبوع"],["noarabic","🗣️ يوم بلا عربي"],["storybook","📖 كتاب قصص الفصل"],["fingerprint","👆 بصمة البطل"],["pride","💌 رسالة فخر"],["thankswall","🌹 لوحة شكر الأهالي"],["suggestions","📮 صندوق اقتراحات الأهالي"],["monthlymeeting","📅 لقاء شهري قصير"],["charter","🤝 ميثاق الشراكة"]
+  ["points","⭐ النقاط"],["attendance","✅ الحضور"],["initiative","💡 المبادرات"],["gallery","📸 الشواهد"],["parents","💬 آراء أولياء الأمور"],["committee","🗂️ ملف اللجنة"],["competitions","🏆 المسابقات"],["roles","🎭 أدوار الطلاب"],["tasks","📩 طلبات المهام"],["teacher","🧑‍🏫 لوحة المعلم"],["development","📈 التطور وقياس الأثر"],["drive","📁 ملفات درايف"],["meeting","🤝 اللقاء"],["passport","🛂 جواز البطل"],["treasure","🗺️ خريطة الكنز"],["voice","🎙️ صوت البطل"],["family","👨‍👩‍👧 تحدي العائلة"],["honorseat","🪑 مقعد الشرف"],["ambassador","🌟 سفير الكلمات"],["careers","💼 يوم المهن"],["magazine","📰 مجلة الملهم"],["honorboard","🏆 لوحة الشرف"],["letter","💌 رسالة لنفسي"],["about","🌱 عن مُلهم"],["agreements","🤝 اتفاقات الفريق"],["camp","🏕️ أهداف المعسكر"],["cards","💌 بطاقات تحفيزية"],["occasions","🌙 مناسبات مُلهم"],["starofday","⭐ نجم اليوم"],["wheel","🎡 عجلة الحظ"],["surprise","🎁 صندوق المفاجآت"],["classmap","🌟 خريطة إنجاز الفصل"],["challenge7","📅 تحدي ٧ أيام"],["secretword","🔑 كلمة السر"],["herogallery","🖼️ معرض الأبطال"],["podcast","🎧 بودكاست الأبطال"],["encourage","💬 رسائل تشجيع"],["certificate","🏅 شهادة بطل الأسبوع"],["herocity","🏘️ مدينة الأبطال"],["robot","🤖 روبوت مُلهم"],["secretmission","🕵️ المهمة السرية"],["pointsshop","🛒 سوق النقاط"],["worldtrip","🌍 رحلة حول العالم"],["theatre","🎭 مسرح الأبطال"],["riddle","🧩 لغز الأسبوع"],["noarabic","🗣️ يوم بلا عربي"],["storybook","📖 كتاب قصص الفصل"],["fingerprint","👆 بصمة البطل"],["pride","💌 رسالة فخر"],["thankswall","🌹 لوحة شكر الأهالي"],["suggestions","📮 صندوق اقتراحات الأهالي"],["monthlymeeting","📅 لقاء شهري قصير"],["charter","🤝 ميثاق الشراكة"],["museum","🏛️ متحف الكلمات"],["ship","⛵ سفينة الأبطال"],["inventions","🔬 مختبر الاختراعات"],["radio","📻 راديو مُلهم"],["schooltreasure","🗝️ كنز المدرسة"],["wishes","🌠 جدار الأمنيات"],["kitchen","👨‍🍳 مطبخ الكلمات"],["cinema","🎬 سينما الأبطال"],["valuesgarden","🌳 حديقة القيم"],["telescope","🔭 تليسكوب المستقبل"]
 ];
 var TILES=[
   ["students","📚","كتب الطلاب","كتاب لكل بطل باسمه — افتحه واملأه","t-green"],
@@ -1268,7 +1310,7 @@ var TILES=[
   ["initiative","💡","المبادرات","بطل الكلمات، مدينة الأبطال، التكريم ورسالة ولي الأمر","t-deep"],
   ["gallery","📸","معرض الشواهد","صور الأنشطة والمسابقات والتكريم — اضغط للتكبير","t-orange"],
   ["games","🎮","الألعاب","ذاكرة وصح/خطأ وترتيب حروف — واكسب نقاطًا","t-plum"],
-  ["committee","🗂️","ملف اللجنة ١-٨","كل متطلبات اللقاء مرقمة وتفاعلية","t-deep"],["competitions","🏆","المسابقات والتكريم","مشاركات، إذاعة، موهبتي وشهادات","t-gold"],["drive","📁","ملفات درايف","أيقونة لكل مجلد في ملف الملهم","t-deep"],["roles","🎭","أدوار الطلاب","قائد، مذيع، مصور شواهد وحارس المدينة — تدوير أسبوعي","t-teal"],["tasks","📩","طلبات المهام والرفع","اطلب فيديو أو صورة من كل طالب مع إذن ولي الأمر","t-orange"],["teacher","🧑‍🏫","لوحة متابعة المعلم","تسليمات الطلاب واعتمادها ومنح النقاط","t-deep"],["development","📈","مراحل التطور وقياس الأثر","ملف إكسيل لكل طالب، قبل/بعد، وشواهد مصورة إبداعية","t-gold"],["parents","💬","آراء أولياء الأمور","شاركنا رأيك وتقييمك بالنجوم","t-rose"],["passport","🛂","جواز سفر البطل","أختام مهارات ومسابقات لكل بطل","t-gold"],["treasure","🗺️","خريطة كنز الكلمات","محطات كلمات حتى كنز بطل الأسبوع","t-orange"],["voice","🎙️","صوت البطل","سجّل قراءتك وقارن تقدمك","t-plum"],["family","👨‍👩‍👧","تحدي العائلة","مهمة أسبوعية مع ولي الأمر","t-rose"],["honorseat","🪑","مقعد الشرف","بطل كل أسبوع يقدم أمام الفصل","t-gold"],["ambassador","🌟","سفير الكلمات","علّم زميلك 5 كلمات واكسب نقاطًا","t-teal"],["careers","💼","يوم المهن الحقيقي","ضيوف يحكون عن وظائفهم","t-blue"],["magazine","📰","مجلة الملهم","أفضل أعمال الشهر جاهزة للطباعة","t-deep"],["honorboard","🏆","لوحة الشرف الحية","ترتيب النقاط على شاشة الفصل","t-gold"],["letter","💌","رسالة من البطل لنفسه","هدف يُقفل ويُفتح في موعده","t-rose"],["about","🌱","عن مُلهم","من نحن، رسالتنا، برامجنا — انضم إلينا","t-green"],["agreements","🤝","اتفاقات فريق مُلهم","عشرة اتفاقات نصنع بها فريقًا يتعلم وينمو","t-teal"],["camp","🏕️","أهداف المعسكر","Camp Goals: شخصية أفضل وسلوك إيجابي","t-green"],["cards","💌","البطاقات التحفيزية","كلمات تصل للقلب وإطارات من صنع الأبطال","t-rose"],["occasions","🌙","مناسبات مُلهم","رمضان والعيد ويوم المعلم بهوية مُلهم","t-gold"],["starofday","⭐","نجم اليوم","بطل يقدم كلمة اليوم","t-gold"],["wheel","🎡","عجلة الحظ","تحدي أو مكافأة","t-plum"],["surprise","🎁","صندوق المفاجآت","مكافأة سرية بعد المهمة","t-rose"],["classmap","🌟","خريطة إنجاز الفصل","نجوم إنجاز جماعي","t-gold"],["challenge7","📅","تحدي ٧ أيام","مهمة صغيرة كل يوم","t-teal"],["secretword","🔑","كلمة السر","استخدمها في جملة واكسب","t-deep"],["herogallery","🖼️","معرض الأبطال","أفضل أعمال الأبطال","t-orange"],["podcast","🎧","بودكاست الأبطال","حلقات قصيرة بأصواتهم","t-plum"],["encourage","💬","رسائل تشجيع","شجع زميلك بكلمة","t-rose"],["certificate","🏅","شهادة بطل الأسبوع","شهادة جاهزة للطباعة","t-gold"],["herocity","🏘️","مدينة الأبطال","بيت يكبر مع نقاطك","t-green"],["robot","🤖","روبوت مُلهم","مساعدك المشجع","t-blue"],["secretmission","🕵️","المهمة السرية","مهمة مخفية لبطل الأسبوع","t-deep"],["pointsshop","🛒","سوق النقاط","بدّل نقاطك بمكافآت","t-orange"],["worldtrip","🌍","رحلة حول العالم","دول وكلمات جديدة","t-blue"],["theatre","🎭","مسرح الأبطال","مشاهد تمثيلية قصيرة","t-plum"],["riddle","🧩","لغز الأسبوع","حل اللغز وافتح الكنز","t-teal"],["noarabic","🗣️","يوم بلا عربي","عداد جمل إنجليزية","t-green"],["storybook","📖","كتاب قصص الفصل","صفحة لكل بطل","t-rose"],["fingerprint","👆","بصمة البطل","بصمة إنجازك على اللوحة","t-gold"],["pride","💌","رسالة فخر","رسالة تشجيع من ولي الأمر تظهر في صفحة ابنه","t-rose"],["thankswall","🌹","لوحة شكر الأهالي","شكر علني لأولياء الأمور المشاركين","t-gold"],["suggestions","📮","صندوق اقتراحات الأهالي","أفكاركم تطوّر المبادرة","t-teal"],["monthlymeeting","📅","لقاء قصير شهري","عرض إنجازات الأبطال على الأهالي","t-blue"],["charter","🤝","ميثاق الشراكة","اتفاق المعلم وولي الأمر والبطل على أهداف واضحة","t-green"]
+  ["committee","🗂️","ملف اللجنة ١-٨","كل متطلبات اللقاء مرقمة وتفاعلية","t-deep"],["competitions","🏆","المسابقات والتكريم","مشاركات، إذاعة، موهبتي وشهادات","t-gold"],["drive","📁","ملفات درايف","أيقونة لكل مجلد في ملف الملهم","t-deep"],["roles","🎭","أدوار الطلاب","قائد، مذيع، مصور شواهد وحارس المدينة — تدوير أسبوعي","t-teal"],["tasks","📩","طلبات المهام والرفع","اطلب فيديو أو صورة من كل طالب مع إذن ولي الأمر","t-orange"],["teacher","🧑‍🏫","لوحة متابعة المعلم","تسليمات الطلاب واعتمادها ومنح النقاط","t-deep"],["development","📈","مراحل التطور وقياس الأثر","ملف إكسيل لكل طالب، قبل/بعد، وشواهد مصورة إبداعية","t-gold"],["parents","💬","آراء أولياء الأمور","شاركنا رأيك وتقييمك بالنجوم","t-rose"],["passport","🛂","جواز سفر البطل","أختام مهارات ومسابقات لكل بطل","t-gold"],["treasure","🗺️","خريطة كنز الكلمات","محطات كلمات حتى كنز بطل الأسبوع","t-orange"],["voice","🎙️","صوت البطل","سجّل قراءتك وقارن تقدمك","t-plum"],["family","👨‍👩‍👧","تحدي العائلة","مهمة أسبوعية مع ولي الأمر","t-rose"],["honorseat","🪑","مقعد الشرف","بطل كل أسبوع يقدم أمام الفصل","t-gold"],["ambassador","🌟","سفير الكلمات","علّم زميلك 5 كلمات واكسب نقاطًا","t-teal"],["careers","💼","يوم المهن الحقيقي","ضيوف يحكون عن وظائفهم","t-blue"],["magazine","📰","مجلة الملهم","أفضل أعمال الشهر جاهزة للطباعة","t-deep"],["honorboard","🏆","لوحة الشرف الحية","ترتيب النقاط على شاشة الفصل","t-gold"],["letter","💌","رسالة من البطل لنفسه","هدف يُقفل ويُفتح في موعده","t-rose"],["about","🌱","عن مُلهم","من نحن، رسالتنا، برامجنا — انضم إلينا","t-green"],["agreements","🤝","اتفاقات فريق مُلهم","عشرة اتفاقات نصنع بها فريقًا يتعلم وينمو","t-teal"],["camp","🏕️","أهداف المعسكر","Camp Goals: شخصية أفضل وسلوك إيجابي","t-green"],["cards","💌","البطاقات التحفيزية","كلمات تصل للقلب وإطارات من صنع الأبطال","t-rose"],["occasions","🌙","مناسبات مُلهم","رمضان والعيد ويوم المعلم بهوية مُلهم","t-gold"],["starofday","⭐","نجم اليوم","بطل يقدم كلمة اليوم","t-gold"],["wheel","🎡","عجلة الحظ","تحدي أو مكافأة","t-plum"],["surprise","🎁","صندوق المفاجآت","مكافأة سرية بعد المهمة","t-rose"],["classmap","🌟","خريطة إنجاز الفصل","نجوم إنجاز جماعي","t-gold"],["challenge7","📅","تحدي ٧ أيام","مهمة صغيرة كل يوم","t-teal"],["secretword","🔑","كلمة السر","استخدمها في جملة واكسب","t-deep"],["herogallery","🖼️","معرض الأبطال","أفضل أعمال الأبطال","t-orange"],["podcast","🎧","بودكاست الأبطال","حلقات قصيرة بأصواتهم","t-plum"],["encourage","💬","رسائل تشجيع","شجع زميلك بكلمة","t-rose"],["certificate","🏅","شهادة بطل الأسبوع","شهادة جاهزة للطباعة","t-gold"],["herocity","🏘️","مدينة الأبطال","بيت يكبر مع نقاطك","t-green"],["robot","🤖","روبوت مُلهم","مساعدك المشجع","t-blue"],["secretmission","🕵️","المهمة السرية","مهمة مخفية لبطل الأسبوع","t-deep"],["pointsshop","🛒","سوق النقاط","بدّل نقاطك بمكافآت","t-orange"],["worldtrip","🌍","رحلة حول العالم","دول وكلمات جديدة","t-blue"],["theatre","🎭","مسرح الأبطال","مشاهد تمثيلية قصيرة","t-plum"],["riddle","🧩","لغز الأسبوع","حل اللغز وافتح الكنز","t-teal"],["noarabic","🗣️","يوم بلا عربي","عداد جمل إنجليزية","t-green"],["storybook","📖","كتاب قصص الفصل","صفحة لكل بطل","t-rose"],["fingerprint","👆","بصمة البطل","بصمة إنجازك على اللوحة","t-gold"],["pride","💌","رسالة فخر","رسالة تشجيع من ولي الأمر تظهر في صفحة ابنه","t-rose"],["thankswall","🌹","لوحة شكر الأهالي","شكر علني لأولياء الأمور المشاركين","t-gold"],["suggestions","📮","صندوق اقتراحات الأهالي","أفكاركم تطوّر المبادرة","t-teal"],["monthlymeeting","📅","لقاء قصير شهري","عرض إنجازات الأبطال على الأهالي","t-blue"],["charter","🤝","ميثاق الشراكة","اتفاق المعلم وولي الأمر والبطل على أهداف واضحة","t-green"],["museum","🏛️","متحف الكلمات","بطاقة متحف لكل كلمة بصوت البطل","t-gold"],["ship","⛵","سفينة الأبطال","لكل بطل دور في رحلة الفصل","t-blue"],["inventions","🔬","مختبر الاختراعات","اخترع وقدم اختراعك بالإنجليزية","t-plum"],["radio","📻","راديو مُلهم","إذاعة أسبوعية بصوت الأبطال","t-rose"],["schooltreasure","🗝️","كنز المدرسة","تعليمات إنجليزية حتى الكنز","t-gold"],["wishes","🌠","جدار الأمنيات","أمنيتك وخطوتك الأولى","t-deep"],["kitchen","👨‍🍳","مطبخ الكلمات","وصفة بالمقادير بالإنجليزية","t-orange"],["cinema","🎬","سينما الأبطال","فيلم قصير من تمثيل الأبطال","t-plum"],["valuesgarden","🌳","حديقة القيم","شجرة تكبر مع كل تصرف جميل","t-green"],["telescope","🔭","تليسكوب المستقبل","أنا بعد ١٠ سنين","t-deep"]
 ];
 var currentStudent=null;
 function go(view){
@@ -2832,6 +2874,219 @@ function signCharter(){ var id=v17val("chStudent");
 var V17RENDER={pride:renderPride,thankswall:renderThanks,suggestions:renderSuggestions,monthlymeeting:renderMeeting,charter:renderCharter};
 var _goV17=go; go=function(view){ _goV17(view); v17opts(); if(V17RENDER[view])V17RENDER[view](); };
 v17opts(); Object.keys(V17RENDER).forEach(function(k){ try{V17RENDER[k]();}catch(e){} });
+</script>
+
+<script>
+/* ===== v18: creative ideas ===== */
+if(!state.v18) state.v18={};
+var V18=state.v18;
+V18.museum=V18.museum||[]; V18.ship=V18.ship||{dest:"",roles:{}}; V18.inventions=V18.inventions||[];
+V18.treasure=V18.treasure||{}; V18.treasureDone=V18.treasureDone||[]; V18.wishes=V18.wishes||[];
+V18.recipes=V18.recipes||[]; V18.films=V18.films||[]; V18.values=V18.values||{}; V18.valueLog=V18.valueLog||[];
+V18.future=V18.future||{}; V18.audio=V18.audio||[];
+function v18save(){ state.v18=V18; save(); }
+function v18val(id){ return document.getElementById(id).value; }
+function v18date(){ return new Date().toISOString().slice(0,10); }
+function v18opts(){ document.querySelectorAll(".v18stu").forEach(function(el){ var v=el.value;
+  el.innerHTML=state.students.map(function(st){return '<option value="'+st.id+'">'+esc(st.name)+'</option>';}).join("");
+  if(v)el.value=v; }); }
+function v18points(id,n){ var st=byId(id); if(st){st.points=Math.max(0,(st.points||0)+n);} v18save();
+  if(typeof renderStudents==="function")renderStudents(); }
+function v18speak(txt){ try{ var u=new SpeechSynthesisUtterance(txt); u.lang="en-US"; u.rate=0.8; speechSynthesis.speak(u);}catch(e){ toast("🔊 الصوت غير متاح في هذا المتصفح"); } }
+/* local media (audio/video) in IndexedDB — this device only */
+function v18db(){ return new Promise(function(res,rej){ if(!window.indexedDB)return rej(new Error("no idb"));
+  var r=indexedDB.open("molham-v18",1); r.onupgradeneeded=function(){r.result.createObjectStore("media");};
+  r.onsuccess=function(){res(r.result);}; r.onerror=function(){rej(r.error);}; }); }
+function v18put(id,blob){ return v18db().then(function(db){ return new Promise(function(res,rej){
+  var tx=db.transaction("media","readwrite"); tx.objectStore("media").put(blob,id);
+  tx.oncomplete=res; tx.onerror=function(){rej(tx.error);}; }); }); }
+function v18get(id){ return v18db().then(function(db){ return new Promise(function(res,rej){
+  var q=db.transaction("media").objectStore("media").get(id);
+  q.onsuccess=function(){res(q.result||null);}; q.onerror=function(){rej(q.error);}; }); }); }
+var _rec=null,_recChunks=[],_recKind=null,_recStudent=null,_recTitleEl=null;
+function toggleRec(kind,studentEl,titleEl){
+  var btn=document.getElementById(kind==="museum"?"muRecBtn":"raRecBtn");
+  var hint=document.getElementById(kind==="museum"?"muRecHint":"raRecHint");
+  if(_rec){ _rec.stop(); return; }
+  if(!navigator.mediaDevices||!window.MediaRecorder){ hint.textContent="🎙️ التسجيل يحتاج متصفحًا داعمًا مثل كروم وإذن الميكروفون."; return; }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    _recChunks=[]; _recKind=kind; _recStudent=v18val(studentEl); _recTitleEl=titleEl;
+    _rec=new MediaRecorder(stream);
+    _rec.ondataavailable=function(e){ if(e.data.size)_recChunks.push(e.data); };
+    _rec.onstop=function(){ stream.getTracks().forEach(function(t){t.stop();});
+      var blob=new Blob(_recChunks,{type:_rec.mimeType||"audio/webm"});
+      var id="a"+Date.now(); var title=(document.getElementById(_recTitleEl).value||"").trim()||(_recKind==="museum"?"نطق كلمة":"حلقة راديو");
+      v18put(id,blob).then(function(){
+        V18.audio.push({id:id,kind:_recKind,studentId:_recStudent,title:title,date:v18date()}); v18save();
+        btn.textContent=_recKind==="museum"?"🎙️ سجّل صوتك وأنت تنطق الكلمة":"🎙️ ابدأ تسجيل الحلقة";
+        hint.textContent="✅ حُفظ التسجيل على هذا الجهاز.";
+        _rec=null; renderMuseum(); renderRadio();
+        toast("🎙️ حُفظ تسجيل <b>"+esc(byId(_recStudent).name)+"</b>");
+      }).catch(function(){ hint.textContent="⚠️ تعذر حفظ التسجيل على هذا الجهاز."; _rec=null; });
+    };
+    _rec.start(); btn.textContent="⏹️ أوقف التسجيل واحفظه"; hint.textContent="🔴 جارٍ التسجيل... تحدث يا بطل!";
+  }).catch(function(){ hint.textContent="🎙️ لم يُسمح بالميكروفون — فعّله من إعدادات المتصفح."; });
+}
+function renderAudioInto(elId,kind){
+  var el=document.getElementById(elId); if(!el)return;
+  var items=V18.audio.filter(function(x){return x.kind===kind;}).slice().reverse();
+  el.innerHTML=items.length?items.map(function(x){ var st=byId(x.studentId);
+    return '<div class="v16row"><span>🎧 <b>'+esc(x.title)+'</b> — '+esc(st?st.name:"")+'<br><small>'+esc(x.date)+'</small></span><span id="au-'+x.id+'"></span></div>';}).join("")
+    :'<p class="hint">لا تسجيلات بعد 🎙️</p>';
+  items.forEach(function(x){ v18get(x.id).then(function(b){ var h=document.getElementById("au-"+x.id);
+    if(h&&b){ var a=document.createElement("audio"); a.controls=true; a.src=URL.createObjectURL(b); h.appendChild(a); }
+    else if(h){ h.textContent="(على جهاز التسجيل)"; } }).catch(function(){}); });
+}
+/* 1 museum */
+function addMuseum(){ var word=v18val("muWord").trim(); if(!word){toast("🏛️ اكتب الكلمة أولًا");return;}
+  V18.museum.push({studentId:v18val("muStudent"),word:word,emoji:v18val("muEmoji").trim()||"🏛️",
+    desc:v18val("muDesc").trim(),example:v18val("muExample").trim(),date:v18date()}); v18save();
+  ["muWord","muEmoji","muDesc","muExample"].forEach(function(i){document.getElementById(i).value="";});
+  renderMuseum(); toast("🏛️ دخلت كلمة <b dir=\"ltr\">"+esc(word)+"</b> متحف الكلمات"); }
+function renderMuseum(){ var el=document.getElementById("muGrid"); if(!el)return;
+  el.innerHTML=V18.museum.length?V18.museum.slice().reverse().map(function(x){ var st=byId(x.studentId);
+    return '<div class="v16item"><div class="v16print">'+esc(x.emoji)+'</div><b dir="ltr">'+esc(x.word)+'</b><br>'+esc(x.desc)
+      +(x.example?'<br><span dir="ltr">'+esc(x.example)+'</span>':"")
+      +'<br><small>بطاقة البطل '+esc(st?st.name:"")+'</small><br><button class="btn soft" onclick="v18speak(\''+esc(x.word).replace(/'/g,"")+'. '+esc(x.example).replace(/'/g,"")+'\')">🔊 اسمع النطق</button></div>';}).join("")
+    :'<p class="hint">المتحف ينتظر أول بطاقة كلمة 🏛️</p>';
+  renderAudioInto("muAudio","museum"); }
+/* 2 ship */
+var SHIPROLES=["🧭 القبطان","🗺️ الملاح","🔭 المراقب","⚓ مسؤول المرساة","📣 المنادي","🧑‍🍳 طباخ السفينة","🎣 الصياد","🛟 المنقذ","📚 راوي الرحلة","🌟 نجم السفينة"];
+function saveShip(){ V18.ship.dest=v18val("shipDest").trim(); v18save(); renderShip(); toast("⛵ وجهتنا: "+esc(V18.ship.dest)); }
+function assignShipRole(){ V18.ship.roles[v18val("shipStudent")]=v18val("shipRole"); v18save(); renderShip();
+  toast("⚓ "+esc(byId(v18val("shipStudent")).name)+" أصبح "+esc(v18val("shipRole"))); }
+function rotateShipRoles(){ state.students.forEach(function(st,i){ V18.ship.roles[st.id]=SHIPROLES[(i+1)%SHIPROLES.length]; });
+  v18save(); renderShip(); toast("🔄 دُوّرت أدوار طاقم السفينة"); }
+function renderShip(){ var sel=document.getElementById("shipRole"); if(!sel)return;
+  if(!sel.options.length) sel.innerHTML=SHIPROLES.map(function(r){return '<option>'+r+'</option>';}).join("");
+  document.getElementById("shipDestView").innerHTML=V18.ship.dest?'<div class="v16big">⛵🏝️<br><small>وجهتنا: '+esc(V18.ship.dest)+'</small></div>':"";
+  document.getElementById("shipCrew").innerHTML=state.students.map(function(st){
+    return '<div class="v16item"><div class="v16print">⛵</div><b>'+esc(st.name)+'</b><br>'+esc(V18.ship.roles[st.id]||"بحّار بطل")+'</div>';}).join(""); }
+/* 3 inventions */
+function addInvention(){ var name=v18val("invName").trim(); if(!name){toast("🔬 اكتب اسم اختراعك");return;}
+  var id=v18val("invStudent");
+  V18.inventions.push({studentId:id,name:name,problem:v18val("invProblem").trim(),
+    pitch:v18val("invPitch").trim()||("This is my invention: "+name+". It helps me every day."),date:v18date()});
+  v18points(id,10);
+  ["invName","invProblem","invPitch"].forEach(function(i){document.getElementById(i).value="";});
+  renderInventions(); toast("🔬💡 اختراع جديد من <b>"+esc(byId(id).name)+"</b>! +١٠ نقاط"); }
+function renderInventions(){ var el=document.getElementById("invList"); if(!el)return;
+  el.innerHTML=V18.inventions.length?V18.inventions.slice().reverse().map(function(x){ var st=byId(x.studentId);
+    return '<div class="v16row"><span>💡 <b dir="ltr">'+esc(x.name)+'</b> — '+esc(st?st.name:"")+'<br>'+esc(x.problem)
+      +'<br><span dir="ltr">'+esc(x.pitch)+'</span></span><button class="btn soft" onclick="v18speak(\''+esc(x.pitch).replace(/'/g,"")+'\')">🔊 قدّمه</button></div>';}).join("")
+    :'<p class="hint">المختبر ينتظر أول اختراع 🔬</p>'; }
+/* 4 radio */
+function renderRadio(){ renderAudioInto("raList","radio"); }
+/* 5 school treasure */
+var STATIONS=[["🚪 Start at the classroom door. Find the English word on the wall.","ابدأ عند باب الفصل وابحث عن الكلمة الإنجليزية على الحائط"],
+["📚 Go to the library. Count five English books.","اذهب إلى المكتبة وعدّ خمسة كتب إنجليزية"],
+["🌳 Stand under a tree. Say three green things in English.","قف تحت شجرة وقل ثلاثة أشياء خضراء بالإنجليزية"],
+["🏃 Run to the playground. Jump ten times and count in English.","اجرِ إلى الملعب واقفز عشر مرات وعدّ بالإنجليزية"],
+["🗝️ The treasure is with your teacher. Say the secret sentence: We are heroes!","الكنز عند معلمك — قل الجملة السرية: We are heroes!"]];
+function renderSchoolTreasure(){ var el=document.getElementById("stStations"); if(!el)return;
+  var id=v18val("stStudent"); var done=V18.treasure[id]||[];
+  el.innerHTML='<p><b>تقدم '+esc(byId(id).name)+': '+ar(done.length)+' من '+ar(STATIONS.length)+' محطات</b></p>'
+   +STATIONS.map(function(s,i){ var d=done.indexOf(i)>-1, locked=i>0&&done.indexOf(i-1)<0;
+     return '<div class="v16check"><span>'+(d?"✅":locked?"🔒":"🗝️")+'</span><span style="flex:1"><span dir="ltr"><b>'+esc(s[0])+'</b></span><br><small>'+esc(s[1])+'</small></span>'
+       +(d?"":locked?"":'<button class="btn gold" onclick="doStation('+i+')">وصلت ✔</button>')+'</div>';}).join("")
+   +(done.length===STATIONS.length?'<div class="v16big">🏆🗝️<br><small>وجدت كنز المدرسة يا بطل!</small></div>':""); }
+function doStation(i){ var id=v18val("stStudent"); if(!V18.treasure[id])V18.treasure[id]=[];
+  if(V18.treasure[id].indexOf(i)<0)V18.treasure[id].push(i);
+  if(V18.treasure[id].length===STATIONS.length&&V18.treasureDone.indexOf(id)<0){
+    V18.treasureDone.push(id); v18points(id,15); toast("🏆🗝️ وجد <b>"+esc(byId(id).name)+"</b> الكنز! +١٥ نقطة"); }
+  else { v18save(); toast("🗝️ أحسنت! إلى المحطة التالية"); }
+  renderSchoolTreasure(); }
+/* 6 wishes */
+function addWish(){ var w=v18val("wiWish").trim(); if(!w){toast("🌠 اكتب أمنيتك أولًا");return;}
+  V18.wishes.push({studentId:v18val("wiStudent"),wish:w,step:v18val("wiStep").trim(),done:false,date:v18date()}); v18save();
+  document.getElementById("wiWish").value=""; document.getElementById("wiStep").value="";
+  renderWishes(); toast("🌠 عُلّقت أمنيتك على الجدار يا بطل"); }
+function toggleWish(i){ V18.wishes[i].done=!V18.wishes[i].done; v18save(); renderWishes();
+  if(V18.wishes[i].done)toast("🌠🎉 تحققت أمنية <b>"+esc(byId(V18.wishes[i].studentId).name)+"</b>!"); }
+function renderWishes(){ var el=document.getElementById("wiWall"); if(!el)return;
+  el.innerHTML=V18.wishes.length?V18.wishes.map(function(x,i){ var st=byId(x.studentId);
+    return '<div class="v16item"><div class="v16print">'+(x.done?"🌟":"🌠")+'</div><b>'+esc(st?st.name:"")+'</b><br>'+esc(x.wish)
+      +(x.step?'<br><small>خطوتي: '+esc(x.step)+'</small>':"")
+      +'<br><button class="btn soft" onclick="toggleWish('+i+')">'+(x.done?"تحققت ✅":"حققتها ✔")+'</button></div>';}).join("")
+    :'<p class="hint">الجدار ينتظر أول أمنية 🌠</p>'; }
+/* 7 kitchen */
+function addRecipe(){ var name=v18val("kiName").trim(); if(!name){toast("👨‍🍳 اكتب اسم الوصفة");return;}
+  var id=v18val("kiStudent");
+  V18.recipes.push({studentId:id,name:name,ingredients:v18val("kiIngredients").trim(),steps:v18val("kiSteps").trim(),date:v18date()});
+  v18points(id,5);
+  ["kiName","kiIngredients","kiSteps"].forEach(function(i){document.getElementById(i).value="";});
+  renderKitchen(); toast("👨‍🍳 وصفة <b dir=\"ltr\">"+esc(name)+"</b> دخلت كتاب الوصفات! +٥ نقاط"); }
+function renderKitchen(){ var el=document.getElementById("kiList"); if(!el)return;
+  el.innerHTML=V18.recipes.length?V18.recipes.slice().reverse().map(function(x){ var st=byId(x.studentId);
+    return '<div class="card"><h3>🍽️ <span dir="ltr">'+esc(x.name)+'</span> — الشيف '+esc(st?st.name:"")+'</h3>'
+      +'<p dir="ltr"><b>Ingredients:</b><br>'+esc(x.ingredients).replace(/\n/g,"<br>")+'</p>'
+      +'<p dir="ltr"><b>Steps:</b> '+esc(x.steps)+'</p>'
+      +'<button class="btn soft" onclick="v18speak(\''+esc(x.name+". "+x.steps).replace(/'/g,"").replace(/\n/g," ")+'\')">🔊 اقرأ الوصفة</button></div>';}).join("")
+    :'<p class="hint">المطبخ ينتظر أول وصفة 👨‍🍳</p>'; }
+/* 8 cinema */
+function addFilm(){ var title=v18val("ciTitle").trim(); if(!title){toast("🎬 اكتب عنوان الفيلم");return;}
+  var link=v18val("ciLink").trim(), file=document.getElementById("ciFile").files[0], id=v18val("ciStudent");
+  if(link&&!/^https?:\/\//.test(link)){toast("🎬 الرابط يجب أن يبدأ بـ https://");return;}
+  var rec={studentId:id,title:title,link:link,mediaId:"",date:v18date()};
+  function done(){ V18.films.push(rec); v18save();
+    ["ciTitle","ciLink"].forEach(function(i){document.getElementById(i).value="";});
+    document.getElementById("ciFile").value=""; renderCinema();
+    toast("🎬🍿 فيلم <b>"+esc(title)+"</b> الآن في سينما الأبطال"); }
+  if(file){ rec.mediaId="f"+Date.now();
+    v18put(rec.mediaId,file).then(done).catch(function(){ toast("⚠️ تعذر حفظ ملف الفيديو على هذا الجهاز"); }); }
+  else done(); }
+function renderCinema(){ var el=document.getElementById("ciList"); if(!el)return;
+  el.innerHTML=V18.films.length?V18.films.slice().reverse().map(function(x){ var st=byId(x.studentId);
+    return '<div class="card"><h3>🎬 '+esc(x.title)+' — '+esc(st?st.name:"")+'</h3>'
+      +(x.link?'<a class="btn gold" href="'+esc(x.link)+'" target="_blank" rel="noopener">▶️ شاهد الفيلم</a>':"")
+      +(x.mediaId?'<div id="film-'+x.mediaId+'"></div>':"")
+      +'<p class="hint">'+esc(x.date)+'</p></div>';}).join("")
+    :'<p class="hint">السينما تنتظر أول فيلم 🎬</p>';
+  V18.films.forEach(function(x){ if(!x.mediaId)return;
+    v18get(x.mediaId).then(function(b){ var h=document.getElementById("film-"+x.mediaId);
+      if(h&&b){ var v=document.createElement("video"); v.controls=true; v.style.width="100%";
+        v.src=URL.createObjectURL(b); h.appendChild(v); }
+      else if(h){ h.innerHTML='<p class="hint">(الملف على جهاز الرفع)</p>'; } }).catch(function(){}); }); }
+/* 9 values garden */
+var VALUES=["🤝 التعاون","💬 الصدق","🧡 اللطف","⏰ الالتزام","🌱 المسؤولية","⭐ الإتقان","🙏 الاحترام","💪 المثابرة"];
+function treeStage(n){ return n>=10?"🌳":n>=6?"🌲":n>=3?"🌿":n>=1?"🌱":"🫘"; }
+function addValueAct(){ var note=v18val("vgNote").trim(); if(!note){toast("🌱 اكتب التصرف الجميل");return;}
+  var id=v18val("vgStudent"), val=v18val("vgValue");
+  V18.values[val]=(V18.values[val]||0)+1;
+  V18.valueLog.push({studentId:id,value:val,note:note,date:v18date()});
+  v18points(id,5); document.getElementById("vgNote").value="";
+  renderGarden(); toast("🌳 كبرت شجرة "+esc(val)+" بفضل <b>"+esc(byId(id).name)+"</b>! +٥ نقاط"); }
+function renderGarden(){ var sel=document.getElementById("vgValue"); if(!sel)return;
+  if(!sel.options.length) sel.innerHTML=VALUES.map(function(v){return '<option>'+v+'</option>';}).join("");
+  document.getElementById("vgTrees").innerHTML=VALUES.map(function(v){ var n=V18.values[v]||0;
+    return '<div class="v16item"><div class="v16print">'+treeStage(n)+'</div><b>'+v+'</b><br><small>'+ar(n)+' تصرف جميل</small></div>';}).join("");
+  document.getElementById("vgLog").innerHTML=V18.valueLog.length?V18.valueLog.slice(-8).reverse().map(function(x){
+    var st=byId(x.studentId);
+    return '<div class="v16row"><span>'+esc(x.value)+' — <b>'+esc(st?st.name:"")+'</b><br>'+esc(x.note)+'</span><span>'+esc(x.date)+'</span></div>';}).join("")
+    :'<p class="hint">الحديقة تنتظر أول تصرف جميل 🌱</p>'; }
+/* 10 telescope */
+function saveTelescope(){ var id=v18val("teStudent");
+  V18.future[id]={emoji:v18val("teEmoji").trim()||"🔭",text:v18val("teText").trim(),
+    english:v18val("teEnglish").trim(),date:v18date()}; v18save(); renderTelescope();
+  toast("🔭🌌 رأى <b>"+esc(byId(id).name)+"</b> مستقبله بعد ١٠ سنين"); }
+function renderTelescope(){ var el=document.getElementById("teGrid"); if(!el)return;
+  var id=v18val("teStudent"), mine=V18.future[id];
+  if(mine){ document.getElementById("teEmoji").value=mine.emoji;
+    document.getElementById("teText").value=mine.text;
+    document.getElementById("teEnglish").value=mine.english; }
+  var done=state.students.filter(function(st){return V18.future[st.id];});
+  el.innerHTML='<p style="grid-column:1/-1"><b>'+ar(done.length)+' من '+ar(state.students.length)+' أبطال رأوا مستقبلهم 🔭</b></p>'
+   +(done.length?done.map(function(st){ var f=V18.future[st.id];
+     return '<div class="v16item"><div class="v16print">'+esc(f.emoji)+'</div><b>'+esc(st.name)+'</b><br>'+esc(f.text)
+       +(f.english?'<br><span dir="ltr">'+esc(f.english)+'</span>':"")
+       +'<br><button class="btn soft" onclick="v18speak(\''+esc(f.english).replace(/'/g,"")+'\')">🔊 احكِ بالإنجليزية</button></div>';}).join("")
+     :'<p class="hint">التليسكوب ينتظر أول بطل 🔭</p>'); }
+/* wiring */
+var V18RENDER={museum:renderMuseum,ship:renderShip,inventions:renderInventions,radio:renderRadio,
+  schooltreasure:renderSchoolTreasure,wishes:renderWishes,kitchen:renderKitchen,cinema:renderCinema,
+  valuesgarden:renderGarden,telescope:renderTelescope};
+var _goV18=go; go=function(view){ _goV18(view); v18opts(); if(V18RENDER[view])V18RENDER[view](); };
+v18opts(); Object.keys(V18RENDER).forEach(function(k){ try{V18RENDER[k]();}catch(e){} });
 </script>
 <button id="installBtn" style="position:fixed;bottom:18px;inset-inline-end:18px;z-index:9999;background:#f5821f;color:#fff;border:0;border-radius:999px;padding:14px 22px;font-weight:900;font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer">📲 ثبّت التطبيق</button>
 <script>
