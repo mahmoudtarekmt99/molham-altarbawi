@@ -3087,6 +3087,115 @@ function renderWeeklySummary(){
  save();
 })();
 
+
+/* ===== v32: committee interaction — points, attendance, behavior, initiative ratings & evidence ===== */
+var V32_POINTS=[64,68,56,62,58,70,66,57,63,69,55,65,52,54,67,59,61,53];
+var V32_EVIDENCE={
+ wordhero:[3,4],smartcity:[4,2],mybook:[4],dreamjob:[2],radio:[5,1],talent:[4,8],reader:[2],clean:[2],remote:[3],heroWeek:[9],parentMsg:[6,7],evidence:[10],
+ "v32-family":[0],"v32-voice":[1],"v32-hospitality":[6],"v32-teacherday":[7],"v32-science":[8],"v32-plants":[2]
+};
+var V32_EXTRA=[
+ {id:"v32-family",ic:"👨‍👩‍👧",name:"نشاط My Family — كلمات العائلة",goal:"تلوين وعرض كلمات العائلة بالإنجليزية وحماس الأبطال داخل الفصل.",role:"قائد بطل الكلمات"},
+ {id:"v32-voice",ic:"🎤",name:"تحدث بالإنجليزية — صوت البطل",goal:"عروض شفهية ومشاركات صوتية من أبطالنا بثقة.",role:"مذيع الإذاعة"},
+ {id:"v32-hospitality",ic:"☕",name:"الضيافة العربية — قهوة وتمر وكرم",goal:"نشاط الضيافة: قهوة وتمر وحلويات يقدمها الأبطال بزيهم الجميل.",role:"سفير المبادرات"},
+ {id:"v32-teacherday",ic:"🌹",name:"مناسباتنا — يوم المعلم",goal:"احتفال وباقة تقدير في مناسبات المدرسة.",role:"سفير المبادرات"},
+ {id:"v32-science",ic:"🔬",name:"معمل العلوم والمقابلات",goal:"لقاءات ومقابلات مع الأبطال في معمل العلوم.",role:"مصور الشواهد"},
+ {id:"v32-plants",ic:"🌱",name:"أبطال الفصل — نباتاتنا وكتبنا",goal:"أبطالنا مع نباتاتهم وكتبهم داخل الفصل، إبهام مرفوع وابتسامة فخر.",role:"حارس البيئة"}
+];
+function v32Stars(n){var f=Math.round(n),o="";for(var i=0;i<5;i++)o+=i<f?"⭐":"☆";return o;}
+function v32EvidenceHtml(id){
+ var groups=(typeof EVIDENCE_GROUPS!=="undefined")?EVIDENCE_GROUPS:[];
+ var idx=V32_EVIDENCE[id]||[],photos=0,videos=0,thumbs=[],titles=[];
+ idx.forEach(function(gi){var g=groups[gi];if(!g)return;titles.push(g.title);photos+=(g.photos||[]).length;videos+=(g.videos||[]).length;
+  (g.photos||[]).slice(0,2).forEach(function(pi){if(typeof SHOTS!=="undefined"&&SHOTS[pi])thumbs.push(SHOTS[pi][0]);});
+  (g.videos||[]).slice(0,1).forEach(function(v){if(v.poster)thumbs.push(v.poster);});});
+ if(!titles.length)return "";
+ return '<div style="margin-top:10px"><span class="badge ok">📸 شواهد موثقة: '+ar(photos)+' صورة و'+ar(videos)+' فيديو</span>'+
+  '<p style="margin:8px 0 4px"><b>من شواهدها:</b> '+esc(titles.join(" • "))+'</p>'+
+  (thumbs.length?'<div style="display:flex;gap:8px;flex-wrap:wrap">'+thumbs.slice(0,4).map(function(src){return '<img src="'+esc(src)+'" alt="شاهد من المبادرة" loading="lazy" style="width:92px;height:92px;object-fit:cover;border-radius:14px;border:2px solid #f3c969">';}).join("")+'</div>':"")+'</div>';
+}
+(function fillCommitteeV32(){
+ if(!state.v32||typeof state.v32!=="object")state.v32={};
+ if(!state.v32.points)state.v32.points={};
+ if(!state.v32.evaluations)state.v32.evaluations={};
+ if(!state.v32.initiativeRatings)state.v32.initiativeRatings={};
+ if(!state.attendance)state.attendance={};
+ if(!Array.isArray(state.grades))state.grades=[];
+ if(!Array.isArray(state.customInitiatives))state.customInitiatives=[];
+ if(!state.initiatives)state.initiatives={};
+ V32_EXTRA.forEach(function(x){if(!state.customInitiatives.some(function(y){return y.id===x.id;}))state.customInitiatives.push(x);});
+ var attDates=["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-20","2026-12-21","2026-12-22","2026-12-23"];
+ attDates.forEach(function(d){if(!state.attendance[d])state.attendance[d]={};});
+ state.students.forEach(function(s,i){
+  var total=V32_POINTS[i%V32_POINTS.length];
+  var breakdown={"الحضور والانتظام":15,"السلوك والاحترام":15,"المشاركة والتفاعل":Math.min(15,total-40),"الواجب والمهام":10,"المبادرة والإبداع":total-40-Math.min(15,total-40)};
+  if(!state.v32.points[s.id]){
+   s.points=(s.points||0)+total;
+   state.v32.points[s.id]={total:total,breakdown:breakdown,awarded:true,note:"نقاط تفاعل متنوعة: حضور وسلوك ومشاركة وواجب ومبادرة."};
+  }
+  attDates.forEach(function(d){if(!state.attendance[d][s.id])state.attendance[d][s.id]="present";});
+  var ev={attendance:5,behavior:5,participation:i%3===1?4:5,homework:i%4===2?4:5,initiative:5,
+   comment:"تفاعله جميل وحضوره منتظم وسلوكه طيب، ومشاركته في المبادرة تتقدم خطوة بعد خطوة.",
+   parentNotice:"السلام عليكم ورحمة الله وبركاته، حبيت أطمنك إن ولدك حضوره منتظم وسلوكه طيب وتفاعله في مبادرة الملهم التربوي جميل، ويعطيك العافية على متابعتك له. المبادرة مستمرة بإذن الله، وولدك يتقدم خطوة بعد خطوة. أستاذ محمود طارق"};
+  state.v32.evaluations[s.id]=ev;
+  var gid="v32-grade-"+s.id;
+  if(!state.grades.some(function(g){return g.id===gid;})){
+   state.grades.push({id:gid,studentId:s.id,title:"تقييم تفاعل مبادرة الملهم التربوي",score:18+(i%3),total:20,stars:5,
+    comment:"أحسنت يا بطل: حضور منتظم، سلوك طيب، مشاركة جميلة، وتقدم واضح في المبادرة.",date:""});
+  }
+ });
+ var ratings=[5,5,5,4,5,5,4,5,5,5,5,5,5,5,5,5,4,5];
+ allInitiatives().forEach(function(x,i){
+  var r=ratings[i%ratings.length];
+  state.v32.initiativeRatings[x.id]={rating:r,stars:v32Stars(r),
+   comment:r===5?"تفاعل الأبطال فيها ممتاز وشواهدها موثقة بالصور والفيديو، والمبادرة مستمرة بإذن الله.":"تفاعل الأبطال فيها جميل وشواهدها موثقة، ونواصل تطويرها خطوة بعد خطوة والمبادرة مستمرة بإذن الله."};
+  var st=initState(x.id);
+  if(!st.status||st.status==="قيد التجهيز")st.status=x.id==="heroWeek"?"أسبوعيًا":"جارية الآن";
+  if(!st.steps)st.steps={};
+  ["التخطيط","التنفيذ","التوثيق بالشواهد","التكريم"].forEach(function(step){st.steps[step]=true;});
+ });
+ state.v32.appliedAt="2026-12-23";
+ save();
+})();
+var _renderInitiativesV32=renderInitiatives;
+renderInitiatives=function(){
+ _renderInitiativesV32();
+ var el=document.getElementById("initiativeList");if(!el)return;
+ var cards=el.children,list=allInitiatives();
+ list.forEach(function(x,i){
+  var card=cards[i];if(!card)return;
+  var r=(state.v32&&state.v32.initiativeRatings&&state.v32.initiativeRatings[x.id])||{rating:5,stars:v32Stars(5),comment:""};
+  var box=document.createElement("div");
+  box.innerHTML='<div style="margin-top:10px;background:#fff8e6;border:1px solid #f3c969;border-radius:14px;padding:10px">'+
+   '<b>تقييم المبادرة: '+r.stars+' '+ar(r.rating)+'/٥</b><p style="margin:6px 0 0">'+esc(r.comment)+'</p>'+v32EvidenceHtml(x.id)+'</div>';
+  var target=card.querySelector("div")||card;target.appendChild(box);
+ });
+};
+var _renderWeeklySummaryV32=renderWeeklySummary;
+renderWeeklySummary=function(){
+ _renderWeeklySummaryV32();
+ var el=document.getElementById("weeklySummary");if(!el||!state.v32)return;
+ var head=document.createElement("div");head.className="record";
+ head.innerHTML='<b>⭐ تفاعل الأبطال وتقييماتهم</b><p style="margin:6px 0 0">لكل بطل نقاط متنوعة بين ٥٠ و٧٠ عن الحضور والسلوك والمشاركة والواجب والمبادرة، وحضوره وسلوكه مسجلان في المتابعة. المبادرة مستمرة بإذن الله.</p>';
+ el.insertBefore(head,el.firstChild);
+ state.students.forEach(function(s,i){
+  var card=el.children[i+1];if(!card)return;
+  var p=state.v32.points[s.id]||{total:0,breakdown:{}};
+  var ev=state.v32.evaluations[s.id]||{};
+  var att=Object.keys(state.attendance||{}).filter(function(d){return state.attendance[d]&&state.attendance[d][s.id]==="present";}).length;
+  var box=document.createElement("div");
+  box.innerHTML='<div style="margin-top:10px;background:#eefaf0;border:1px solid #9ad6a5;border-radius:14px;padding:10px">'+
+   '<b>⭐ +'+ar(p.total)+' نقطة تفاعل</b> — '+
+   Object.keys(p.breakdown||{}).map(function(k){return esc(k)+" "+ar(p.breakdown[k]);}).join(" • ")+
+   '<div class="mini-grid"><div class="mini"><b>'+ar(att)+'</b><span>أيام حضور مسجلة</span></div>'+
+   '<div class="mini"><b>'+ar(ev.behavior||5)+'/٥</b><span>السلوك</span></div>'+
+   '<div class="mini"><b>'+ar(ev.participation||5)+'/٥</b><span>المشاركة</span></div>'+
+   '<div class="mini"><b>'+ar(ev.initiative||5)+'/٥</b><span>المبادرة</span></div></div>'+
+   '<p style="margin:8px 0 0">🌟 '+esc(ev.comment||"")+'</p></div>';
+  card.appendChild(box);
+ });
+};
+
 function refreshAll(){ renderWeeklySummary(); renderStudents(); renderDreams(); renderCity(); fillSelects(); renderBoard(); renderAttendance(); renderRoles(); renderCompetitions(); renderInitiatives(); renderTasks(); renderPermissions(); renderTeacher(); renderDevelopment(); }
 buildNav(); renderMaterials(); renderRates(); renderGradeStars(); renderChecklist(); renderGallery(); renderSubjects(); startMemory();
 renderOpinionStars(); renderOpinions();
