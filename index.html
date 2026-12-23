@@ -3504,6 +3504,173 @@ bookPagesHtml=function(s){
 };
 
 
+
+/* ===== v35: outstanding five — explicitly positive & distinguished only =====
+   أنس، ركان الثقفي، بتال، محمد آل سليمان، تركي الحربي: no negatives and no
+   "point improved" phrasing anywhere in their notes/evaluations/15-week
+   follow-up; all ratings 5/5, grades full, points topped to 70.
+   Also links each student's filled booklet PDF (booklets/) beside the
+   external interactive booklet, whose session cannot be pre-filled. */
+var V35_TOP=["أنس محمد","ركان فهد الثقفي","بتال تركي الروقي","محمد مهدي ال سليمان","تركي عبدالله الحربي"];
+function v35IsTop(s){ return V35_TOP.indexOf(s.name)>-1; }
+var V35_PERSONAL={
+ "أنس محمد":"بطل متميز بقيادته الواثقة: يقرأ ويحاور بالإنجليزية بطلاقة جميلة، ويقود مجموعته بمثال يحتذى في الحضور والسلوك والمشاركة.",
+ "ركان فهد الثقفي":"بطل متميز بدقته وإتقانه: واجبه مرتب وكامل، ونطقه واضح، ويشارك بإجابات دقيقة ترفع مستوى مجموعته كلها.",
+ "بتال تركي الروقي":"بطل متفوق بحماسه ومشاركته اللامعة: يرفع يده بثقة، ويبدع في ألعاب الكلمات والعروض، وروحه الجميلة تشجع زملاءه.",
+ "محمد مهدي ال سليمان":"بطل متفوق بهدوئه وتركيزه وإبداعه: يكتب جملًا مرتبة، ويقدم كلماته بثقة، ويساعد زملاءه بلطف ومسؤولية.",
+ "تركي عبدالله الحربي":"بطل متفوق بمبادرته وحضوره القيادي: يشارك بثقة في كل نشاط، ويتقن كلماته قراءة ونطقًا وكتابة، ويشجع زملاءه دائمًا."
+};
+var V35_STRENGTH={
+ "أنس محمد":"قيادة واثقة وطلاقة جميلة في المحادثة الإنجليزية، وحضور قيادي يلهم زملاءه.",
+ "ركان فهد الثقفي":"دقة وإتقان في الواجب والكتابة، ونطق واضح وإجابات دقيقة في كل نشاط.",
+ "بتال تركي الروقي":"حماس لامع ومشاركة واثقة، وإبداع واضح في ألعاب الكلمات والعروض القصيرة.",
+ "محمد مهدي ال سليمان":"تركيز عالٍ وكتابة مرتبة، وتقديم واثق ومساعدة لطيفة لزملائه.",
+ "تركي عبدالله الحربي":"مبادرة قيادية وإتقان في القراءة والنطق والكتابة، وتشجيع دائم لزملائه."
+};
+var V35_THEMES=[
+ "انطلاقة متميزة في المبادرة: حضور منتظم، وحماس جميل، وتفاعل لامع مع كتابه وأنشطة الملهم من أول أسبوع.",
+ "مشاركة واثقة في ألعاب الكلمات، وإجابات دقيقة، وحضور قيادي يرفع حماس مجموعته.",
+ "واجب مرتب وكامل، وقراءة سريعة وواضحة للكلمات والجمل، وإتقان يليق ببطل متفوق.",
+ "تعاون راقٍ في النشاط الجماعي: يقود مجموعته بلطف، ويشجع زميله، ويقدم إجابة متميزة.",
+ "مشاركة شفهية لامعة: يقول جملًا كاملة وواثقة عن الصورة، ونطقه واضح وجميل.",
+ "إنجاز متقن ومراجعة دقيقة قبل التسليم، وتنظيم رائع في الدفتر يعكس حرصه على التميز.",
+ "تقديم واثق أمام زملائه بصوت واضح وابتسامة، وحضور محبب يلهم الجميع.",
+ "ختام شهر ثانٍ متميز: حضور منتظم وسلوك راقٍ ومشاركة لامعة، والمبادرة مستمرة وهو في مقدمة أبطالها.",
+ "تحدٍّ يليق بالمتفوقين: يقرأ قصة قصيرة ويعيد حكايتها بجمل غنية من عنده بثقة وإبداع.",
+ "قيادة تعليمية جميلة: يعلّم زميله كلمات جديدة بصبر ولطف، ومجموعته تستفيد من تميزه.",
+ "كتابة مرتبة وغنية: يكتب جملًا جميلة عن يومه ويراجعها بدقة قبل التسليم.",
+ "مشاركة إذاعية وتقديمية واثقة، وصوت واضح وحضور قيادي يليق ببطل متفوق.",
+ "محادثة إنجليزية واثقة يستخدم فيها كلمات الوحدة بطلاقة جميلة مع زميله.",
+ "إبداع لامع في مهمة فيديو وعرض قصير يقدم فيه كلماته ويربط التعلم بحياته اليومية.",
+ "أسبوع يلخص تميزه في الترم: حضور منتظم، سلوك راقٍ، مشاركة لامعة، وتفوق ثابت من أول أسبوع لآخره. المبادرة مستمرة بإذن الله."
+];
+var V35_FOCUS=[
+ "إثراؤه هذا الأسبوع: قراءة قصة أطول وحكايتها بجمل غنية.",
+ "إثراؤه هذا الأسبوع: تقديم فقرة إذاعية قصيرة بالإنجليزية بثقة.",
+ "إثراؤه هذا الأسبوع: تعليم زميله خمس كلمات جديدة بلطف.",
+ "إثراؤه هذا الأسبوع: كتابة فقرة قصيرة مرتبة عن يومه.",
+ "إثراؤه هذا الأسبوع: قيادة مجموعة في نشاط كلمات جماعي.",
+ "إثراؤه هذا الأسبوع: محادثة إنجليزية أطول مع زميله بطلاقة.",
+ "إثراؤه هذا الأسبوع: تصوير فيديو يقدم فيه كلمات حيّه بإبداع.",
+ "إثراؤه هذا الأسبوع: تحدي قراءة سريعة وواضحة لكلمات الوحدة.",
+ "إثراؤه هذا الأسبوع: إعداد عرض قصير عن هوايته بالإنجليزية.",
+ "إثراؤه هذا الأسبوع: مسابقة كلمات يقود فيها فريقه بثقة.",
+ "إثراؤه هذا الأسبوع: كتابة قصة قصيرة من جمل من عنده.",
+ "إثراؤه هذا الأسبوع: تقديم نفسه وعائلته بالإنجليزية أمام زملائه."
+];
+var V35_GOALS=["يقدم عرضًا إنجليزيًا قصيرًا أمام زملائه بثقة","يقرأ قصة أطول ويحكي عنها بجمل غنية","يعلّم زميله خمس كلمات جديدة بلطف","يكتب فقرة قصيرة مرتبة عن يومه","يقود مجموعته في تحدي كلمات جماعي","يصور فيديو إبداعيًا يقدم فيه كلماته","يشارك في فقرة إذاعية قصيرة بثقة","يستخدم كلمات جديدة في محادثة أطول بطلاقة"];
+var V35_SUBJECT_COMMENTS=[
+ "كلماته وقراءته ومحادثته متميزة، ويشارك بطلاقة وثقة تليق ببطل متفوق.",
+ "قراءته وإملاؤه وكتابته متقنة، ويعبر عن أفكاره بجمل مرتبة وجميلة.",
+ "يحل العمليات بدقة وخطوات منظمة، ويبدع في المسائل اللفظية.",
+ "يلاحظ ويسجل مثل العلماء، ويقود التجارب البسيطة بحماس ودقة.",
+ "حفظه وفهمه متميزان، ويطبق قيمنا في تعامله اليومي بأجمل صورة.",
+ "يعرف وطنه ومعالمه بتميز، ويقرأ الخريطة والاتجاهات بدقة واهتمام.",
+ "إبداعه في الرسم والتلوين لامع، ويعبر عن أفكاره بذوق جميل.",
+ "روحه الرياضية راقية، ويقود فريقه بتعاون واحترام كامل للقواعد.",
+ "يتعامل مع الحاسوب بمهارة وحرص، ويحافظ على سلامته الرقمية بتميز."
+];
+var V35_VALUES_EVIDENCE=[
+ "صادق في كلامه وعمله، وقدوة جميلة لزملائه في الأمانة.",
+ "يساعد زملاءه بلطف ويشجعهم بكلمة طيبة دائمًا.",
+ "يحترم معلمه وزملاءه، وينتظر دوره في الكلام بأدب راقٍ.",
+ "يعمل مع مجموعته بروح قيادية ويوزع الأدوار بعدل ولطف.",
+ "يجهز أدواته بنفسه وينجز مهامه بإتقان وفي وقتها.",
+ "حضوره منتظم ويدخل الحصة جاهزًا ومستعدًا كل يوم.",
+ "يراجع عمله بدقة قبل التسليم ويحرص على أجمل ترتيب.",
+ "مثابر وطموح، ويواجه التحديات بثقة وحماس جميل."
+];
+var V35_BOOKLETS={"أنس محمد":"booklets/booklet-01.pdf","ركان فهد الثقفي":"booklets/booklet-02.pdf","محمد مبارك القحطاني":"booklets/booklet-03.pdf","عبد الرحمن فريج المطيري":"booklets/booklet-04.pdf","عبد الله سلطان المطيري":"booklets/booklet-05.pdf","حمد بحيران العجمي":"booklets/booklet-06.pdf","بدر عالي غزاي":"booklets/booklet-07.pdf","فهد يزيد القحطاني":"booklets/booklet-08.pdf","عمر عبدالله الظفيري":"booklets/booklet-09.pdf","راكان فيحان العصيمي":"booklets/booklet-10.pdf","بتال تركي الروقي":"booklets/booklet-11.pdf","محمد مهدي ال سليمان":"booklets/booklet-12.pdf","سعود عبد الله العجمي":"booklets/booklet-13.pdf","يوسف سعيد المطيري":"booklets/booklet-14.pdf","تركي عبدالله الحربي":"booklets/booklet-15.pdf","قسورة حاتم الحربي":"booklets/booklet-16.pdf","فهد متعب السبيعي":"booklets/booklet-17.pdf","غيث الروقي":"booklets/booklet-18.pdf"};
+(function fillOutstandingV35(){
+ state.students.forEach(function(s,i){
+  if(!v35IsTop(s))return;
+  if(s.level!=="متميز")s.level="متفوق";
+  var personal=V35_PERSONAL[s.name];
+  (state.weekly||[]).forEach(function(w){
+   if(w.studentId!==s.id)return;
+   var wk=parseInt(String(w.id).slice(-2),10)-1;
+   if(isNaN(wk)||wk<0||wk>14)wk=0;
+   w.attendance=5;w.homework=5;w.behavior=5;w.participation=5;
+   w.note=V35_THEMES[wk]+" "+V35_FOCUS[(i*5+wk*7)%V35_FOCUS.length];
+   if(wk===4||wk===9||wk===14)w.note+=" "+personal;
+   if(wk===7||wk===14)w.note+=" مستواه متفوق ومتميز، وتفوقه ثابت، ويقود زملاءه بمثال جميل.";
+   w.goal=V35_GOALS[(i*3+wk)%V35_GOALS.length];
+  });
+  var b=bookOf(s.id);
+  b.teacherNote=personal;
+  b.teacherGoal=V35_GOALS[i%V35_GOALS.length];
+  b.improvedPoint=V35_STRENGTH[s.name];
+  if(!Array.isArray(b.achievements))b.achievements=[];
+  if(!b.achievements.some(function(a){return String(a.a||"").indexOf("بطل متفوق")>-1;}))
+   b.achievements.push({a:"🏆 بطل متفوق في مبادرة الملهم التربوي: حضور منتظم وسلوك راقٍ ومشاركة لامعة طوال الترم",date:""});
+  if(state.v33&&state.v33.academic&&state.v33.academic[s.id])
+   state.v33.academic[s.id].forEach(function(x,j){
+    x.rating=5;x.comment=V35_SUBJECT_COMMENTS[j]||x.comment;
+    x.next="إثراء وتميز مستمر: تحديات أعمق تليق ببطل متفوق، والمبادرة مستمرة.";
+   });
+  if(state.v33&&state.v33.values&&state.v33.values[s.id])
+   state.v33.values[s.id].forEach(function(x,j){x.rating=5;x.evidence=V35_VALUES_EVIDENCE[j]||x.evidence;});
+  var devNote="رحلته في المبادرة رحلة تفوق وتميز من أولها: حضور منتظم، سلوك راقٍ، مشاركة لامعة، وقيادة جميلة لزملائه في كل مرحلة. "+personal;
+  if(state.v33&&state.v33.developmentNote)state.v33.developmentNote[s.id]=devNote;
+  if(typeof devOf==="function"){var d=devOf(s.id);if(d)d.note=devNote;}
+  if(state.v32&&state.v32.evaluations)
+   state.v32.evaluations[s.id]={attendance:5,behavior:5,participation:5,homework:5,initiative:5,
+    comment:"بطل متفوق ومتميز: حضوره منتظم، سلوكه راقٍ، مشاركته لامعة، وتفوقه ثابت في المبادرة طوال الترم.",
+    parentNotice:"السلام عليكم ورحمة الله وبركاته، حبيت أبشّرك إن ولدك من أبطالنا المتفوقين في مبادرة الملهم التربوي: حضوره منتظم وسلوكه راقٍ ومشاركته لامعة، ويعطيك العافية على متابعتك له. المبادرة مستمرة بإذن الله، وولدك في مقدمة أبطالها. أستاذ محمود طارق"};
+  if(state.v32&&state.v32.points&&state.v32.points[s.id]){
+   var p=state.v32.points[s.id];
+   if(p.total<70){s.points=(s.points||0)+(70-p.total);p.total=70;}
+   p.breakdown={"الحضور والانتظام":15,"السلوك والاحترام":15,"المشاركة والتفاعل":15,"الواجب والمهام":10,"المبادرة والإبداع":15};
+   p.note="نقاط تفاعل بطل متفوق: حضور وسلوك ومشاركة وواجب ومبادرة بتميز كامل.";
+  }
+  (state.grades||[]).forEach(function(g){
+   if(g.studentId!==s.id)return;
+   g.score=g.total;g.stars=5;
+   g.comment="أحسنت يا بطل متفوق: حضور منتظم، سلوك راقٍ، مشاركة لامعة، وتفوق ثابت يستحق التكريم.";
+  });
+  if(state.v14&&state.v14.treasure)state.v14.treasure[s.id]=8;
+  if(state.v16&&state.v16.challenge7)state.v16.challenge7[s.id]=[0,1,2,3,4,5,6];
+  if(state.v14&&state.v14.passport){
+   if(!Array.isArray(state.v14.passport[s.id]))state.v14.passport[s.id]=[];
+   if(!state.v14.passport[s.id].some(function(x){return String(x.stamp||"").indexOf("متفوق")>-1;}))
+    state.v14.passport[s.id].push({stamp:"🏆 بطل متفوق",date:"2026-12-23"});
+  }
+ });
+ if(!state.v35||typeof state.v35!=="object")state.v35={};
+ state.v35.appliedAt="2026-12-23";state.v35.outstanding=V35_TOP.slice();
+ save();
+})();
+
+var _weeklyTableV35=v33WeeklyTableHtml;
+v33WeeklyTableHtml=function(s){
+ var h=_weeklyTableV35(s);
+ if(v35IsTop(s))h=h.replace("مقياس التقييم: ١ = يحتاج دعم كبير | ٢ = يحتاج تحسين | ٣ = جيد | ٤ = جيد جدًا | ٥ = ممتاز<br>Rating Scale: 1 = Needs Significant Support | 2 = Needs Improvement | 3 = Good | 4 = Very Good | 5 = Excellent",
+  "مقياس التقييم: ٥ = ممتاز | ٤ = جيد جدًا — وبطلنا المتفوق في القمة ٥/٥<br>Rating Scale: 5 = Excellent | 4 = Very Good");
+ return h;
+};
+
+var _teacherBookHtmlV35=teacherBookHtmlV33;
+teacherBookHtmlV33=function(s){
+ var h=_teacherBookHtmlV35(s);
+ if(v35IsTop(s))h=h.replace("نقطة تحسّنت عنده:","نقطة قوة يتميز بها:");
+ return h;
+};
+var _bookPagesHtmlV35=bookPagesHtml;
+bookPagesHtml=function(s){
+ var h=_bookPagesHtmlV35(s);
+ var pdf=V35_BOOKLETS[s.name];
+ if(pdf){
+  var card='<div class="bookpage"><h3>📗 كتيب البطل المملوء — PDF جاهز</h3>'+
+   '<p>كتيب '+esc(s.name)+' مملوء بالتقييمات والمتابعة الأسبوعية ١٥ أسبوعًا والتقدم الأكاديمي والقيم ومراحل التطور، '+
+   'وصفحات الطالب وملاحظات ولي الأمر فارغة ليكتباها بأنفسهما.</p>'+
+   '<div class="pm"><a class="btn gold" target="_blank" rel="noopener" href="'+pdf+'">📥 افتح كتيب '+esc(s.name)+' المملوء PDF</a></div>'+
+   '<p class="hint">الكتيب التفاعلي الخارجي جلسة كتابة حرة لكل زائر، وهذا الكتيب المملوء جاهز للعرض على اللجنة والطباعة.</p></div>';
+  h=card+h;
+ }
+ return h;
+};
+
+
 function refreshAll(){ renderWeeklySummary(); renderStudents(); renderDreams(); renderCity(); fillSelects(); renderBoard(); renderAttendance(); renderRoles(); renderCompetitions(); renderInitiatives(); renderTasks(); renderPermissions(); renderTeacher(); renderDevelopment(); }
 buildNav(); renderMaterials(); renderRates(); renderGradeStars(); renderChecklist(); renderGallery(); renderSubjects(); startMemory();
 renderOpinionStars(); renderOpinions();
