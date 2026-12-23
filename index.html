@@ -3671,6 +3671,22 @@ bookPagesHtml=function(s){
 };
 
 
+
+/* ===== v36: appreciation certificates in each student's book ===== */
+var V36_CERTIFICATES={"أنس محمد": "certificates/certificate-01.pdf", "ركان فهد الثقفي": "certificates/certificate-02.pdf", "محمد مبارك القحطاني": "certificates/certificate-03.pdf", "عبد الرحمن فريج المطيري": "certificates/certificate-04.pdf", "عبد الله سلطان المطيري": "certificates/certificate-05.pdf", "حمد بحيران العجمي": "certificates/certificate-06.pdf", "بدر عالي غزاي": "certificates/certificate-07.pdf", "فهد يزيد القحطاني": "certificates/certificate-08.pdf", "عمر عبدالله الظفيري": "certificates/certificate-09.pdf", "راكان فيحان العصيمي": "certificates/certificate-10.pdf", "بتال تركي الروقي": "certificates/certificate-11.pdf", "محمد مهدي ال سليمان": "certificates/certificate-12.pdf", "سعود عبد الله العجمي": "certificates/certificate-13.pdf", "يوسف سعيد المطيري": "certificates/certificate-14.pdf", "تركي عبدالله الحربي": "certificates/certificate-15.pdf", "قسورة حاتم الحربي": "certificates/certificate-16.pdf", "فهد متعب السبيعي": "certificates/certificate-17.pdf", "غيث الروقي": "certificates/certificate-18.pdf"};
+var _bookPagesHtmlV36=bookPagesHtml;
+bookPagesHtml=function(s){
+ var h=_bookPagesHtmlV36(s);
+ var pdf=V36_CERTIFICATES[s.name];
+ if(pdf){
+  var card='<div class="bookpage"><h3>🏆 شهادة تقدير البطل</h3>'+
+   '<p>شهادة تقدير فخمة للبطل '+esc(s.name)+' شكرًا على تقدمه والتزامه في مبادرة الملهم التربوي، بشعار إتقان وإمضاء أستاذ محمود طارق.</p>'+
+   '<div class="pm"><a class="btn gold" target="_blank" rel="noopener" href="'+pdf+'">📥 افتح شهادة '+esc(s.name)+' PDF</a></div></div>';
+  h=card+h;
+ }
+ return h;
+};
+
 function refreshAll(){ renderWeeklySummary(); renderStudents(); renderDreams(); renderCity(); fillSelects(); renderBoard(); renderAttendance(); renderRoles(); renderCompetitions(); renderInitiatives(); renderTasks(); renderPermissions(); renderTeacher(); renderDevelopment(); }
 buildNav(); renderMaterials(); renderRates(); renderGradeStars(); renderChecklist(); renderGallery(); renderSubjects(); startMemory();
 renderOpinionStars(); renderOpinions();
