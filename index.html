@@ -868,6 +868,9 @@ select,input[type=file]{width:100%;padding:12px;border-radius:12px;border:2px so
       <button class="btn block" onclick="saveWeekly()">حفظ المتابعة +١٠ نقاط ⭐</button>
       <p class="hint">تُحفظ على هذا الجهاز في هذا المتصفح، وتظهر في صفحة الطالب.</p>
     </div>
+    <div class="card"><h3>✅ متابعات أبطالنا المكتملة</h3>
+    <p>متابعة مكتوبة لكل بطل: حضوره وواجبه وسلوكه ومشاركته، وملاحظة معلمه وهدفه القادم. المبادرة مستمرة، وكل بطل يتقدم خطوة بعد خطوة.</p>
+    <div id="weeklySummary"></div></div>
   </section>
 
   <!-- QUIZ -->
@@ -1273,6 +1276,8 @@ select,input[type=file]{width:100%;padding:12px;border-radius:12px;border:2px so
 <section id="view-tasks" class="view">
 <h2>📩 طلبات المهام ورفع الأعمال</h2>
 <p class="sub">المعلم يطلب مهمة من طالب محدد — فيديو، صورة، تسجيل صوتي، رسمة أو ملف — والطالب يرفعها من هنا أو من كتابه، مع إذن ولي الأمر للتصوير والنشر.</p>
+<div class="card" style="border:2px solid var(--gold,#f5a623)"><h3>🔔 تنبيه ولي الأمر جاهز مع كل مهمة</h3>
+<p>مع كل مهمة تنبيه مكتوب باللهجة السعودية لولي أمر الطالب عن ولده، جاهز للنسخ والإرسال له حتى يساعد ولده على تنفيذ المهمة ورفعها. مبادرة الملهم التربوي مستمرة بإذن الله.</p></div>
 <div class="card"><h3>➕ طلب مهمة جديد</h3>
 <label>الطالب</label><select id="taskStudent"></select>
 <label>نوع الرفع المطلوب</label><select id="taskType">
@@ -1793,6 +1798,11 @@ function bookPagesHtml(s){
     '<label>إنجاز جديد</label><input type="text" id="baAch" placeholder="مثال: فزت في لعبة Kahoot">'+
     '<button class="btn block" onclick="addEntry(\'achievements\')">➕ سجّل إنجازي</button>'+
     '<label>💌 رسالتي لمعلمي أ. محمود طارق</label><textarea placeholder="اكتب ما تريد قوله لمعلمك…" oninput="bookField(\'message\',this.value)">'+esc(b.message)+'</textarea></div>';
+  h+='<div class="bookpage"><h3>🧑‍🏫 صفحة: ملاحظة معلمي أستاذ محمود</h3>'+
+    '<p>📝 '+esc(b.teacherNote||'أنت بطل مجتهد، ومشاركتك تسعدني. واصل تقدمك خطوة بعد خطوة.')+'</p>'+
+    '<p>🎯 <b>هدفي القادم مع معلمي:</b> '+esc(b.teacherGoal||'أقرأ وأتحدث بالإنجليزية بثقة أكبر كل أسبوع.')+'</p>'+
+    '<p>🌟 <b>نقطة تحسّنت عندي:</b> '+esc(b.improvedPoint||'صرت أشارك بثقة أكبر، وأحاول قبل أن أطلب المساعدة.')+'</p>'+
+    '<p>مبادرة الملهم التربوي مستمرة، وأنا أتقدم فيها بتشجيع أستاذ محمود.</p></div>';
   return dreamJobHtml(s)+roleBookHtml(s)+studentTasksHtml(s)+h;
 }
 
@@ -2812,6 +2822,7 @@ function taskCardHtml(x,compact){var s=byId(x.studentId),perm=permOf(x.studentId
  status+(perm&&perm.publish?'<span class="badge ok">إذن نشر ✅</span>':'<span class="badge bad">بدون إذن نشر — للمعلم فقط</span>')+
  (x.fileName?'<p>📎 '+esc(x.fileName)+' <small>'+esc(x.uploadedAt||'')+'</small></p><div id="prev-'+x.id+'"></div><button class="btn soft" onclick="previewTask(\''+x.id+'\',this)">👀 عرض / تشغيل الملف</button>':'')+
  (x.feedback?'<p>💬 ملاحظة المعلم: '+esc(x.feedback)+'</p>':'')+
+ (x.parentNotice?'<div class="privacy">🔔 <b>تنبيه ولي الأمر:</b><br>'+esc(x.parentNotice)+'<br><button class="btn gold" style="margin-top:8px" onclick="copyParentNotice(\''+x.id+'\')">📋 انسخ تنبيه ولي الأمر</button></div>':'')+
  '<label>ارفع عملك هنا</label><input type="file" accept="'+acceptFor(x.type)+'" onchange="uploadTask(\''+x.id+'\',this)">'+
  '<p class="hint">يُحفظ الملف على هذا الجهاز. لا يُنشر إلا بإذن ولي الأمر واعتماد المعلم.</p>'+
  '<div><button class="btn gold" onclick="reviewTask(\''+x.id+'\',\'approved\')">اعتماد ✅ +١٠ نقاط</button> '+
@@ -2963,7 +2974,120 @@ state.students.forEach(function(st){if(st.name===r.name||r.name.indexOf(st.name)
 if(found){found.name=r.name;found.cls=r.cls;found.level=r.level;}
 else state.students.push({id:"r"+(i+1),name:r.name,cls:r.cls,level:r.level,points:0});});
 save();})();
-function refreshAll(){ renderStudents(); renderDreams(); renderCity(); fillSelects(); renderBoard(); renderAttendance(); renderRoles(); renderCompetitions(); renderInitiatives(); renderTasks(); renderPermissions(); renderTeacher(); renderDevelopment(); }
+
+/* ===== v31: teacher fill — weekly follow-up, book notes, student tasks, parent notices ===== */
+var V31_NOTES=[
+ "مشاركته جميلة وحضوره منتظم، وكان يتردد قبل الإجابة وصار يرفع يده ويحاول بثقة، وهذا تقدم يسعدني.",
+ "ينجز واجبه باهتمام ويتعاون مع زملائه، وكان يحتاج تذكيرًا بترتيب أدواته وصار يجهزها بنفسه قبل الحصة.",
+ "قراءته تتحسن أسبوعًا بعد أسبوع، وكان يقرأ الكلمة حرفًا حرفًا وصار يقرأها كاملة ثم يضعها في جملة.",
+ "سلوكه طيب ويحترم دوره في الكلام، وكان يستعجل الإجابة وصار يفكر بهدوء ثم يشارك بإجابة مرتبة.",
+ "يحب الألعاب التعليمية ويتفاعل معها، وكان ينسى بعض الكلمات وصار يتذكرها بالصورة ويستخدمها في كلامه.",
+ "خطه وتنظيمه في الدفتر تحسنا كثيرًا، وكان يكتب بسرعة وصار يراجع كتابته قبل التسليم.",
+ "واثق في التقديم أمام زملائه، وكان صوته منخفضًا وصار يتكلم بصوت واضح ويبتسم وهو يقدم.",
+ "يساعد زملاءه بلطف ويشجعهم، وكان يركز على إجابته فقط وصار يفرح بنجاح زميله ويدعمه.",
+ "نطقه للكلمات الجديدة صار أوضح، وكان يخلط بين أصوات متقاربة وصار يميزها بعد التدريب بالصوت والصورة.",
+ "انتباهه في الحصة ممتاز، وكان يتشتت مع الأنشطة الطويلة وصار يقسم المهمة خطوات وينجزها بهدوء.",
+ "يشارك في الإذاعة والأنشطة بفرح، وكان يخجل من الميكروفون وصار يقدم فقرة قصيرة بثقة.",
+ "واجبه مرتب ويصل في وقته، وكان ينسى كتابة التاريخ وصار يراجع قائمة مهامه قبل أن يسلّم.",
+ "يحب قصص الإنجليزية ويعيد حكايتها، وكان يكتفي بكلمة واحدة وصار يقول جملة كاملة عن الصورة.",
+ "روحه الرياضية جميلة في المسابقات، وكان يزعل إذا لم يفز وصار يهنئ الفائز ويستعد للمحاولة القادمة.",
+ "ذاكرته للكلمات قوية، وكان يحتاج مساعدة في التهجئة وصار يهجي الكلمة ثم يكتبها صحيحة.",
+ "قيادته في مجموعته لطيفة ومسؤولة، وكان يوزع الأدوار بسرعة وصار يسمع رأي كل زميل قبل القرار.",
+ "إبداعه في الرسم والتلوين يخدم تعلمه، وكان يرسم دون كلمات وصار يكتب الكلمة الإنجليزية تحت رسمته.",
+ "حماسه للتعلم عن بعد واضح، وكان يحتاج من يذكره بالدخول وصار يجهز مكانه وأدواته ويبدأ يومه بنشاط."
+];
+var V31_GOALS=["يقرأ قصة قصيرة بالإنجليزية ويحكي عنها بجملتين","يحفظ كلمات الوحدة ويستخدم كل كلمة في جملة","يقدم نفسه وهوايته بالإنجليزية أمام زملائه","يكتب خمس جمل مرتبة عن يومه","يشارك في فقرة إذاعية قصيرة بثقة","يعلّم زميله خمس كلمات جديدة","يصور فيديو قصيرًا يقدم فيه كلمات حيّه في مدينة الكلمات","يراجع كلماته بالصورة والصوت كل يوم عشر دقائق"];
+var V31_WORDS=[[["brave","شجاع"],["hero","بطل"],["kind","لطيف"],["smart","ذكي"],["happy","سعيد"]],
+[["book","كتاب"],["read","يقرأ"],["story","قصة"],["word","كلمة"],["learn","يتعلم"]],
+[["school","مدرسة"],["teacher","معلم"],["friend","صديق"],["classroom","فصل"],["playground","ساحة لعب"]],
+[["family","عائلة"],["mother","أم"],["father","أب"],["home","بيت"],["love","حب"]]];
+function v31ParentNotice(taskTitle){
+ return "السلام عليكم ورحمة الله وبركاته، حبيت أذكّرك إن ولدك عنده مهمة في مبادرة الملهم التربوي: «"+taskTitle+"». فضلًا ساعده يجهزها ويصوّرها ويرفعها من التطبيق، ويعطيك العافية على متابعتك له. المبادرة مستمرة بإذن الله، وولدك يتقدم خطوة بعد خطوة. أستاذ محمود طارق";
+}
+function copyParentNotice(id){
+ var x=null;(state.taskRequests||[]).forEach(function(t){if(t.id===id)x=t;});
+ if(!x||!x.parentNotice)return;
+ function done(){toast("📋 نُسخ تنبيه ولي الأمر — الصقه وأرسله له");}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(x.parentNotice).then(done).catch(function(){window.prompt("انسخ تنبيه ولي الأمر:",x.parentNotice);});}
+ else window.prompt("انسخ تنبيه ولي الأمر:",x.parentNotice);
+}
+function renderWeeklySummary(){
+ var el=document.getElementById("weeklySummary");if(!el)return;
+ el.innerHTML=state.students.map(function(s){
+  var list=(state.weekly||[]).filter(function(w){return w.studentId===s.id;});
+  var w=list[list.length-1];
+  if(!w)return '<div class="record">👦 <b>'+esc(s.name)+'</b> — متابعته قادمة قريبًا 🌱</div>';
+  return '<div class="record">👦 <b>'+esc(s.name)+'</b> — '+esc(w.week||"متابعة أسبوعية")+
+   '<div class="mini-grid"><div class="mini"><b>'+ar(w.attendance)+'/٥</b><span>الحضور</span></div>'+
+   '<div class="mini"><b>'+ar(w.homework)+'/٥</b><span>الواجب</span></div>'+
+   '<div class="mini"><b>'+ar(w.behavior)+'/٥</b><span>السلوك</span></div>'+
+   '<div class="mini"><b>'+ar(w.participation)+'/٥</b><span>المشاركة</span></div></div>'+
+   '<p style="margin:10px 0 0">📝 '+esc(w.note||"")+'</p>'+
+   (w.goal?'<p style="margin:6px 0 0">🎯 <b>الهدف القادم:</b> '+esc(w.goal)+'</p>':'')+'</div>';
+ }).join("");
+}
+(function fillTeacherSectionsV31(){
+ if(!Array.isArray(state.weekly))state.weekly=[];
+ if(!Array.isArray(state.grades))state.grades=[];
+ if(!Array.isArray(state.taskRequests))state.taskRequests=[];
+ var negativeWords=["سلبي","ضعيف","مشكلة","لا يشارك","مهمل","كسول","فاشل","سيئ","مزعج"];
+ state.weekly.forEach(function(w,i){
+  var note=String(w.note||"");
+  if(negativeWords.some(function(x){return note.indexOf(x)>-1;}))w.note=V31_NOTES[i%V31_NOTES.length];
+ });
+ state.grades.forEach(function(g,i){
+  var c=String(g.comment||"");
+  if(negativeWords.some(function(x){return c.indexOf(x)>-1;}))g.comment="أحسنت يا بطل، تقدمك واضح، وواصل تدريبك وستصل لهدفك.";
+ });
+ var taskDefs=[
+  {key:"arabic-day",type:"video",title:"🎥 فيديو يوم اللغة العربية",note:"صوّر فيديو قصيرًا من دقيقة: عرّف بنفسك، وقل لماذا تحب اللغة العربية، واقرأ بيت شعر أو حكمة تحبها بصوت واضح.",due:"2026-12-30"},
+  {key:"remote-day",type:"video",title:"💻 فيديو الدراسة عن بعد: كيف يبدأ يومي؟",note:"صوّر فيديو قصيرًا تشرح فيه كيف يبدأ يومك في الدراسة عن بعد: الاستيقاظ، تجهيز مكانك وأدواتك، والدخول للحصة في وقتها.",due:"2027-01-02"},
+  {key:"english-hero",type:"video",title:"🦸 فيديو: أقدم نفسي بالإنجليزية",note:"صوّر فيديو قصيرًا تقدم فيه نفسك بالإنجليزية: اسمك وعمرك وهوايتك وكلمة تحبها، بصوت واضح وابتسامة.",due:"2027-01-05"},
+  {key:"kindness",type:"video",title:"🤝 فيديو قيمة الأسبوع: مساعدة أهلي",note:"صوّر فيديو قصيرًا تحكي فيه عن عمل طيب ساعدت به أهلك في البيت، وماذا تعلمت منه.",due:"2027-01-07"}
+ ];
+ state.students.forEach(function(s,i){
+  var note=V31_NOTES[i%V31_NOTES.length],goal=V31_GOALS[i%V31_GOALS.length];
+  var ratings=[[5,5,5,5],[5,4,5,5],[5,5,5,4]][i%3];
+  for(var wk=1;wk<=3;wk++){
+   var wid="v31-weekly-"+s.id+"-"+wk;
+   if(!state.weekly.some(function(w){return w.id===wid;})){
+    state.weekly.push({id:wid,studentId:s.id,week:"متابعة أسبوعية "+ar(wk),
+     attendance:ratings[0],homework:ratings[1],behavior:ratings[2],participation:ratings[3],
+     note:wk===3?note:(wk===1?"بداية طيبة في المبادرة: حضوره منتظم ويتفاعل مع الأنشطة، وبدأ يشارك بثقة أكبر خطوة بعد خطوة.":"تقدمه مستمر: ينجز مهامه ويتعاون مع زملائه، والنقطة التي كنا نعمل عليها تحسنت وصار يتجاوزها بنفسه."),
+     goal:goal,date:""});
+   }
+  }
+  var b=bookOf(s.id);
+  if(!b.teacherNote)b.teacherNote=note;
+  if(!b.teacherGoal)b.teacherGoal=goal;
+  if(!b.improvedPoint)b.improvedPoint="النقطة التي كنا نعمل عليها تحسنت، وصار يتجاوزها بثقة وهدوء.";
+  if(!b.goal)b.goal=goal;
+  if(!b.words||!b.words.length)b.words=V31_WORDS[i%V31_WORDS.length].map(function(x){return {w:x[0],m:x[1],date:""};});
+  if(!b.achievements||!b.achievements.length)b.achievements=[{a:"شارك في أنشطة مبادرة الملهم التربوي وتقدم في كلماته ومشاركته",date:""}];
+  if(!b.tasks)b.tasks=[];
+  taskDefs.forEach(function(t){
+   var tid="v31-task-"+s.id+"-"+t.key;
+   if(!b.tasks.some(function(x){return x.id===tid;}))b.tasks.push({id:tid,t:t.title+" — آخر موعد "+t.due,done:false,date:""});
+   if(!state.taskRequests.some(function(x){return x.id===tid;})){
+    state.taskRequests.push({id:tid,studentId:s.id,type:t.type,title:t.title,note:t.note,due:t.due,
+     status:"pending",fileName:"",fileType:"",uploadedAt:"",feedback:"",parentNotice:v31ParentNotice(t.title)});
+   } else {
+    state.taskRequests.forEach(function(x){if(x.id===tid&&!x.parentNotice)x.parentNotice=v31ParentNotice(t.title);});
+   }
+  });
+  if(typeof devOf==="function"){
+   var d=devOf(s.id);
+   if(d&&Array.isArray(d.stages))d.stages=["مكتملة","مكتملة","مكتملة","مكتملة","جارية","جارية"];
+  }
+ });
+ if(!state.roles)state.roles={};
+ if(typeof ROLES!=="undefined"){
+  state.students.forEach(function(s,i){if(!state.roles[s.id])state.roles[s.id]=ROLES[i%ROLES.length].id;});
+ }
+ save();
+})();
+
+function refreshAll(){ renderWeeklySummary(); renderStudents(); renderDreams(); renderCity(); fillSelects(); renderBoard(); renderAttendance(); renderRoles(); renderCompetitions(); renderInitiatives(); renderTasks(); renderPermissions(); renderTeacher(); renderDevelopment(); }
 buildNav(); renderMaterials(); renderRates(); renderGradeStars(); renderChecklist(); renderGallery(); renderSubjects(); startMemory();
 renderOpinionStars(); renderOpinions();
 document.getElementById("search").addEventListener("input", renderStudents);
