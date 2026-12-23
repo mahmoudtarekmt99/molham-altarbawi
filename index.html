@@ -3338,9 +3338,9 @@ function teacherBookHtmlV33(s){
  var vals=(state.v33&&state.v33.values&&state.v33.values[s.id])||[];
  var d=(typeof devOf==="function")?devOf(s.id):{stages:[]};
  var h='<div class="bookpage" id="teacherPages"><h3>🧑‍🏫 صفحات المعلم في كتاب '+esc(s.name)+' — مكتملة ✅</h3>'+
-  '<p>ملأها أستاذ محمود: المتابعة الأسبوعية ٨ أسابيع، التقدم الأكاديمي في المواد، القيم، ومراحل التطور. '+
+  '<p>ملأها أستاذ محمود: المتابعة الأسبوعية على مدار الترم: ١٥ أسبوعًا من الأسبوع الأول للمبادرة حتى الأسبوع الخامس عشر، التقدم الأكاديمي في المواد، القيم، ومراحل التطور. '+
   'أما صفحات الطالب وملاحظات ولي الأمر فهي لهما ليكتباها بأنفسهما.</p>'+
-  '<div class="pm"><button class="btn soft" onclick="document.getElementById(\'v33weekly\').scrollIntoView({behavior:\'smooth\'})">🗓️ المتابعة ٨ أسابيع</button>'+
+  '<div class="pm"><button class="btn soft" onclick="document.getElementById(\'v33weekly\').scrollIntoView({behavior:\'smooth\'})">🗓️ المتابعة ١٥ أسبوعًا</button>'+
   '<button class="btn soft" onclick="document.getElementById(\'v33academic\').scrollIntoView({behavior:\'smooth\'})">📈 التقدم والمواد</button>'+
   '<button class="btn soft" onclick="document.getElementById(\'v33values\').scrollIntoView({behavior:\'smooth\'})">🌳 القيم</button>'+
   '<button class="btn soft" onclick="document.getElementById(\'v33dev\').scrollIntoView({behavior:\'smooth\'})">🌱 التطور</button></div></div>';
@@ -3377,10 +3377,126 @@ function teacherBookHtmlV33(s){
   '<textarea placeholder="اكتب ملاحظاتك عن ولدك هنا…" oninput="bookField(\'parentComment\',this.value)">'+esc(b.parentComment||"")+'</textarea></div>';
  return h;
 }
+
+/* ===== v34: weekly follow-up across the term — 15 weeks, varied per student =====
+   From week 1 of the initiative to week 15. Ratings/notes/goals differ by
+   student level and personal focus; all wording positive or "point improved".
+   Student & parent parts stay empty. */
+var V34_WEEK_NAMES=["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر","الثالث عشر","الرابع عشر","الخامس عشر"];
+var V34_MONTHS=[["الشهر الأول","First Month",0,4],["الشهر الثاني","Second Month",4,8],["الشهر الثالث","Third Month",8,12],["الشهر الرابع","Fourth Month",12,15]];
+var V34_THEMES=[
+ "انطلاقة المبادرة: تعرّف على كتابه وأنشطة الملهم، وحضوره منتظم وفضوله جميل تجاه الكلمات الجديدة.",
+ "بدأ يشارك في ألعاب الكلمات ويحاول قبل أن يطلب المساعدة، وثقته تنمو خطوة بعد خطوة.",
+ "واجبه يصل مرتبًا، وقراءته للكلمات صارت أسرع، والنقطة التي كنا نعمل عليها بدأت تتحسن.",
+ "يتعاون مع مجموعته في نشاط جماعي، ينتظر دوره ويشجع زميله قبل أن يجيب.",
+ "مشاركته الشفهية تقدمت: يقول جملة كاملة عن الصورة بدل كلمة واحدة.",
+ "ينجز مهامه بهدوء ويراجع عمله قبل التسليم، وتنظيمه في الدفتر تحسن كثيرًا.",
+ "قدّم كلماته أمام زملائه بصوت أوضح وابتسامة، وخجله القديم صار ثقة جميلة.",
+ "ختام الشهر الثاني بتقدم واضح في الحضور والسلوك والمشاركة، والمبادرة مستمرة وهو يتقدم فيها.",
+ "بدأ مرحلة التحدي: يقرأ قصة قصيرة ويعيد حكايتها بجمل من عنده.",
+ "يعلّم زميله كلمات جديدة بصبر ولطف، وقيادته في مجموعته صارت أنضج.",
+ "كتابته صارت مرتبة: يكتب جملًا عن يومه ويراجعها بنفسه قبل أن يسلّمها.",
+ "شارك في نشاط إذاعي/تقديمي قصير بثقة، وصوته واضح وحضوره محبب.",
+ "يستخدم كلمات الوحدة في محادثة قصيرة مع زميله دون تردد، وهذا تقدم يسعدني.",
+ "يبدع في مهمة فيديو/عرض قصير يقدم فيه كلماته، ويربط التعلم بحياته اليومية.",
+ "أسبوع يلخص رحلته في الترم: حضور منتظم، سلوك طيب، مشاركة واثقة، ونقطة كنا نعمل عليها تحسنت وصار يتجاوزها بنفسه. المبادرة مستمرة بإذن الله."
+];
+var V34_FOCUS=[
+ "تركيزه هذا الأسبوع على قراءة الكلمة كاملة ثم وضعها في جملة.",
+ "تركيزه على النطق الواضح والتمييز بين الأصوات المتقاربة.",
+ "تركيزه على حفظ كلمات الوحدة بالصورة والصوت.",
+ "تركيزه على الكتابة المرتبة ومراجعة عمله قبل التسليم.",
+ "تركيزه على رفع يده والمشاركة بثقة أمام زملائه.",
+ "تركيزه على تجهيز أدواته بنفسه قبل الحصة.",
+ "تركيزه على مساعدة زميله وتشجيعه بكلمة طيبة.",
+ "تركيزه على تقديم نفسه وهوايته بالإنجليزية.",
+ "تركيزه على قراءة قصة قصيرة وحكايتها بجملتين.",
+ "تركيزه على ترتيب دفتره وكتابة التاريخ والعنوان.",
+ "تركيزه على الاستماع الجيد ثم الإجابة بهدوء.",
+ "تركيزه على استخدام كلمات جديدة في كلامه اليومي."
+];
+function v34Ratings(s,i,wk){
+ /* attendance, homework, behavior, participation — growth across the term,
+    varied by level; 3 = جيد, never below, behavior/attendance stay strong */
+ var lvl=s.level||"متوسط";
+ var grow=wk>=10?1:(wk>=5?0:0);
+ var att=((i+wk)%9===0)?4:5;
+ var beh=((i*3+wk)%11===0)?4:5;
+ var hw,par;
+ if(lvl==="متميز"){hw=((i+wk)%6===0)?4:5;par=((i*2+wk)%7===0)?4:5;}
+ else if(lvl==="متفوق"){hw=((i+wk)%4===0)?4:5;par=((i+wk)%3===0)?4:5;}
+ else if(lvl==="ذوي الأداء المنخفض"){
+   hw=wk<4?(((i+wk)%2===0)?3:4):(wk<10?4:(((i+wk)%3===0)?5:4));
+   par=wk<4?(((i*2+wk)%3===0)?4:3):(wk<10?(((i+wk)%4===0)?5:4):(((i+wk)%2===0)?5:4));
+ } else { /* متوسط */
+   hw=wk<5?(((i+wk)%3===0)?5:4):(((i+wk)%4===0)?4:5);
+   par=wk<5?(((i*2+wk)%3===0)?5:4):(((i+wk)%5===0)?4:5);
+ }
+ return [att,hw,beh,par];
+}
+(function fillWeeklyV34(){
+ if(!Array.isArray(state.weekly))state.weekly=[];
+ state.weekly=state.weekly.filter(function(w){
+   var id=String(w.id||"");
+   return id.indexOf("v31-weekly-")!==0 && id.indexOf("v33-weekly-")!==0 && id.indexOf("v34-weekly-")!==0 && id!=="w-seed-1";
+ });
+ state.students.forEach(function(s,i){
+  var personal=V31_NOTES[i%V31_NOTES.length];
+  for(var wk=0;wk<15;wk++){
+   var r=v34Ratings(s,i,wk);
+   var month=V34_MONTHS[wk<4?0:(wk<8?1:(wk<12?2:3))][0];
+   var note=V34_THEMES[wk]+" "+V34_FOCUS[(i*5+wk*7)%V34_FOCUS.length];
+   if(wk===4||wk===9||wk===14)note=note+" "+personal;
+   if(wk===7||wk===14){
+     var lvl=s.level||"متوسط";
+     note+=" "+(lvl==="متميز"?"مستواه متميز ويحافظ على تقدمه ويقود زملاءه بمثال جميل.":
+       lvl==="متفوق"?"مستواه متفوق وتقدمه ثابت، ويقترب خطوة بعد خطوة من التميز.":
+       lvl==="ذوي الأداء المنخفض"?"خطواته الصغيرة ثابتة ومشجعة، وكل أسبوع يضيف كلمة ومهارة جديدة بثقة أكبر.":
+       "مستواه يتقدم بثبات، ومع الممارسة اليومية يقترب من التفوق بإذن الله.");
+   }
+   state.weekly.push({id:"v34-weekly-"+s.id+"-"+String(wk+1).padStart(2,"0"),studentId:s.id,
+    week:"الأسبوع "+V34_WEEK_NAMES[wk]+" — "+month,
+    attendance:r[0],homework:r[1],behavior:r[2],participation:r[3],
+    note:note,goal:V31_GOALS[(i*3+wk)%V31_GOALS.length],date:""});
+  }
+  var b=bookOf(s.id);
+  /* student & parent parts stay empty: clear only the teacher-seeded goal */
+  if(b.goal && (b.goal===b.teacherGoal || V31_GOALS.indexOf(b.goal)>-1))b.goal="";
+  if(b.parentComment==null)b.parentComment="";
+ });
+ if(!state.v34||typeof state.v34!=="object")state.v34={};
+ state.v34.appliedAt="2026-12-23"; state.v34.weeks=15;
+ save();
+})();
+v33WeeklyTableHtml=function(s){
+ var list=(state.weekly||[]).filter(function(w){return w.studentId===s.id && String(w.id||"").indexOf("v34-weekly-")===0;});
+ list.sort(function(a,b){return String(a.id).localeCompare(String(b.id));});
+ function table(m){
+  var rows=list.slice(m[2],m[3]).map(function(w,k){
+   return '<tr><td><b>'+esc(V34_WEEK_NAMES[m[2]+k])+'</b></td>'+
+    '<td>'+ar(w.attendance)+'/٥</td><td>'+ar(w.homework)+'/٥</td>'+
+    '<td>'+ar(w.behavior)+'/٥</td><td>'+ar(w.participation)+'/٥</td>'+
+    '<td style="text-align:right">'+esc(w.note)+'<br><small>🎯 الهدف: '+esc(w.goal)+'</small></td></tr>';
+  }).join("");
+  return '<h4>📅 '+m[0]+' — '+m[1]+'</h4><div style="overflow:auto"><table><tr>'+
+   '<th>الأسبوع<br><small>Week</small></th>'+
+   '<th>الالتزام بالحضور<br><small>Attendance Commitment</small></th>'+
+   '<th>الواجبات<br><small>Homework</small></th>'+
+   '<th>السلوك<br><small>Behavior</small></th>'+
+   '<th>المشاركة<br><small>Participation</small></th>'+
+   '<th>ملاحظات المعلم التربوي<br><small>Educational Teacher\'s Notes</small></th></tr>'+
+   rows+'</table></div>';
+ }
+ return '<p class="hint">متابعة على مدار الترم: من الأسبوع الأول للمبادرة حتى الأسبوع الخامس عشر، ولكل بطل ملاحظاته وأهدافه الخاصة.</p>'+
+  V34_MONTHS.map(table).join("")+
+  '<p class="hint">مقياس التقييم: ١ = يحتاج دعم كبير | ٢ = يحتاج تحسين | ٣ = جيد | ٤ = جيد جدًا | ٥ = ممتاز<br>'+
+  'Rating Scale: 1 = Needs Significant Support | 2 = Needs Improvement | 3 = Good | 4 = Very Good | 5 = Excellent</p>';
+};
+
 var _bookPagesHtmlV33=bookPagesHtml;
 bookPagesHtml=function(s){
  var top='<div class="bookpage"><h3>📕 كتاب البطل '+esc(s.name)+'</h3>'+
-  '<p>✅ <b>صفحات المعلم مكتملة:</b> متابعة أسبوعية ٨ أسابيع، تقدم أكاديمي في المواد التسع، قيم، ومراحل تطور — '+
+  '<p>✅ <b>صفحات المعلم مكتملة:</b> متابعة أسبوعية ١٥ أسبوعًا على مدار الترم، تقدم أكاديمي في المواد التسع، قيم، ومراحل تطور — '+
   'اضغط الزر للوصول إليها مباشرة.</p>'+
   '<button class="btn gold block" onclick="document.getElementById(\'teacherPages\').scrollIntoView({behavior:\'smooth\'})">🧑‍🏫 افتح صفحات المعلم المكتملة</button>'+
   '<p class="hint">صفحات الطالب وملاحظات ولي الأمر تُترك لهما ليكتباهما بأنفسهما.</p></div>';
