@@ -954,7 +954,7 @@ select,input[type=file]{width:100%;padding:12px;border-radius:12px;border:2px so
   <!-- INITIATIVE -->
   <section class="view" id="view-initiative">
     <h2>💡 المبادرات</h2>
-    <p class="sub">خمس مبادرات تصنع الفرق: بطلٌ يتقن الكلمات، ومدينةٌ يبنيها الأبطال بعقولهم المبدعة، وتواصلٌ لا ينقطع مع ولي الأمر.</p>
+    <p class="sub">ثماني عشرة مبادرة تصنع الفرق: بطلٌ يتقن الكلمات، ومدينةٌ يبنيها الأبطال بعقولهم المبدعة، وتواصلٌ لا ينقطع مع ولي الأمر.</p>
     <div class="init-list">
       <div class="init-card"><span class="init-ic">🦸</span><div>
         <h3>بطل الكلمات — Word Hero</h3>
@@ -1045,7 +1045,7 @@ select,input[type=file]{width:100%;padding:12px;border-radius:12px;border:2px so
         <div class="brand-card"><h3>🧑‍🎓 <span id="aboutStudents2">١٨</span> بطلًا</h3><p>لكل طالب صفحة وكتاب «كتابي أنا» ووظيفة أحلام ودور أسبوعي وملف مراحل تطور وقياس أثر.</p></div>
         <div class="brand-card"><h3>⭐ <span id="aboutPoints">٠</span> نقطة منصة</h3><p>نقاط يحصدها الأبطال من المشاركة والمسابقات والمهام، ولوحة شرف حية ترتّبهم.</p></div>
         <div class="brand-card"><h3>📸 ٨٠ صورة و٥٩ فيديو شواهد</h3><p>شواهد موثقة ومحسّنة بشعارَي مُلهم والمدرسة، مرتبة في ١١ مجموعة: تحدث بالإنجليزية، حصص تفاعلية، إذاعة، كتابة ومشاريع، ضيافة، تكريم وغيرها.</p><button class="btn block" onclick="go('gallery')">شوف الشواهد 📸</button></div>
-        <div class="brand-card"><h3>💡 ١٢ مبادرة و🏆 ١٢ مسابقة</h3><p>مبادرات بأدوار طلابية وخطوات متابعة، ومسابقات وتكريم وإذاعة وموهبتي وشهادات بطل الأسبوع.</p><button class="btn block" onclick="go('competitions')">شوف المسابقات 🏆</button></div>
+        <div class="brand-card"><h3>💡 ١٨ مبادرة و🏆 ١٢ مسابقة</h3><p>مبادرات بأدوار طلابية وخطوات متابعة، ومسابقات وتكريم وإذاعة وموهبتي وشهادات بطل الأسبوع.</p><button class="btn block" onclick="go('competitions')">شوف المسابقات 🏆</button></div>
         <div class="brand-card"><h3>📚 كتب الطلاب و🏙️ مدينة الكلمات</h3><p>رف كتب ملون لكل بطل يملؤه بنفسه، ومشروع «مدينة الكلمات الذكية» لمعرض عقول مبدعة بأحياء ووظائف أحلام وكلمات مصورة.</p></div>
         <div class="brand-card"><h3>👨‍👩‍👧 شراكة أولياء الأمور</h3><p>رسالة فخر تظهر في صفحة الابن، لوحة شكر الأهالي، صندوق اقتراحات، لقاء قصير شهري، وميثاق شراكة بين المعلم وولي الأمر والطالب.</p><button class="btn block" onclick="go('pride')">رسالة فخر 💌</button></div>
       </div>
@@ -2961,6 +2961,8 @@ function excelDownload(filename,html){
  if(typeof refreshAll==="function")refreshAll();
 })();
 </script>
+
+
 </body></html>"],{type:"application/vnd.ms-excel;charset=utf-8"});
  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
 }
@@ -4509,6 +4511,76 @@ function renderAboutV19(){ try{
 }catch(e){} }
 var _goV19=go; go=function(view){ _goV19(view); if(view==='about')renderAboutV19(); };
 renderAboutV19();
+</script>
+
+<script>
+/* v42: complete initiative files + impact framework (no invented measured results) */
+var V42_DETAILS={
+wordhero:{steps:["اختيار كلمات الوحدة وتصويرها","تدريب صورة وصوت ولعبة","تحدي Kahoot ونقاط المنصة","إعلان بطل الكلمات وتكريمه"],teacher:"يجهز الكلمات واللعبة ويرصد النقاط",freq:"أسبوعيًا مع كل وحدة",eval:"نتيجة لعبة الكلمات وملاحظة النطق والاستخدام في جملة",impact:"عدد الكلمات المتقنة قبل/بعد — بانتظار القياس الفعلي"},
+smartcity:{steps:["اختيار حي وفكرة المشروع","بناء المجسم أو اللوحة وكلماته","إضافة QR وعرض تجريبي","تقديم المشروع بالإنجليزية في المعرض"],teacher:"يشرف على الفكرة والتنفيذ والتدريب على العرض",freq:"على مراحل حتى المعرض",eval:"معيار مشروع: فكرة، تنفيذ، كلمات، عرض",impact:"درجة معيار المشروع قبل/بعد — بانتظار القياس الفعلي"},
+mybook:{steps:["توزيع كتاب كل بطل باسمه","ملء الأهداف والكلمات والإنجازات","متابعة أسبوعية وتوقيع المعلم","عرض الكتاب وتكريم أكمله"],teacher:"يتابع صفحات الكتاب ويراجعها",freq:"أسبوعيًا",eval:"اكتمال الصفحات وجودة الكتابة والالتزام",impact:"نسبة اكتمال الكتاب — تُحسب من الصفحات الفعلية"},
+dreamjob:{steps:["اختيار وظيفة الأحلام","تعلم كلماتها وجملة تقديم","صورة أو رسمة للبطل في حلمه","عرض قصير بالإنجليزية"],teacher:"يساعد في الكلمات والتدريب على العرض",freq:"مرة لكل بطل وتُحدّث",eval:"وضوح الهدف ونطق جملة التقديم",impact:"ثقة العرض قبل/بعد — بانتظار القياس الفعلي"},
+radio:{steps:["اختيار فقرة وكتابتها","تدريب على الإلقاء","تسجيل أو تقديم في الإذاعة","نشر الشاهد وتكريم المذيع"],teacher:"يراجع النص ويدرب على الإلقاء",freq:"أسبوعيًا بالتناوب",eval:"وضوح الصوت والنطق والثقة",impact:"عدد الفقرات المقدمة فعليًا وملاحظة الثقة"},
+talent:{steps:["اكتشاف موهبة كل بطل","تدريب أو إنتاج عمل","تصوير العمل بموافقة ولي الأمر","عرض وتكريم"],teacher:"يكتشف ويدعم ويوثق",freq:"شهريًا",eval:"جودة العمل والمشاركة",impact:"عدد الأعمال الموثقة فعليًا"},
+reader:{steps:["اختيار قصة قصيرة مناسبة","قراءة يومية قصيرة","تسجيل صوتي أو تلخيص","لقب قارئ الأسبوع"],teacher:"يختار القصص ويتابع التسجيلات",freq:"يوميًا قصيرًا وأسبوعيًا للتكريم",eval:"طلاقة القراءة وفهم القصة",impact:"عدد القصص المقروءة فعليًا وطلاقة قبل/بعد بانتظار القياس"},
+clean:{steps:["تعلم كلمات البيئة والحديقة","نشاط نظافة أو زراعة","لوحة توعية بالإنجليزية","توثيق وتكريم حارس البيئة"],teacher:"ينظم النشاط ويعلم الكلمات",freq:"شهريًا",eval:"المشاركة والسلوك وكلمات البيئة",impact:"ملاحظة سلوك قبل/بعد — بانتظار القياس الفعلي"},
+remote:{steps:["إرسال رابط المنصة واللعبة","دخول الطالب باسمه وعمره","إكمال المستوى أو اللعبة","متابعة النتائج وتشجيع المتقدم"],teacher:"يجهز الروابط ويتابع لوحة النتائج",freq:"أسبوعيًا",eval:"إكمال الأنشطة ودرجات الألعاب الفعلية",impact:"نتائج المنصة الفعلية عند إدخالها"},
+heroWeek:{steps:["رصد النقاط والمشاركة","اختيار بطل الأسبوع","شهادة وصورة تكريم","إعلان في لوحة الشرف"],teacher:"يرصد ويكرم ويوثق",freq:"أسبوعيًا",eval:"النقاط والحضور والسلوك والمشاركة",impact:"استمرارية المشاركة من السجلات الفعلية"},
+parentMsg:{steps:["رصد تقدم البطل وهدفه","كتابة رسالة قصيرة لولي الأمر","إرسالها عبر القناة المعتمدة","تسجيل رد ولي الأمر إن وصل"],teacher:"يكتب ويرسل ويتابع",freq:"أسبوعيًا",eval:"وصول الرسالة وتفاعل ولي الأمر الفعلي",impact:"عدد الردود الفعلية — لا يُدّعى رد غير موثق"},
+evidence:{steps:["تصوير النشاط بموافقة ولي الأمر","تصنيف الشاهد باسم المبادرة","رفعه في المعرض أو درايف","مراجعته قبل العرض"],teacher:"يوثق ويصنف ويراجع الخصوصية",freq:"مع كل نشاط",eval:"وضوح الشاهد وارتباطه بالمبادرة والموافقة",impact:"عدد الشواهد الموثقة فعليًا"},
+"v32-family":{steps:["تعلم كلمات العائلة","تلوين ورسمة عائلتي","عرض الكلمات بالإنجليزية","توثيق وتكريم"],teacher:"يعلم ويدرب على العرض",freq:"مع وحدة العائلة",eval:"نطق الكلمات واكتمال الرسمة",impact:"إتقان كلمات العائلة قبل/بعد بانتظار القياس"},
+"v32-voice":{steps:["اختيار جملة أو فقرة","تدريب جماعي ثم فردي","تسجيل صوت البطل","استماع وتشجيع وإعادة عند الحاجة"],teacher:"يدرب ويسجل ويعطي تغذية راجعة",freq:"أسبوعيًا",eval:"النطق والطلاقة والثقة",impact:"تسجيل قبل/بعد — بانتظار القياس الفعلي"},
+"v32-hospitality":{steps:["تعلم كلمات الضيافة","تجهيز القهوة والتمر بإشراف المعلم","استقبال الضيوف بكلمات إنجليزية","توثيق النشاط"],teacher:"يشرف على السلامة والتنظيم",freq:"في المناسبات",eval:"المشاركة وآداب الضيافة والكلمات",impact:"ملاحظة المشاركة الفعلية"},
+"v32-teacherday":{steps:["تعلم كلمات الشكر","إعداد بطاقة أو باقة","تقديمها في يوم المعلم","توثيق وتكريم المشاركين"],teacher:"ينظم ويعلم كلمات الشكر",freq:"في المناسبة",eval:"المشاركة وجودة البطاقة",impact:"عدد البطاقات الفعلية"},
+"v32-science":{steps:["اختيار سؤال أو تجربة","مقابلة أو عرض في المعمل","تسجيل الكلمات الجديدة","توثيق بالصور"],teacher:"يشرف على السلامة والمقابلة",freq:"شهريًا",eval:"المشاركة والفضول وكلمات العلوم",impact:"ملاحظة قبل/بعد بانتظار القياس"},
+"v32-plants":{steps:["زراعة أو العناية بنبتة","تعلم كلمات النبات والكتاب","متابعة النمو بالصور","عرض وتكريم حارس البيئة"],teacher:"يتابع العناية والتوثيق",freq:"أسبوعيًا",eval:"الالتزام بالعناية وكلمات النبات",impact:"نمو النبتة الموثق بالصور الفعلية"}
+};
+var V42_FALLBACK={steps:["التخطيط وتحديد الهدف","التنفيذ بمشاركة الأبطال","التوثيق بالشواهد بموافقة ولي الأمر","التقييم والتكريم"],teacher:"يخطط ويشرف ويوثق ويقيم",freq:"حسب خطة المبادرة",eval:"معيار واضح: مشاركة وجودة والتزام",impact:"مؤشر قبل/بعد — بانتظار القياس الفعلي"};
+function v42DetailHtml(x){
+ var d=V42_DETAILS[x.id]||V42_FALLBACK;
+ return '<details style="margin-top:10px;background:#eef4ff;border:1px solid #9db8e8;border-radius:14px;padding:10px;color:#16223f">'+
+ '<summary style="cursor:pointer;font-weight:900">📋 ملف المبادرة الكامل: هدف وخطوات وأدوار وتقييم وأثر</summary>'+
+ '<p><b>🎯 الهدف:</b> '+esc(x.goal||'')+'</p>'+
+ '<p><b>🪜 الخطوات:</b></p><ol style="margin:4px 0;padding-inline-start:22px;line-height:1.9">'+d.steps.map(function(st){return '<li>'+esc(st)+'</li>';}).join('')+'</ol>'+
+ '<p><b>🎭 دور الطالب:</b> '+esc(x.role||'سفير المبادرات')+'<br><b>🧑‍🏫 دور أستاذ محمود:</b> '+esc(d.teacher)+'<br><b>🗓️ التكرار:</b> '+esc(d.freq)+'</p>'+
+ '<p><b>📸 الشواهد:</b> صور وفيديو النشاط في معرض الشواهد ودرايف، بموافقة ولي الأمر.</p>'+
+ '<p><b>📝 التقييم:</b> '+esc(d.eval)+'</p>'+
+ '<p><b>📈 قياس الأثر:</b> '+esc(d.impact)+' — لا تُعرض نتيجة مقاسة إلا من سجل فعلي.</p></details>';
+}
+var _renderInitiativesV42=renderInitiatives;
+renderInitiatives=function(){
+ _renderInitiativesV42();
+ var el=document.getElementById('initiativeList'); if(!el)return;
+ var cards=el.children,list=allInitiatives();
+ list.forEach(function(x,i){var card=cards[i]; if(!card||card.querySelector('.v42detail'))return;
+  var box=document.createElement('div'); box.className='v42detail'; box.innerHTML=v42DetailHtml(x);
+  (card.querySelector('div')||card).appendChild(box);});
+ /* impact framework card */
+ var sec=document.getElementById('view-initiative');
+ if(sec&&!document.getElementById('v42impact')){
+  var c=document.createElement('div'); c.className='card'; c.id='v42impact'; c.style.border='2px solid var(--gold)';
+  c.innerHTML='<h3>📈 قياس الأثر والنتائج — إطار كامل</h3>'+
+  '<p>لكل مبادرة مؤشر قبل/بعد: كلمات متقنة، طلاقة قراءة وتحدث، مشاركة وحضور، اكتمال كتاب، وردود أولياء الأمور الفعلية.</p>'+
+  '<div class="steps">'+
+  '<div class="step"><b>١) خط الأساس 🌱</b>قياس قبلي قصير قبل النشاط.</div>'+
+  '<div class="step"><b>٢) التنفيذ والشواهد 📸</b>نشاط موثق بالصور والفيديو بموافقة ولي الأمر.</div>'+
+  '<div class="step"><b>٣) القياس البعدي 🌟</b>نفس أداة القياس بعد النشاط.</div>'+
+  '<div class="step"><b>٤) النتيجة والتكريم 🏆</b>تظهر النتيجة فقط بعد إدخال درجات مقاسة فعلية؛ قبل ذلك: بانتظار القياس.</div></div>'+
+  '<button class="btn gold block" onclick="go(\'development\')">افتح مراحل التطور وقياس الأثر 📈</button>';
+  sec.appendChild(c);
+ }
+};
+try{renderInitiatives();}catch(e){}
+</script>
+
+<script>
+/* v42 activity photos gallery */
+(function(){var sec=document.getElementById('view-initiative');if(!sec||document.getElementById('v42photos'))return;
+var names=["أنس محمد", "راكان فهد الثقفي", "محمد مبارك القحطاني", "عبد الرحمن فريج الدوسري", "عبد الله سلطان المطيري", "حمد بحيران العجمي", "بدر عالي غزاي", "فهد يزيد القحطاني", "عمر عبدالله الظفيري", "راكان فيحان العصيمي", "بتال تركي الروقي", "محمد مهدي آل سليمان", "سعود عبدالله العجمي", "يوسف سعيد المطيري", "تركي عبدالله الحربي", "قسورة حاتم الحربي", "فهد متعب السبيعي", "غيث عبدالله الروقي"];var acts=[['writing','✏️ بيكتب'],['drawing','🎨 رسمة'],['dream','🚀 وظيفة أحلامه']];
+var c=document.createElement('div');c.className='card';c.id='v42photos';c.style.border='2px solid var(--gold)';
+var h='<h3>📸 صور الأبطال: بيكتبوا ويرسموا ووظيفة أحلامهم</h3><p>ثلاث صور لكل بطل من صورته: كتابة ورسمة ووظيفة أحلام.</p>';
+names.forEach(function(n,i){var num=('0'+(i+1)).slice(-2);h+='<h4>'+n+'</h4><div style="display:flex;gap:8px;flex-wrap:wrap">'+acts.map(function(a){return '<figure style="margin:0;width:31%;min-width:96px"><img src="activity-photos/'+num+'-'+a[0]+'.jpg" alt="'+n+' '+a[1]+'" loading="lazy" style="width:100%;border-radius:14px;border:2px solid #f3c969"><figcaption style="text-align:center;font-weight:800">'+a[1]+'</figcaption></figure>';}).join('')+'</div>';});
+c.innerHTML=h;sec.appendChild(c);})();
 </script>
 </body>
 </html>
