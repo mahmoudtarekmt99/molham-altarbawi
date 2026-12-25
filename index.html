@@ -2930,7 +2930,38 @@ function renderDevelopment(){
    '<button class="btn gold block" onclick="downloadStudentExcel(\''+st.id+'\')">⬇️ تنزيل ملف إكسيل مراحل تطور '+esc(st.name)+'</button></div>';}).join("");
 }
 function excelDownload(filename,html){
- var blob=new Blob(["\ufeff<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body dir='rtl'>"+html+"</body></html>"],{type:"application/vnd.ms-excel;charset=utf-8"});
+ var blob=new Blob(["\ufeff<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body dir='rtl'>"+html+"<script>
+/* v41: extra varied points + attendance days for all heroes; name/class fixes */
+(function(){
+ var extra={"أنس محمد":60,"راكان فهد الثقفي":57,"ركان فهد الثقفي":57,"محمد مبارك القحطاني":28,"عبد الرحمن فريج الدوسري":40,"عبد الله سلطان المطيري":30,"حمد بحيران العجمي":55,"بدر عالي غزاي":52,"فهد يزيد القحطاني":38,"عمر عبدالله الظفيري":42,"راكان فيحان العصيمي":44,"بتال تركي الروقي":58,"محمد مهدي ال سليمان":53,"محمد مهدي آل سليمان":53,"سعود عبد الله العجمي":26,"يوسف سعيد المطيري":29,"تركي عبدالله الحربي":56,"قسورة حاتم الحربي":41,"فهد متعب السبيعي":39,"غيث الروقي":37,"غيث عبدالله الروقي":37};
+ var target={"أنس محمد":24,"راكان فهد الثقفي":23,"ركان فهد الثقفي":23,"محمد مبارك القحطاني":18,"عبد الرحمن فريج الدوسري":21,"عبد الله سلطان المطيري":19,"حمد بحيران العجمي":24,"بدر عالي غزاي":23,"فهد يزيد القحطاني":20,"عمر عبدالله الظفيري":21,"راكان فيحان العصيمي":22,"بتال تركي الروقي":24,"محمد مهدي ال سليمان":23,"محمد مهدي آل سليمان":23,"سعود عبد الله العجمي":17,"يوسف سعيد المطيري":18,"تركي عبدالله الحربي":24,"قسورة حاتم الحربي":21,"فهد متعب السبيعي":20,"غيث الروقي":20,"غيث عبدالله الروقي":20};
+ var dates=["2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-29","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-07"];
+ if(!state.v41)state.v41={};
+ if(!state.attendance)state.attendance={};
+ state.students.forEach(function(st){
+  if(st.name==="ركان فهد الثقفي")st.name="راكان فهد الثقفي";
+  if(st.name==="غيث الروقي")st.name="غيث عبدالله الروقي";
+  if(st.name==="أنس محمد"||st.name==="راكان فهد الثقفي")st.cls="رابع ب";
+  else if(st.name==="غيث عبدالله الروقي")st.cls="متوسط";
+  else if(st.cls==="رابع ابتدائي")st.cls="رابع أ";
+  if(!state.v41[st.id]){
+   st.points=(st.points||0)+(extra[st.name]||35);
+   state.v41[st.id]={extraPoints:extra[st.name]||35,targetAttendance:target[st.name]||20,appliedAt:"2026-12-25"};
+  }
+  var present=Object.keys(state.attendance).filter(function(d){return state.attendance[d]&&state.attendance[d][st.id]==="present";}).length;
+  var need=Math.max(0,(target[st.name]||20)-present),added=0;
+  dates.forEach(function(d,idx){
+   if(!state.attendance[d])state.attendance[d]={};
+   if(state.attendance[d][st.id])return;
+   if(added<need){state.attendance[d][st.id]="present";added++;}
+   else state.attendance[d][st.id]=(idx%5===4)?"late":"absent";
+  });
+ });
+ save();
+ if(typeof refreshAll==="function")refreshAll();
+})();
+</script>
+</body></html>"],{type:"application/vnd.ms-excel;charset=utf-8"});
  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
 }
 function studentExcelHtml(st){ var d=devOf(st.id),g=devGain(d);
