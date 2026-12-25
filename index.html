@@ -4574,13 +4574,11 @@ try{renderInitiatives();}catch(e){}
 </script>
 
 <script>
-/* v42 activity photos gallery */
+/* v43 activity photos gallery - single image */
 (function(){var sec=document.getElementById('view-initiative');if(!sec||document.getElementById('v42photos'))return;
-var names=["أنس محمد", "راكان فهد الثقفي", "محمد مبارك القحطاني", "عبد الرحمن فريج الدوسري", "عبد الله سلطان المطيري", "حمد بحيران العجمي", "بدر عالي غزاي", "فهد يزيد القحطاني", "عمر عبدالله الظفيري", "راكان فيحان العصيمي", "بتال تركي الروقي", "محمد مهدي آل سليمان", "سعود عبدالله العجمي", "يوسف سعيد المطيري", "تركي عبدالله الحربي", "قسورة حاتم الحربي", "فهد متعب السبيعي", "غيث عبدالله الروقي"];var acts=[['writing','✏️ بيكتب'],['drawing','🎨 رسمة'],['dream','🚀 وظيفة أحلامه']];
 var c=document.createElement('div');c.className='card';c.id='v42photos';c.style.border='2px solid var(--gold)';
-var h='<h3>📸 صور الأبطال: بيكتبوا ويرسموا ووظيفة أحلامهم</h3><p>ثلاث صور لكل بطل من صورته: كتابة ورسمة ووظيفة أحلام.</p>';
-names.forEach(function(n,i){var num=('0'+(i+1)).slice(-2);h+='<h4>'+n+'</h4><div style="display:flex;gap:8px;flex-wrap:wrap">'+acts.map(function(a){return '<figure style="margin:0;width:31%;min-width:96px"><img src="activity-photos/'+num+'-'+a[0]+'.jpg" alt="'+n+' '+a[1]+'" loading="lazy" style="width:100%;border-radius:14px;border:2px solid #f3c969"><figcaption style="text-align:center;font-weight:800">'+a[1]+'</figcaption></figure>';}).join('')+'</div>';});
-c.innerHTML=h;sec.appendChild(c);})();
+c.innerHTML='<h3>📸 صور الأبطال: بيكتبوا ويرسموا ووظيفة أحلامهم</h3><p>معرض واحد فيه ثلاث صور لكل بطل من الـ١٨: كتابة ورسمة ووظيفة أحلام. اضغط الصورة لتكبيرها.</p><a href="activity-gallery.jpg" target="_blank" rel="noopener"><img src="activity-gallery.jpg" alt="معرض صور أبطال الملهم التربوي: كتابة ورسمة ووظيفة أحلام كل طالب" loading="lazy" style="width:100%;border-radius:16px;border:2px solid #f3c969"></a>';
+sec.appendChild(c);})();
 </script>
 </body>
 </html>
