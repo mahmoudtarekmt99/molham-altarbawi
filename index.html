@@ -4987,7 +4987,7 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
 /* v56: high grades, requested order, teacher-only areas hidden from parents */
 (function(){
   var TEACHER_VIEWS=["admin","grades","attendance","weekly","committee","teacher","development","drive","meeting"];
-  var TOP_NAMES=["راكان فهد الثقفي","أنس محمد","تركي عبدالله الحربي","بتال تركي الروقي","عمر عبدالله الظفيري","محمد مهدي آل سليمان"];
+  var TOP_NAMES=["راكان فهد الثقفي","تركي عبدالله الحربي","عمر عبدالله الظفيري","أنس محمد","بتال تركي الروقي","محمد مهدي آل سليمان","سعود عبد الله العجمي"];
   var ALIASES={
     "ركان فهد الثقفي":"راكان فهد الثقفي",
     "تركي عبد الله الحربي":"تركي عبدالله الحربي",
@@ -5064,7 +5064,7 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
   var adminSub=document.querySelector("#view-admin .sub");
   if(adminSub) adminSub.textContent="تنظيم الملف كاملًا بترتيب مرقّم: كل بند يفتح قسمه. الدرجات عالية ومتقاربة، وكل أبطالنا متفوقون.";
   var adminHint=document.querySelector("#view-admin .hint");
-  if(adminHint) adminHint.textContent="الترتيب: راكان، أنس، تركي، بتال، عمر، محمد، ثم بقية الأبطال بفروق بسيطة — وكلهم متفوقون 🌟";
+  if(adminHint) adminHint.textContent="الترتيب: راكان، تركي، عمر، أنس، بتال، محمد، سعود، ثم بقية الأبطال بفروق بسيطة — وكلهم متفوقون 🌟";
 
   function closestCard(el){ return el ? el.closest(".card,.perm") : null; }
   function markTeacherAreas(){
@@ -5398,6 +5398,43 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
   }
   if(typeof refreshAll==="function") refreshAll();
   else renderAttendance();
+})();
+</script>
+<script>
+/* v59: requested points order — Rakan, Turki, Omar, Anas, Battal, Mohamed, Saud */
+(function(){
+  var TOP_NAMES=["راكان فهد الثقفي","تركي عبدالله الحربي","عمر عبدالله الظفيري","أنس محمد","بتال تركي الروقي","محمد مهدي آل سليمان","سعود عبد الله العجمي"];
+  var ALIASES={
+    "ركان فهد الثقفي":"راكان فهد الثقفي",
+    "تركي عبد الله الحربي":"تركي عبدالله الحربي",
+    "محمد مهدي ال سليمان":"محمد مهدي آل سليمان",
+    "غيث الروقي":"غيث حمزه الروقي",
+    "غيث عبدالله الروقي":"غيث حمزه الروقي",
+    "غيث عبد الله الروقي":"غيث حمزه الروقي",
+    "عبدالله سلطان المطيري":"عبد الله سلطان المطيري",
+    "سعود عبدالله العجمي":"سعود عبد الله العجمي"
+  };
+  if(!state.v59PointsOrder){
+    var top=[],rest=[];
+    (state.students||[]).forEach(function(st){
+      st.name=ALIASES[st.name]||st.name;
+      st.level="متفوق";
+      var idx=TOP_NAMES.indexOf(st.name);
+      if(idx>-1) top[idx]=st; else rest.push(st);
+    });
+    rest.sort(function(a,b){
+      return (b.points||0)-(a.points||0) ||
+             String(a.name).localeCompare(String(b.name),"ar");
+    });
+    top.filter(Boolean).concat(rest).forEach(function(st,i){
+      st.points=220-i*2;
+      st.level="متفوق";
+      st.rankV59=i+1;
+    });
+    state.v59PointsOrder=true;
+    save();
+  }
+  if(typeof refreshAll==="function") refreshAll();
 })();
 </script>
 
