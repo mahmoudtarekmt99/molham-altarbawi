@@ -3002,7 +3002,9 @@ function renderDevelopment(){
    '<button class="btn gold block" onclick="downloadStudentExcel(\''+st.id+'\')">⬇️ تنزيل ملف إكسيل مراحل تطور '+esc(st.name)+'</button></div>';}).join("");
 }
 function excelDownload(filename,html){
- var blob=new Blob(["\ufeff<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body dir='rtl'>"+html+"<script>
+ var blob=new Blob(["\ufeff<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body dir='rtl'>"+html+"</body></html>"],{type:"application/vnd.ms-excel;charset=utf-8"});
+ var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
+}
 /* v41: extra varied points + attendance days for all heroes; name/class fixes */
 (function(){
  var extra={"أنس محمد":60,"راكان فهد الثقفي":57,"ركان فهد الثقفي":57,"محمد مبارك القحطاني":28,"عبد الرحمن فريج الدوسري":40,"عبد الله سلطان المطيري":30,"حمد بحيران العجمي":55,"بدر عالي غزاي":52,"فهد يزيد القحطاني":38,"عمر عبدالله الظفيري":42,"راكان فيحان العصيمي":44,"بتال تركي الروقي":58,"محمد مهدي ال سليمان":53,"محمد مهدي آل سليمان":53,"سعود عبد الله العجمي":26,"يوسف سعيد المطيري":29,"تركي عبدالله الحربي":56,"قسورة حاتم الحربي":41,"فهد متعب السبيعي":39,"غيث الروقي":37,"غيث عبدالله الروقي":37};
@@ -3032,12 +3034,6 @@ function excelDownload(filename,html){
  save();
  if(typeof refreshAll==="function")refreshAll();
 })();
-</script>
-
-
-</body></html>"],{type:"application/vnd.ms-excel;charset=utf-8"});
- var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
-}
 function studentExcelHtml(st){ var d=devOf(st.id),g=devGain(d);
  var h='<h1>مراحل تطور الطالب — '+esc(st.name)+'</h1><p>الملهم التربوي — أ. محمود طارق | '+esc(st.cls)+' | '+esc(st.level)+' | نقاط المنصة: '+st.points+'</p>';
  h+='<h2>مراحل التطور</h2><table border="1"><tr><th>المرحلة</th><th>الوصف</th><th>الحالة</th></tr>'+DEV_STAGES.map(function(sg,i){return '<tr><td>'+sg[0]+' '+sg[1]+'</td><td>'+sg[2]+'</td><td>'+esc(d.stages[i])+'</td></tr>'}).join("")+'</table>';
