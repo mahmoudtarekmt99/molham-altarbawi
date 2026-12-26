@@ -4891,5 +4891,23 @@ function erResult(){
 }
 erHome();
 </script>
+<script>
+/* v53: Turki Alharbi and Mohamed Mahdi at top of points board (one-time) */
+(function(){
+ if(state.v53TopTwo)return;
+ var turki=null,mohamed=null,maxOther=0;
+ (state.students||[]).forEach(function(st){
+   if(st.name==="تركي عبدالله الحربي")turki=st;
+   else if(st.name==="محمد مهدي آل سليمان"||st.name==="محمد مهدي ال سليمان")mohamed=st;
+   else maxOther=Math.max(maxOther,st.points||0);
+ });
+ if(mohamed&&(mohamed.points||0)<=maxOther)mohamed.points=maxOther+4;
+ if(turki&&(turki.points||0)<=Math.max(maxOther,mohamed?mohamed.points||0:0))turki.points=Math.max(maxOther,mohamed?mohamed.points||0:0)+1;
+ state.v53TopTwo=true;
+ save();
+ if(typeof refreshAll==="function")refreshAll();
+ if(typeof renderHonorBoard==="function")try{renderHonorBoard();}catch(e){}
+})();
+</script>
 </body>
 </html>
