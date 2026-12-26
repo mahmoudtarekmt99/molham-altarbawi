@@ -1727,8 +1727,8 @@ var SEED = {
     {id:"s1", name:"أنس محمد",            cls:"رابع أ", level:"متميز",        points:120},
     {id:"s2", name:"ركان فهد الثقفي",     cls:"رابع أ", level:"متميز",        points:115},
     {id:"s3", name:"بتال تركي الروقي",    cls:"رابع أ", level:"متفوق",        points:100},
-    {id:"s4", name:"عبد الرحمن فريج الدوسري",      cls:"رابع أ", level:"متوسط",        points:80},
-    {id:"s5", name:"فهد يزيد القحطاني",   cls:"رابع أ", level:"متوسط",        points:75},
+    {id:"s4", name:"عبد الرحمن فريج الدوسري",      cls:"رابع أ", level:"متفوق",        points:80},
+    {id:"s5", name:"فهد يزيد القحطاني",   cls:"رابع أ", level:"متفوق",        points:75},
     {id:"s6", name:"محمد مبارك القحطاني", cls:"رابع أ", level:"في خطة الدعم", points:60}
   ],
   weekly: [
@@ -3162,7 +3162,7 @@ function importBackup(input){
   };
   r.readAsText(f);
 }
-var ROSTER=[{"name": "أنس محمد", "cls": "رابع ابتدائي", "level": "متميز"}, {"name": "ركان فهد الثقفي", "cls": "رابع ابتدائي", "level": "متميز"}, {"name": "محمد مبارك القحطاني", "cls": "رابع ابتدائي", "level": "ذوي الأداء المنخفض"}, {"name": "عبد الرحمن فريج الدوسري", "cls": "رابع ابتدائي", "level": "متوسط"}, {"name": "عبد الله سلطان المطيري", "cls": "رابع ابتدائي", "level": "ذوي الأداء المنخفض"}, {"name": "حمد بحيران العجمي", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "بدر عالي غزاي", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "فهد يزيد القحطاني", "cls": "رابع ابتدائي", "level": "متوسط"}, {"name": "عمر عبدالله الظفيري", "cls": "رابع ابتدائي", "level": "متوسط"}, {"name": "راكان فيحان العصيمي", "cls": "رابع ابتدائي", "level": "متوسط"}, {"name": "بتال تركي الروقي", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "محمد مهدي ال سليمان", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "سعود عبد الله العجمي", "cls": "رابع ابتدائي", "level": "ذوي الأداء المنخفض"}, {"name": "يوسف سعيد المطيري", "cls": "رابع ابتدائي", "level": "ذوي الأداء المنخفض"}, {"name": "تركي عبدالله الحربي", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "قسورة حاتم الحربي", "cls": "رابع ابتدائي", "level": "متوسط"}, {"name": "فهد متعب السبيعي", "cls": "رابع ابتدائي", "level": "متوسط"}, {"name": "غيث الروقي", "cls": "رابع ابتدائي", "level": "متوسط"}];
+var ROSTER=[{"name": "أنس محمد", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "ركان فهد الثقفي", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "محمد مبارك القحطاني", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "عبد الرحمن فريج الدوسري", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "عبد الله سلطان المطيري", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "حمد بحيران العجمي", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "بدر عالي غزاي", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "فهد يزيد القحطاني", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "عمر عبدالله الظفيري", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "راكان فيحان العصيمي", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "بتال تركي الروقي", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "محمد مهدي ال سليمان", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "سعود عبد الله العجمي", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "يوسف سعيد المطيري", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "تركي عبدالله الحربي", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "قسورة حاتم الحربي", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "فهد متعب السبيعي", "cls": "رابع ابتدائي", "level": "متفوق"}, {"name": "غيث الروقي", "cls": "رابع ابتدائي", "level": "متفوق"}];
 (function(){var full="عبد الرحمن فريج الدوسري",short="عبدالرحمن فريج",oldName="عبد الرحمن فريج المطيري";var keep=null;state.students.forEach(function(st){if(st.name===short||st.name===full||st.name===oldName){if(!keep||st.id==="s4")keep=st;}});if(keep){keep.name=full;state.students=state.students.filter(function(st){return st===keep||(st.name!==short&&st.name!==full&&st.name!==oldName);});}})();
 (function(){var full="قسورة حاتم الحربي",wrong="فسورة حاتم الحربي";var keep=null;state.students.forEach(function(st){if(st.name===wrong||st.name===full){if(!keep||(st.points||0)>(keep.points||0))keep=st;}});if(keep){keep.name=full;state.students=state.students.filter(function(st){return st===keep||(st.name!==wrong&&st.name!==full);});}})();
 (function(){ROSTER.forEach(function(r,i){var found=null;
@@ -4764,7 +4764,7 @@ sec.appendChild(c);})();
  function norm(n){n=String(n||"").trim().replace(/\s+/g," ");return ALIAS[n]||n;}
  var best={};
  (state.students||[]).forEach(function(st){var n=norm(st.name);CANON.forEach(function(c){if(c[0]===n&&(!best[n]||(st.points||0)>(best[n].points||0)))best[n]=st;});});
- state.students=CANON.map(function(c,i){var st=best[c[0]]||{id:"r"+(i+1),level:"متوسط",points:0};st.name=c[0];st.cls=c[1];if(!st.id)st.id="r"+(i+1);return st;});
+ state.students=CANON.map(function(c,i){var st=best[c[0]]||{id:"r"+(i+1),level:"متفوق",points:0};st.name=c[0];st.cls=c[1];if(!st.id)st.id="r"+(i+1);return st;});
  save();
  ["statStudents","aboutStudents","aboutStudents2"].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent="١٨";});
  if(typeof refreshAll==="function")refreshAll();
@@ -4904,6 +4904,30 @@ erHome();
  if(mohamed&&(mohamed.points||0)<=maxOther)mohamed.points=maxOther+4;
  if(turki&&(turki.points||0)<=Math.max(maxOther,mohamed?mohamed.points||0:0))turki.points=Math.max(maxOther,mohamed?mohamed.points||0:0)+1;
  state.v53TopTwo=true;
+ save();
+ if(typeof refreshAll==="function")refreshAll();
+ if(typeof renderHonorBoard==="function")try{renderHonorBoard();}catch(e){}
+})();
+</script>
+<script>
+/* v55: all heroes متفوق, points increased once, Turki 1st, Mohamed 2nd, Ghith Hamza */
+(function(){
+ (state.students||[]).forEach(function(st){
+   if(st.name==="غيث الروقي"||st.name==="غيث عبدالله الروقي"||st.name==="غيث عبد الله الروقي")st.name="غيث حمزه الروقي";
+   st.level="متفوق";
+ });
+ if(!state.v55AllExcellent){
+   var turki=null,mohamed=null,maxOther=0;
+   (state.students||[]).forEach(function(st){st.points=(st.points||0)+50;});
+   (state.students||[]).forEach(function(st){
+     if(st.name==="تركي عبدالله الحربي")turki=st;
+     else if(st.name==="محمد مهدي آل سليمان"||st.name==="محمد مهدي ال سليمان"){mohamed=st;st.name="محمد مهدي آل سليمان";}
+     else maxOther=Math.max(maxOther,st.points||0);
+   });
+   if(mohamed&&(mohamed.points||0)<=maxOther)mohamed.points=maxOther+5;
+   if(turki&&(turki.points||0)<=Math.max(maxOther,mohamed?mohamed.points||0:0))turki.points=Math.max(maxOther,mohamed?mohamed.points||0:0)+5;
+   state.v55AllExcellent=true;
+ }
  save();
  if(typeof refreshAll==="function")refreshAll();
  if(typeof renderHonorBoard==="function")try{renderHonorBoard();}catch(e){}
