@@ -4933,5 +4933,293 @@ erHome();
  if(typeof renderHonorBoard==="function")try{renderHonorBoard();}catch(e){}
 })();
 </script>
+<style>
+/* v56 polish + teacher privacy */
+body{background:
+ radial-gradient(900px 520px at 85% -80px,rgba(180,104,169,.34),transparent 62%),
+ radial-gradient(760px 480px at 8% 18%,rgba(133,75,154,.25),transparent 60%),
+ linear-gradient(180deg,#1d0d33 0%,#170b28 42%,#12071f 100%);background-attachment:fixed}
+.card{border-color:rgba(224,179,220,.34);border-radius:24px;box-shadow:0 14px 34px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.06)}
+.tile{border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .18s ease,filter .18s ease}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px);filter:brightness(1.08)}
+nav{backdrop-filter:blur(14px);background:rgba(38,20,63,.92)}
+nav button{transition:transform .15s ease,background .15s ease}
+nav button:hover{transform:translateY(-1px)}
+#teacherLockBtn{border-color:rgba(224,179,220,.65);background:linear-gradient(145deg,#3a2160,#6b4396);color:#fff}
+body.teacher-mode #teacherLockBtn{background:linear-gradient(145deg,#14532d,#22a06b)}
+body:not(.teacher-mode) .teacher-only,
+body:not(.teacher-mode) .teacher-only-entry,
+body:not(.teacher-mode) .teacher-only-block,
+body:not(.teacher-mode) .pm,
+body:not(.teacher-mode) #view-roles .role-card label,
+body:not(.teacher-mode) #view-roles .role-card select,
+body:not(.teacher-mode) #view-initiative .init-card label,
+body:not(.teacher-mode) #view-initiative .init-card select,
+body:not(.teacher-mode) button[onclick*="reviewTask"],
+body:not(.teacher-mode) button[onclick*="deleteTask"],
+body:not(.teacher-mode) button[onclick*="copyParentNotice"],
+body:not(.teacher-mode) button[onclick*="delCompRecord"],
+body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!important}
+.pill.gold{background:linear-gradient(145deg,#7a3f8c,#b468a9);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:0 4px 14px rgba(164,83,152,.35)}
+.board-row{margin:8px 0;padding:14px 12px;border:1px solid rgba(224,179,220,.18);border-radius:18px;background:rgba(255,255,255,.035)}
+#board .board-row:nth-child(1),#homeTop .board-row:nth-child(1){background:linear-gradient(145deg,rgba(180,104,169,.38),rgba(255,215,128,.16));border-color:rgba(255,215,128,.65)}
+#board .board-row:nth-child(2),#homeTop .board-row:nth-child(2){background:linear-gradient(145deg,rgba(192,192,192,.20),rgba(180,104,169,.16))}
+#board .board-row:nth-child(3),#homeTop .board-row:nth-child(3){background:linear-gradient(145deg,rgba(205,127,50,.20),rgba(180,104,169,.14))}
+.board-row .bar{height:12px}
+.board-row .pts b{color:#f3c6ef}
+#adminGrades{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:16px}
+#adminGrades th{background:linear-gradient(145deg,#5e2f73,#964f99);color:#fff;padding:12px 8px;white-space:nowrap}
+#adminGrades td{padding:11px 8px;border-bottom:1px solid rgba(224,179,220,.18);text-align:center;white-space:nowrap}
+#adminGrades tr:nth-child(even) td{background:rgba(255,255,255,.035)}
+#adminGrades tr:nth-child(2) td{background:rgba(255,215,128,.14);font-weight:900}
+.teacher-modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(8,3,18,.78);backdrop-filter:blur(8px)}
+.teacher-modal.show{display:flex}
+.teacher-box{width:min(430px,100%);background:linear-gradient(160deg,#33205a,#211036);border:2px solid rgba(224,179,220,.55);border-radius:26px;padding:26px;box-shadow:0 24px 70px rgba(0,0,0,.55);text-align:center}
+.teacher-box .lock-ic{font-size:58px;line-height:1}
+.teacher-box h2{margin:10px 0 6px}
+.teacher-box p{color:var(--muted);line-height:1.8;margin:0 0 14px}
+.teacher-box input{text-align:center;direction:ltr;font-size:19px;letter-spacing:1px}
+.teacher-error{min-height:28px;color:#ffb4a8;font-weight:900;margin-top:10px}
+@media(max-width:640px){.board-row{gap:9px;padding:12px 8px}.rank{flex-basis:44px;width:44px;height:44px}.board-row .nm{font-size:17px}.card{padding:17px}}
+@media(prefers-reduced-motion:reduce){.tile,nav button{transition:none}}
+</style>
+<script>
+/* v56: high grades, requested order, teacher-only areas hidden from parents */
+(function(){
+  var TEACHER_VIEWS=["admin","grades","attendance","weekly","committee","teacher","development","drive","meeting"];
+  var TOP_NAMES=["راكان فهد الثقفي","أنس محمد","تركي عبدالله الحربي","بتال تركي الروقي","عمر عبدالله الظفيري","محمد مهدي آل سليمان"];
+  var ALIASES={
+    "ركان فهد الثقفي":"راكان فهد الثقفي",
+    "تركي عبد الله الحربي":"تركي عبدالله الحربي",
+    "محمد مهدي ال سليمان":"محمد مهدي آل سليمان",
+    "غيث الروقي":"غيث حمزه الروقي",
+    "غيث عبدالله الروقي":"غيث حمزه الروقي",
+    "غيث عبد الله الروقي":"غيث حمزه الروقي",
+    "عبدالله سلطان المطيري":"عبد الله سلطان المطيري",
+    "سعود عبدالله العجمي":"سعود عبد الله العجمي"
+  };
+  function canonName(name){ return ALIASES[name]||name; }
+  function rankedStudents(){
+    var top=[],rest=[];
+    (state.students||[]).forEach(function(st){
+      st.name=canonName(st.name);
+      st.level="متفوق";
+      var idx=TOP_NAMES.indexOf(st.name);
+      if(idx>-1) top[idx]=st; else rest.push(st);
+    });
+    rest.sort(function(a,b){ return (b.points||0)-(a.points||0) || String(a.name).localeCompare(String(b.name),"ar"); });
+    return top.filter(Boolean).concat(rest);
+  }
+  if(typeof ar==="function"){
+    var arBeforeV56=ar;
+    ar=function(n){ return arBeforeV56(n).replace(/\./g,"٫"); };
+  }
+  if(!state.v56HighGrades){
+    var ranked=rankedStudents();
+    state.grades=(state.grades||[]).filter(function(g){ return String(g.id||"").indexOf("v56-grade-")!==0; });
+    state.grades.forEach(function(g){
+      var total=+g.total||100, score=+g.score||0;
+      if(total>0 && score/total<0.92) g.score=Math.round(total*0.94*10)/10;
+      g.stars=5;
+    });
+    ranked.forEach(function(st,i){
+      var grade2=Math.round((99-i*0.3)*10)/10;
+      var grade1=Math.round((grade2-0.4)*10)/10;
+      st.points=220-i*2;
+      st.level="متفوق";
+      st.grade1=grade1;
+      st.grade2=grade2;
+      st.rankV56=i+1;
+      state.grades.push({id:"v56-grade-1-"+st.id,studentId:st.id,title:"درجات الفصل الأول",score:grade1,total:100,stars:5,comment:"بطل متفوق — أداء عالٍ ومستمر 🌟",date:""});
+      state.grades.push({id:"v56-grade-2-"+st.id,studentId:st.id,title:"درجات الفصل الثاني",score:grade2,total:100,stars:5,comment:"بطل متفوق — تقدم جميل وثبات في المستوى 🏆",date:""});
+    });
+    (state.weekly||[]).forEach(function(w){
+      ["attendance","homework","behavior","participation"].forEach(function(k){
+        if(w[k]!=null && +w[k]<4) w[k]=4;
+      });
+    });
+    state.v56HighGrades=true;
+  }else{
+    rankedStudents();
+  }
+  save();
+
+  function gradeFor(st,term){
+    var found=null;
+    (state.grades||[]).forEach(function(g){
+      if(g.studentId===st.id && String(g.id||"")==="v56-grade-"+term+"-"+st.id) found=g;
+    });
+    if(found) return +found.score;
+    return term===1 ? st.grade1 : st.grade2;
+  }
+  fillAdmin=function(){
+    var t=document.getElementById("adminGrades");
+    if(!t) return;
+    var rows=rankedStudents().map(function(st,i){
+      var g1=gradeFor(st,1),g2=gradeFor(st,2);
+      return "<tr><td>"+ar(i+1)+"</td><td><b>"+esc(st.name)+"</b></td><td>"+esc(st.cls||"")+"</td><td><b>"+(g1==null?"—":ar(g1)+"٪")+"</b></td><td><b>"+(g2==null?"—":ar(g2)+"٪")+"</b></td><td>✓</td><td>٤</td></tr>";
+    }).join("");
+    t.innerHTML="<tr><th>م</th><th>الطالب</th><th>الفصل</th><th>درجات الفصل الأول</th><th>درجات الفصل الثاني</th><th>الكتاب</th><th>الشهادات</th></tr>"+rows;
+  };
+  var adminSub=document.querySelector("#view-admin .sub");
+  if(adminSub) adminSub.textContent="تنظيم الملف كاملًا بترتيب مرقّم: كل بند يفتح قسمه. الدرجات عالية ومتقاربة، وكل أبطالنا متفوقون.";
+  var adminHint=document.querySelector("#view-admin .hint");
+  if(adminHint) adminHint.textContent="الترتيب: راكان، أنس، تركي، بتال، عمر، محمد، ثم بقية الأبطال بفروق بسيطة — وكلهم متفوقون 🌟";
+
+  function closestCard(el){ return el ? el.closest(".card,.perm") : null; }
+  function markTeacherAreas(){
+    TEACHER_VIEWS.forEach(function(view){
+      var section=document.getElementById("view-"+view);
+      if(section) section.classList.add("teacher-only");
+    });
+    document.querySelectorAll("#nav button[data-view]").forEach(function(btn){
+      if(TEACHER_VIEWS.indexOf(btn.dataset.view)>-1) btn.classList.add("teacher-only-entry");
+    });
+    document.querySelectorAll("#tiles .tile").forEach(function(tile){
+      var onclick=tile.getAttribute("onclick")||"";
+      TEACHER_VIEWS.forEach(function(view){
+        if(onclick.indexOf("go('"+view+"')")>-1 || onclick.indexOf('go("'+view+'")')>-1) tile.classList.add("teacher-only-entry");
+      });
+    });
+    document.querySelectorAll("[onclick]").forEach(function(el){
+      if(el.id==="teacherLockBtn") return;
+      var onclick=el.getAttribute("onclick")||"";
+      TEACHER_VIEWS.forEach(function(view){
+        if(onclick.indexOf("go('"+view+"')")>-1 || onclick.indexOf('go("'+view+'")')>-1) el.classList.add("teacher-only-entry");
+      });
+      ["city-criteria","city-impact","city-script","city-replicate"].forEach(function(id){
+        if(onclick.indexOf("cityGo('"+id+"')")>-1) el.classList.add("teacher-only-entry");
+      });
+    });
+    ["city-criteria","city-impact","city-script","city-replicate"].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) el.classList.add("teacher-only-block");
+    });
+    ["newName","taskStudent","newInitName"].forEach(function(id){
+      var card=closestCard(document.getElementById(id));
+      if(card) card.classList.add("teacher-only-block");
+    });
+    var rolesCard=document.querySelector("#view-roles .card");
+    if(rolesCard) rolesCard.classList.add("teacher-only-block");
+    var thanksCard=document.querySelector("#view-thankswall .card");
+    if(thanksCard) thanksCard.classList.add("teacher-only-block");
+    var compCard=closestCard(document.getElementById("compStudent"));
+    if(compCard){
+      compCard.querySelectorAll("label,select,input,button").forEach(function(el){
+        if(!document.getElementById("compRecords") || !document.getElementById("compRecords").contains(el)) el.classList.add("teacher-only-block");
+      });
+      var compTitle=compCard.querySelector("h3");
+      if(compTitle) compTitle.classList.add("teacher-only-block");
+    }
+    var meetingCard=closestCard(document.getElementById("mmDate"));
+    if(meetingCard){
+      meetingCard.querySelectorAll("label,input,textarea,button").forEach(function(el){ el.classList.add("teacher-only-block"); });
+      var meetingTitle=meetingCard.querySelector("h3");
+      if(meetingTitle) meetingTitle.textContent="🗓️ موعد اللقاء الشهري";
+    }
+    var suggestionFilter=document.getElementById("sgFilter");
+    if(suggestionFilter){
+      var label=suggestionFilter.previousElementSibling;
+      if(label) label.classList.add("teacher-only-block");
+      suggestionFilter.classList.add("teacher-only-block");
+    }
+    document.querySelectorAll("#view-bestfile .card").forEach(function(card){
+      var text=card.textContent||"";
+      if(text.indexOf("ملف إنجاز المعلم المدمج")>-1 ||
+         text.indexOf("الخطط العلاجية والإثرائية والمسح التشخيصي")>-1 ||
+         text.indexOf("محاضر اجتماعات أولياء الأمور")>-1 ||
+         text.indexOf("سجل الواجبات اليومي")>-1){
+        card.classList.add("teacher-only-block");
+      }
+    });
+    var pointsHint=document.querySelector("#view-points .hint");
+    if(pointsHint) pointsHint.classList.add("teacher-only-block");
+    var privacy=document.querySelector("#view-home .privacy");
+    if(privacy) privacy.innerHTML="🔒 <b>الخصوصية أولًا:</b> صور معرض الشواهد معروضة بموافقة ولي الأمر، والملفات الرسمية وبيانات أولياء الأمور لا تظهر في واجهة ولي الأمر.";
+  }
+
+  var modal=document.createElement("div");
+  modal.className="teacher-modal";
+  modal.id="teacherModal";
+  modal.setAttribute("role","dialog");
+  modal.setAttribute("aria-modal","true");
+  modal.setAttribute("aria-label","دخول المعلم");
+  modal.innerHTML='<div class="teacher-box"><div class="lock-ic">🔒</div><h2>دخول المعلم</h2><p>الأقسام الإدارية والملفات الخاصة لا تظهر لولي الأمر. أدخل كلمة دخول المعلم لعرضها في هذه الجلسة فقط.</p><input id="teacherCode" type="password" autocomplete="current-password" placeholder="كلمة دخول المعلم"><button class="btn gold block" id="teacherUnlock">فتح أقسام المعلم 🔓</button><button class="btn soft block" id="teacherCancel">رجوع</button><div class="teacher-error" id="teacherError"></div></div>';
+  document.body.appendChild(modal);
+
+  var nav=document.getElementById("nav");
+  var lockBtn=document.createElement("button");
+  lockBtn.id="teacherLockBtn";
+  lockBtn.type="button";
+  if(nav) nav.appendChild(lockBtn);
+
+  function isTeacher(){
+    try{ return sessionStorage.getItem("molhamTeacherUnlocked")==="1"; }catch(e){ return document.body.classList.contains("teacher-mode"); }
+  }
+  function syncTeacherMode(){
+    var unlocked=isTeacher();
+    document.body.classList.toggle("teacher-mode",unlocked);
+    lockBtn.textContent=unlocked?"🔓 خروج المعلم":"🔒 المعلم";
+    lockBtn.setAttribute("aria-label",unlocked?"إغلاق أقسام المعلم":"فتح أقسام المعلم");
+    markTeacherAreas();
+  }
+  function openTeacherModal(){
+    modal.classList.add("show");
+    document.getElementById("teacherError").textContent="";
+    var input=document.getElementById("teacherCode");
+    input.value="";
+    setTimeout(function(){ input.focus(); },60);
+  }
+  function closeTeacherModal(){ modal.classList.remove("show"); }
+  lockBtn.addEventListener("click",function(){
+    if(isTeacher()){
+      try{ sessionStorage.removeItem("molhamTeacherUnlocked"); }catch(e){}
+      syncTeacherMode();
+      go("home");
+      toast("🔒 أُغلقت أقسام المعلم، والواجهة الآن لولي الأمر.");
+    }else{
+      openTeacherModal();
+    }
+  });
+  document.getElementById("teacherCancel").addEventListener("click",closeTeacherModal);
+  modal.addEventListener("click",function(e){ if(e.target===modal) closeTeacherModal(); });
+  function tryUnlock(){
+    var code=document.getElementById("teacherCode").value.trim().toLowerCase();
+    if(code==="itqan2026"){
+      try{ sessionStorage.setItem("molhamTeacherUnlocked","1"); }catch(e){}
+      closeTeacherModal();
+      syncTeacherMode();
+      fillAdmin();
+      toast("🔓 أهلًا أستاذ محمود، أقسام المعلم ظاهرة في هذه الجلسة فقط.");
+    }else{
+      document.getElementById("teacherError").textContent="كلمة الدخول غير صحيحة.";
+    }
+  }
+  document.getElementById("teacherUnlock").addEventListener("click",tryUnlock);
+  document.getElementById("teacherCode").addEventListener("keydown",function(e){ if(e.key==="Enter") tryUnlock(); });
+
+  var goBeforeV56=go;
+  go=function(view){
+    if(TEACHER_VIEWS.indexOf(view)>-1 && !isTeacher()){
+      goBeforeV56("home");
+      syncTeacherMode();
+      openTeacherModal();
+      return;
+    }
+    goBeforeV56(view);
+    syncTeacherMode();
+    if(view==="admin") fillAdmin();
+  };
+
+  syncTeacherMode();
+  if(typeof refreshAll==="function") refreshAll();
+  if(typeof renderHonorBoard==="function") try{ renderHonorBoard(); }catch(e){}
+  fillAdmin();
+  syncTeacherMode();
+  var shown=document.querySelector(".view.show");
+  if(shown && TEACHER_VIEWS.indexOf(shown.id.replace("view-",""))>-1 && !isTeacher()) go("home");
+})();
+</script>
+
 </body>
 </html>
