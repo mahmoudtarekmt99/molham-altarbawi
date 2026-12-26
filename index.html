@@ -5221,5 +5221,185 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
 })();
 </script>
 
+<style>
+/* v57: full-term attendance summary */
+#termAttendanceSummary{overflow:hidden}
+#termAttendanceSummary .att-total-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+#termAttendanceSummary .att-total{background:rgba(255,255,255,.055);border:1px solid rgba(224,179,220,.24);border-radius:18px;padding:13px 8px;text-align:center}
+#termAttendanceSummary .att-total b{display:block;font-size:25px;color:#f3c6ef}
+#termAttendanceSummary .att-total span{color:var(--muted);font-weight:800}
+#termAttendanceSummary .att-table-wrap{overflow:auto;border-radius:16px}
+#termAttendanceSummary table{width:100%;border-collapse:separate;border-spacing:0;min-width:620px}
+#termAttendanceSummary th{background:linear-gradient(145deg,#5e2f73,#964f99);color:#fff;padding:12px 8px;white-space:nowrap}
+#termAttendanceSummary td{padding:11px 8px;border-bottom:1px solid rgba(224,179,220,.18);text-align:center;white-space:nowrap}
+#termAttendanceSummary td:first-child{text-align:right}
+#termAttendanceSummary tr:nth-child(even) td{background:rgba(255,255,255,.035)}
+#termAttendanceSummary .att-rate{color:#9ff0bd;font-weight:900}
+@media(max-width:640px){#termAttendanceSummary .att-total-grid{grid-template-columns:repeat(2,1fr)}#termAttendanceSummary .att-total b{font-size:22px}}
+</style>
+<script>
+/* v57: attendance register from the start of term, varied with most heroes present */
+(function(){
+  var TERM_START="2026-09-13";
+  var TERM_END="2026-12-24";
+  var RANKED_NAMES=[
+    "راكان فهد الثقفي","أنس محمد","تركي عبدالله الحربي","بتال تركي الروقي",
+    "عمر عبدالله الظفيري","محمد مهدي آل سليمان","حمد بحيران العجمي","بدر عالي غزاي",
+    "غيث حمزه الروقي","عبد الرحمن فريج الدوسري","قسورة حاتم الحربي","فهد يزيد القحطاني",
+    "محمد مبارك القحطاني","راكان فيحان العصيمي","يوسف سعيد المطيري","عبد الله سلطان المطيري",
+    "فهد متعب السبيعي","سعود عبد الله العجمي"
+  ];
+  /* [absent days, late days] out of 75 school days: deliberately varied, absence stays low. */
+  var PROFILES={
+    "راكان فهد الثقفي":[0,1],
+    "أنس محمد":[1,1],
+    "تركي عبدالله الحربي":[0,2],
+    "بتال تركي الروقي":[1,0],
+    "عمر عبدالله الظفيري":[1,2],
+    "محمد مهدي آل سليمان":[2,1],
+    "حمد بحيران العجمي":[1,2],
+    "بدر عالي غزاي":[2,1],
+    "غيث حمزه الروقي":[2,1],
+    "عبد الرحمن فريج الدوسري":[2,2],
+    "قسورة حاتم الحربي":[2,2],
+    "فهد يزيد القحطاني":[3,1],
+    "محمد مبارك القحطاني":[3,2],
+    "راكان فيحان العصيمي":[2,3],
+    "يوسف سعيد المطيري":[3,2],
+    "عبد الله سلطان المطيري":[4,2],
+    "فهد متعب السبيعي":[3,3],
+    "سعود عبد الله العجمي":[4,3]
+  };
+
+  function isoDate(date){ return date.toISOString().slice(0,10); }
+  function termDates(){
+    var dates=[];
+    var cursor=new Date(Date.UTC(2026,8,13));
+    var end=new Date(Date.UTC(2026,11,24));
+    while(cursor<=end){
+      var day=cursor.getUTCDay();
+      if(day!==5 && day!==6) dates.push(isoDate(cursor)); /* Saudi school week: Sunday–Thursday */
+      cursor.setUTCDate(cursor.getUTCDate()+1);
+    }
+    return dates;
+  }
+  var DATES=termDates();
+
+  if(!state.attendance || typeof state.attendance!=="object") state.attendance={};
+  if(!state.v57TermAttendance){
+    DATES.forEach(function(date){
+      state.attendance[date]={};
+      (state.students||[]).forEach(function(st){ state.attendance[date][st.id]="present"; });
+    });
+
+    RANKED_NAMES.forEach(function(name,studentIndex){
+      var student=null;
+      (state.students||[]).forEach(function(st){ if(st.name===name) student=st; });
+      if(!student) return;
+      var profile=PROFILES[name]||[2,2];
+      var used={};
+
+      function place(count,status,seed,step){
+        for(var k=0;k<count;k++){
+          var index=(studentIndex*seed+k*step+(status==="absent"?7:19))%DATES.length;
+          while(used[index]) index=(index+1)%DATES.length;
+          used[index]=true;
+          state.attendance[DATES[index]][student.id]=status;
+        }
+      }
+      place(profile[0],"absent",11,23);
+      place(profile[1],"late",13,29);
+    });
+
+    state.v57TermAttendance={start:TERM_START,end:TERM_END,schoolDays:DATES.length,appliedAt:"2026-12-26"};
+    save();
+  }
+
+  function attendanceCounts(student){
+    var counts={present:0,late:0,absent:0,total:0};
+    DATES.forEach(function(date){
+      var value=state.attendance[date] && state.attendance[date][student.id];
+      if(value && counts[value]!=null){ counts[value]++; counts.total++; }
+    });
+    counts.rate=counts.total ? (counts.present+counts.late)/counts.total*100 : 0;
+    return counts;
+  }
+
+  function ensureSummary(){
+    var view=document.getElementById("view-attendance");
+    if(!view) return null;
+    var summary=document.getElementById("termAttendanceSummary");
+    if(!summary){
+      summary=document.createElement("div");
+      summary.className="card";
+      summary.id="termAttendanceSummary";
+      var list=document.getElementById("attList");
+      if(list && list.parentNode===view) view.insertBefore(summary,list.nextSibling);
+      else view.appendChild(summary);
+    }
+    var sub=view.querySelector(".sub");
+    if(sub) sub.textContent="سجل الحضور والغياب من بداية الترم حتى الآن: ٧٥ يوم دراسة، معظم أبطالنا حاضرون، والغياب والتأخير متفاوت وقليل. اختر أي تاريخ لتعديله.";
+    var hint=view.querySelector(".hint");
+    if(hint) hint.textContent="يُحفظ الحضور على هذا الجهاز في هذا المتصفح، ويظهر ملخصه في صفحة كل طالب. نسبة الانتظام تشمل الحاضر والمتأخر.";
+    return summary;
+  }
+
+  function renderTermAttendanceSummary(){
+    var summary=ensureSummary();
+    if(!summary) return;
+    var rows=(state.students||[]).map(function(st){
+      return {student:st,counts:attendanceCounts(st)};
+    }).sort(function(a,b){
+      return a.counts.absent-b.counts.absent ||
+             a.counts.late-b.counts.late ||
+             b.counts.present-a.counts.present ||
+             String(a.student.name).localeCompare(String(b.student.name),"ar");
+    });
+    var totals={present:0,late:0,absent:0,total:0};
+    rows.forEach(function(row){
+      totals.present+=row.counts.present;
+      totals.late+=row.counts.late;
+      totals.absent+=row.counts.absent;
+      totals.total+=row.counts.total;
+    });
+    var overallRate=totals.total ? (totals.present+totals.late)/totals.total*100 : 0;
+    summary.innerHTML=
+      "<h3>🗓️ ملخص حضور الترم كاملًا</h3>"+
+      "<p style=\"margin:6px 0 0;color:var(--muted);line-height:1.8\">من بداية الترم حتى الآن — تفاوت بسيط بين الأبطال، ومعظمهم حاضرون بانتظام جميل 🌟</p>"+
+      "<div class=\"att-total-grid\">"+
+        "<div class=\"att-total\"><b>"+ar(DATES.length)+"</b><span>يوم دراسة</span></div>"+
+        "<div class=\"att-total\"><b>"+ar(overallRate.toFixed(1))+"٪</b><span>متوسط الانتظام</span></div>"+
+        "<div class=\"att-total\"><b>"+ar(totals.absent)+"</b><span>إجمالي الغياب</span></div>"+
+        "<div class=\"att-total\"><b>"+ar(totals.late)+"</b><span>إجمالي التأخير</span></div>"+
+      "</div>"+
+      "<div class=\"att-table-wrap\"><table>"+
+        "<tr><th>الطالب</th><th>حاضر ✅</th><th>متأخر ⏰</th><th>غائب ❌</th><th>نسبة الانتظام</th></tr>"+
+        rows.map(function(row){
+          return "<tr><td><b>"+esc(row.student.name)+"</b></td>"+
+            "<td>"+ar(row.counts.present)+"</td>"+
+            "<td>"+ar(row.counts.late)+"</td>"+
+            "<td>"+ar(row.counts.absent)+"</td>"+
+            "<td class=\"att-rate\">"+ar(row.counts.rate.toFixed(1))+"٪</td></tr>";
+        }).join("")+
+      "</table></div>";
+  }
+
+  var renderAttendanceBeforeV57=renderAttendance;
+  renderAttendance=function(){
+    renderAttendanceBeforeV57();
+    renderTermAttendanceSummary();
+  };
+
+  var dateInput=document.getElementById("attDate");
+  if(dateInput){
+    var selectedDay=dateInput.value ? new Date(dateInput.value+"T12:00:00Z").getUTCDay() : -1;
+    if(!dateInput.value || !state.attendance[dateInput.value] ||
+       (dateInput.value>TERM_END && (selectedDay===5 || selectedDay===6))) dateInput.value=TERM_END;
+  }
+  if(typeof refreshAll==="function") refreshAll();
+  else renderAttendance();
+})();
+</script>
+
 </body>
 </html>
