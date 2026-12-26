@@ -549,6 +549,33 @@ nav button.active{background:linear-gradient(145deg,var(--itqan1),var(--itqan4))
 .booklet-steps .record{border-inline-start:6px solid var(--itqan3)}
 .identity-strip{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .identity-strip span{flex:1;min-width:90px;text-align:center;color:#fff;font-weight:900;border-radius:12px;padding:10px 6px}
+
+/* English review */
+.er-hero{text-align:center}.er-hero img{width:min(220px,62vw);border-radius:24px;border:2px solid var(--line)}
+.er-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.er-parts div{background:var(--soft);border:1.5px solid var(--line);border-radius:16px;padding:12px;font-weight:800}
+.er-progress{height:14px;background:var(--soft);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.er-progress i{display:block;height:100%;background:linear-gradient(90deg,#854b9a,#b468a9);transition:width .35s}
+.er-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:900;margin:12px 0}
+.er-q{font-size:clamp(22px,5vw,32px);font-weight:900;line-height:1.45;direction:ltr;text-align:left;margin:14px 0}
+.er-sec{color:var(--muted);font-weight:900;direction:ltr;text-align:left}
+.er-img{display:block;width:min(340px,88vw);max-height:340px;object-fit:contain;margin:14px auto;border-radius:22px;background:#fff;border:2px solid var(--line);padding:8px}
+.er-tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.er-tools .btn{flex:1;min-width:150px}
+.er-meaning{display:none;background:#fff6ea;color:#3b2410;border-radius:16px;padding:14px;font-weight:800;line-height:1.8}
+.er-meaning.show{display:block}
+.er-passage{direction:ltr;text-align:left;background:var(--soft);border:1.5px solid var(--line);border-radius:18px;padding:16px;line-height:1.8;font-size:18px}
+.er-options{display:grid;gap:12px;margin-top:16px}
+.er-opt{width:100%;text-align:left;direction:ltr;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:16px;font-size:18px;font-weight:800;line-height:1.5}
+.er-opt small{display:none;direction:rtl;text-align:right;color:var(--muted);margin-top:6px}
+.er-show-ar .er-opt small{display:block}
+.er-opt.correct{background:#dcfce7!important;color:#14532d!important;border-color:#22c55e!important}
+.er-opt.wrong{background:#fee2e2!important;color:#7f1d1d!important;border-color:#ef4444!important}
+.er-feedback{display:none;border-radius:18px;padding:16px;margin-top:16px;font-weight:800;line-height:1.9}
+.er-feedback.show{display:block}.er-feedback.ok{background:#dcfce7;color:#14532d}.er-feedback.no{background:#fee2e2;color:#7f1d1d}
+.er-bank{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.er-chip{border:2px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;padding:10px 15px;font-weight:900;direction:ltr}
+.er-input{direction:ltr;text-align:left;font-size:20px!important}
+.er-result{text-align:center}.er-score{font-size:54px;font-weight:900}
+@media(max-width:560px){.er-opt{font-size:16.5px;padding:14px}.er-tools .btn{min-width:130px;padding:12px}}
 </style>
 </head>
 <body>
@@ -585,6 +612,14 @@ nav button.active{background:linear-gradient(145deg,var(--itqan1),var(--itqan4))
       <button class="btn gold block" onclick="go('points')">شوف لوحة النقاط كاملة ⭐</button>
     </div>
     <div class="privacy">🔒 <b>الخصوصية أولًا:</b> صور معرض الشواهد معروضة بموافقة ولي الأمر ضمن خطابات الموافقة. الملفات الرسمية وبيانات أولياء الأمور تبقى خاصة وآمنة على درايف المعلم، ولا تظهر هنا أبدًا.</div>
+  </section>
+
+
+  <!-- ENGLISH REVIEW -->
+  <section class="view" id="view-englishreview">
+    <h2>📝 مراجعة اللغة الإنجليزية</h2>
+    <p class="sub">تدريب تفاعلي مثل الاختبار بالضبط: اقرأ السؤال، اختر أو اكتب الإجابة، واسمع النطق، وافتح المعنى بالعربي إذا احتجته.</p>
+    <div id="erApp"></div>
   </section>
 
   <!-- STUDENTS -->
@@ -1733,11 +1768,12 @@ function levelPill(l){ return '<span class="pill'+(l==="متميز"||l==="متف
 
 /* ---------- Navigation ---------- */
 var SECTIONS=[
-  ["home","🏠 الرئيسية"],["students","📚 كتب الطلاب"],["dreams","🚀 وظيفة أحلامي"],["smartcity","🏙️ مدينة الكلمات"],["materials","📚 المواد"],
+  ["home","🏠 الرئيسية"],["englishreview","📝 مراجعة اللغة الإنجليزية"],["students","📚 كتب الطلاب"],["dreams","🚀 وظيفة أحلامي"],["smartcity","🏙️ مدينة الكلمات"],["materials","📚 المواد"],
   ["weekly","🗓️ المتابعة"],["quiz","❓ الأسئلة"],["games","🎮 الألعاب"],["admin","🗂️ الفهرس الإداري"],["bookletuse","📕","توظيف الكتيب","دورة أسبوعية: هدف، تنفيذ، متابعة، أثر — بهوية إتقان","t-gold"],["bestfile","🏆 ملف التميز الكامل"],["grades","📝 الدرجات"],
   ["points","⭐ النقاط"],["attendance","✅ الحضور"],["initiative","💡 المبادرات"],["gallery","📸 الشواهد"],["parents","💬 آراء أولياء الأمور"],["committee","🗂️ ملف اللجنة"],["competitions","🏆 المسابقات"],["roles","🎭 أدوار الطلاب"],["tasks","📩 طلبات المهام"],["teacher","🧑‍🏫 لوحة المعلم"],["development","📈 التطور وقياس الأثر"],["drive","📁 ملفات درايف"],["meeting","🤝 اللقاء"],["passport","🛂 جواز البطل"],["treasure","🗺️ خريطة الكنز"],["voice","🎙️ صوت البطل"],["family","👨‍👩‍👧 تحدي العائلة"],["honorseat","🪑 مقعد الشرف"],["ambassador","🌟 سفير الكلمات"],["careers","💼 يوم المهن"],["magazine","📰 مجلة الملهم"],["honorboard","🏆 لوحة الشرف"],["letter","💌 رسالة لنفسي"],["about","🌱 عن مُلهم"],["agreements","🤝 اتفاقات أبطال مُلهم"],["camp","🎯 أهداف المبادرة"],["cards","💌 بطاقات تحفيزية"],["occasions","🌙 مناسبات مُلهم"],["starofday","⭐ نجم اليوم"],["wheel","🎡 عجلة الحظ"],["surprise","🎁 صندوق المفاجآت"],["classmap","🌟 خريطة إنجاز الفصل"],["challenge7","📅 تحدي ٧ أيام"],["secretword","🔑 كلمة السر"],["herogallery","🖼️ معرض الأبطال"],["podcast","🎧 بودكاست الأبطال"],["encourage","💬 رسائل تشجيع"],["certificate","🏅 شهادة بطل الأسبوع"],["herocity","🏘️ مدينة الأبطال"],["robot","🤖 روبوت مُلهم"],["secretmission","🕵️ المهمة السرية"],["pointsshop","🛒 سوق النقاط"],["worldtrip","🌍 رحلة حول العالم"],["theatre","🎭 مسرح الأبطال"],["riddle","🧩 لغز الأسبوع"],["noarabic","🗣️ يوم بلا عربي"],["storybook","📖 كتاب قصص الفصل"],["fingerprint","👆 بصمة البطل"],["pride","💌 رسالة فخر"],["thankswall","🌹 لوحة شكر الأهالي"],["suggestions","📮 صندوق اقتراحات الأهالي"],["monthlymeeting","📅 لقاء شهري قصير"],["charter","🤝 ميثاق الشراكة"],["museum","🏛️ متحف الكلمات"],["ship","⛵ سفينة الأبطال"],["inventions","🔬 مختبر الاختراعات"],["radio","📻 راديو مُلهم"],["schooltreasure","🗝️ كنز المدرسة"],["wishes","🌠 جدار الأمنيات"],["kitchen","👨‍🍳 مطبخ الكلمات"],["cinema","🎬 سينما الأبطال"],["valuesgarden","🌳 حديقة القيم"],["telescope","🔭 تليسكوب المستقبل"],["teddy","🧸 حكاية تيدي"],["starweek","⭐ نجم الأسبوع"]
 ];
 var TILES=[
+  ["englishreview","📝","مراجعة اللغة الإنجليزية","تدريب مثل الاختبار: صور ونطق ومعنى بالعربي ونتيجة فورية","t-gold"],
   ["admin","🗂️","الفهرس الإداري","فهرس مرقّم وسجل درجات فصل أول/ثانٍ","t-deep"],["bestfile","🏆","ملف التميز الكامل","كل المميز عند الملهمين وأفضل، بأسماء وصور الأبطال","t-gold"],
   ["students","📚","كتب الطلاب","كتاب لكل بطل باسمه — افتحه واملأه","t-green"],
   ["dreams","🚀","وظيفة أحلامي","كل بطل في صورة حلمه — اختر وغيّر في أي وقت","t-gold"],
@@ -4598,22 +4634,49 @@ var V18RENDER={museum:renderMuseum,ship:renderShip,inventions:renderInventions,r
 var _goV18=go; go=function(view){ _goV18(view); v18opts(); if(V18RENDER[view])V18RENDER[view](); };
 v18opts(); Object.keys(V18RENDER).forEach(function(k){ try{V18RENDER[k]();}catch(e){} });
 </script>
-<button id="installBtn" style="position:fixed;bottom:18px;inset-inline-end:18px;z-index:9999;background:#964f99;color:#fff;border:0;border-radius:999px;padding:14px 22px;font-weight:900;font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer">📲 ثبّت التطبيق</button>
+<button id="installBtn" style="display:none;position:fixed;bottom:18px;inset-inline-end:18px;z-index:9998;background:#964f99;color:#fff;border:0;border-radius:999px;padding:14px 22px;font-weight:900;font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer">📲 ثبّت التطبيق</button>
+<div id="installBanner" role="dialog" aria-label="تثبيت التطبيق" style="display:none;position:fixed;inset-inline:12px;bottom:12px;z-index:10000;background:linear-gradient(135deg,#854b9a,#964f99);color:#fff;border:2px solid rgba(255,255,255,.55);border-radius:22px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.55);font-family:inherit">
+  <button id="installClose" aria-label="إغلاق" style="position:absolute;top:8px;inset-inline-end:10px;background:transparent;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer">×</button>
+  <div style="display:flex;gap:14px;align-items:center">
+    <img src="icon-192.png" alt="" width="64" height="64" style="border-radius:16px;background:#fff;flex:0 0 auto">
+    <div style="flex:1;min-width:0">
+      <div style="font-weight:900;font-size:19px;line-height:1.35">📲 ثبّت تطبيق الملهم التربوي على جوالك</div>
+      <div style="font-size:14px;line-height:1.6;opacity:.95">يا ولي الأمر، ثبّته مرة واحدة وافتحه بعد كده بضغطة واحدة من شاشة الجوال.</div>
+    </div>
+  </div>
+  <button id="installNow" style="width:100%;margin-top:14px;background:#fff;color:#854b9a;border:0;border-radius:999px;padding:14px 20px;font-weight:900;font-size:18px;cursor:pointer;animation:installPulse 1.6s infinite">⬇️ تثبيت التطبيق الآن</button>
+  <div id="installHelp" style="display:none;margin-top:12px;background:rgba(0,0,0,.22);border-radius:14px;padding:12px;font-size:15px;line-height:1.8"></div>
+</div>
+<style>@keyframes installPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}</style>
 <script>
 (function(){
-  var btn=document.getElementById('installBtn'),deferred=null;
-  if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone){btn.style.display='none';}
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;btn.style.display='block';});
-  window.addEventListener('appinstalled',function(){btn.style.display='none';});
-  btn.addEventListener('click',function(){
-    if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});}
-    else{alert('التثبيت لا يعمل داخل واتساب. انسخ الرابط وافتحه في تطبيق كروم نفسه، ثم اضغط ⋮ واختر «تثبيت التطبيق».');}
-  });
+  var btn=document.getElementById('installBtn'),banner=document.getElementById('installBanner'),
+      now=document.getElementById('installNow'),help=document.getElementById('installHelp'),
+      close=document.getElementById('installClose'),deferred=null;
+  var installed=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+  function showBanner(){ if(!installed && !sessionStorage.getItem('molhamInstallDismissed')){banner.style.display='block';btn.style.display='none';} }
+  function hideBanner(){ banner.style.display='none'; if(!installed)btn.style.display='block'; }
+  if(installed){btn.style.display='none';banner.style.display='none';}
+  else{ setTimeout(showBanner,500); }
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;showBanner();});
+  window.addEventListener('appinstalled',function(){installed=true;banner.style.display='none';btn.style.display='none';});
+  close.addEventListener('click',function(){sessionStorage.setItem('molhamInstallDismissed','1');hideBanner();});
+  function doInstall(){
+    if(deferred){deferred.prompt();deferred.userChoice.then(function(c){deferred=null;if(c&&c.outcome==='accepted'){banner.style.display='none';btn.style.display='none';}});}
+    else{
+      var ua=navigator.userAgent||'',msg;
+      if(/iPhone|iPad|iPod/i.test(ua)){msg='على الآيفون: اضغط زر المشاركة ⬆️ تحت، وبعدين اختر «إضافة إلى الشاشة الرئيسية».';}
+      else if(/WhatsApp/i.test(ua)){msg='التثبيت لا يعمل داخل واتساب. انسخ الرابط وافتحه في تطبيق كروم نفسه، ثم اضغط «تثبيت التطبيق الآن».';}
+      else{msg='اضغط ⋮ أعلى المتصفح، وبعدين اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';}
+      help.textContent=msg;help.style.display='block';
+    }
+  }
+  now.addEventListener('click',doInstall);
+  btn.addEventListener('click',function(){sessionStorage.removeItem('molhamInstallDismissed');banner.style.display='block';btn.style.display='none';});
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('/molham-altarbawi/sw.js',{scope:'/molham-altarbawi/'}).catch(function(){});
   }
 })();
-
 </script>
 <script>
 /* v19: about definition achievements live numbers */
@@ -4709,6 +4772,124 @@ sec.appendChild(c);})();
  var origAdd=window.addStudent;
  window.addStudent=function(){if(state.students.length>=18){if(typeof toast==="function")toast("أبطال الملهم ١٨ طالبًا فقط 🌟");return;}return origAdd&&origAdd();};
 })();
+</script>
+<script>
+/* English review: first exam-practice slides, interactive */
+var ER_Q=[{"type": "mcq", "sec": "Vocabulary — Match the items", "q": "satellite", "options": ["Because the theater is on the right.", "Because I’m lost.", "We can see it in the sky at night.", "It is tall and long. It flies up into space very fast.", "This person travels and works in space.", "This machine in space sends pictures and signals to Earth.", "A person who helps sick people."], "answer": 5, "ar": "قمر صناعي", "optionsAr": ["لأن المسرح على اليمين.", "لأني تائه.", "نستطيع رؤيته في السماء ليلًا.", "إنه طويل، ويطير إلى الفضاء بسرعة كبيرة.", "هذا الشخص يسافر ويعمل في الفضاء.", "هذه الآلة في الفضاء ترسل الصور والإشارات إلى الأرض.", "شخص يساعد المرضى."], "why": "satellite = قمر صناعي؛ آلة في الفضاء ترسل الصور والإشارات إلى الأرض.", "img": "review-space.png", "speak": "satellite. Because the theater is on the right.. Because I’m lost.. We can see it in the sky at night.. It is tall and long. It flies up into space very fast.. This person travels and works in space.. This machine in space sends pictures and signals to Earth.. A person who helps sick people.", "passage": false}, {"type": "mcq", "sec": "Vocabulary — Match the items", "q": "astronaut", "options": ["Because the theater is on the right.", "Because I’m lost.", "We can see it in the sky at night.", "It is tall and long. It flies up into space very fast.", "This person travels and works in space.", "This machine in space sends pictures and signals to Earth.", "A person who helps sick people."], "answer": 4, "ar": "رائد فضاء", "optionsAr": ["لأن المسرح على اليمين.", "لأني تائه.", "نستطيع رؤيته في السماء ليلًا.", "إنه طويل، ويطير إلى الفضاء بسرعة كبيرة.", "هذا الشخص يسافر ويعمل في الفضاء.", "هذه الآلة في الفضاء ترسل الصور والإشارات إلى الأرض.", "شخص يساعد المرضى."], "why": "astronaut = رائد فضاء؛ شخص يسافر ويعمل في الفضاء.", "img": "review-space.png", "speak": "astronaut. Because the theater is on the right.. Because I’m lost.. We can see it in the sky at night.. It is tall and long. It flies up into space very fast.. This person travels and works in space.. This machine in space sends pictures and signals to Earth.. A person who helps sick people.", "passage": false}, {"type": "mcq", "sec": "Vocabulary — Match the items", "q": "rocket", "options": ["Because the theater is on the right.", "Because I’m lost.", "We can see it in the sky at night.", "It is tall and long. It flies up into space very fast.", "This person travels and works in space.", "This machine in space sends pictures and signals to Earth.", "A person who helps sick people."], "answer": 3, "ar": "صاروخ", "optionsAr": ["لأن المسرح على اليمين.", "لأني تائه.", "نستطيع رؤيته في السماء ليلًا.", "إنه طويل، ويطير إلى الفضاء بسرعة كبيرة.", "هذا الشخص يسافر ويعمل في الفضاء.", "هذه الآلة في الفضاء ترسل الصور والإشارات إلى الأرض.", "شخص يساعد المرضى."], "why": "rocket = صاروخ؛ طويل ويطير إلى الفضاء بسرعة كبيرة.", "img": "review-space.png", "speak": "rocket. Because the theater is on the right.. Because I’m lost.. We can see it in the sky at night.. It is tall and long. It flies up into space very fast.. This person travels and works in space.. This machine in space sends pictures and signals to Earth.. A person who helps sick people.", "passage": false}, {"type": "mcq", "sec": "Vocabulary — Match the items", "q": "the moon", "options": ["Because the theater is on the right.", "Because I’m lost.", "We can see it in the sky at night.", "It is tall and long. It flies up into space very fast.", "This person travels and works in space.", "This machine in space sends pictures and signals to Earth.", "A person who helps sick people."], "answer": 2, "ar": "القمر", "optionsAr": ["لأن المسرح على اليمين.", "لأني تائه.", "نستطيع رؤيته في السماء ليلًا.", "إنه طويل، ويطير إلى الفضاء بسرعة كبيرة.", "هذا الشخص يسافر ويعمل في الفضاء.", "هذه الآلة في الفضاء ترسل الصور والإشارات إلى الأرض.", "شخص يساعد المرضى."], "why": "the moon = القمر؛ نراه في السماء ليلًا.", "img": "review-space.png", "speak": "the moon. Because the theater is on the right.. Because I’m lost.. We can see it in the sky at night.. It is tall and long. It flies up into space very fast.. This person travels and works in space.. This machine in space sends pictures and signals to Earth.. A person who helps sick people.", "passage": false}, {"type": "mcq", "sec": "Vocabulary — Match the items", "q": "Why are you reading a map?", "options": ["Because the theater is on the right.", "Because I’m lost.", "We can see it in the sky at night.", "It is tall and long. It flies up into space very fast.", "This person travels and works in space.", "This machine in space sends pictures and signals to Earth.", "A person who helps sick people."], "answer": 1, "ar": "لماذا تقرأ خريطة؟", "optionsAr": ["لأن المسرح على اليمين.", "لأني تائه.", "نستطيع رؤيته في السماء ليلًا.", "إنه طويل، ويطير إلى الفضاء بسرعة كبيرة.", "هذا الشخص يسافر ويعمل في الفضاء.", "هذه الآلة في الفضاء ترسل الصور والإشارات إلى الأرض.", "شخص يساعد المرضى."], "why": "الإجابة: Because I’m lost = لأني تائه، لذلك أقرأ الخريطة.", "img": "review-space.png", "speak": "Why are you reading a map?. Because the theater is on the right.. Because I’m lost.. We can see it in the sky at night.. It is tall and long. It flies up into space very fast.. This person travels and works in space.. This machine in space sends pictures and signals to Earth.. A person who helps sick people.", "passage": false}, {"type": "mcq", "sec": "Vocabulary — Match the items", "q": "Why are we turning right?", "options": ["Because the theater is on the right.", "Because I’m lost.", "We can see it in the sky at night.", "It is tall and long. It flies up into space very fast.", "This person travels and works in space.", "This machine in space sends pictures and signals to Earth.", "A person who helps sick people."], "answer": 0, "ar": "لماذا ننعطف إلى اليمين؟", "optionsAr": ["لأن المسرح على اليمين.", "لأني تائه.", "نستطيع رؤيته في السماء ليلًا.", "إنه طويل، ويطير إلى الفضاء بسرعة كبيرة.", "هذا الشخص يسافر ويعمل في الفضاء.", "هذه الآلة في الفضاء ترسل الصور والإشارات إلى الأرض.", "شخص يساعد المرضى."], "why": "الإجابة: Because the theater is on the right = لأن المسرح على اليمين.", "img": "review-space.png", "speak": "Why are we turning right?. Because the theater is on the right.. Because I’m lost.. We can see it in the sky at night.. It is tall and long. It flies up into space very fast.. This person travels and works in space.. This machine in space sends pictures and signals to Earth.. A person who helps sick people.", "passage": false}, {"type": "mcq", "sec": "Grammar — Choose the correct answer", "q": "Yesterday, I ___ my homework.", "options": ["did", "do", "doing", "done"], "answer": 0, "ar": "بالأمس، أنا ___ واجبي.", "optionsAr": ["فعلت / أديت", "أفعل", "أفعل الآن", "تم فعله"], "why": "Yesterday تدل على الماضي، لذلك نستخدم did.", "img": "review-book.png", "speak": "Yesterday, I blank my homework.. Options: did, do, doing, done", "passage": false}, {"type": "mcq", "sec": "Grammar — Choose the correct answer", "q": "___ milk is in the bottle?", "options": ["How many", "How much", "How often", "how"], "answer": 1, "ar": "___ من الحليب يوجد في الزجاجة؟", "optionsAr": ["كم عدد", "كم كمية", "كم مرة", "كيف"], "why": "milk لا يُعدّ، لذلك نسأل عن الكمية بـ How much.", "img": "review-book.png", "speak": "blank milk is in the bottle?. Options: How many, How much, How often, how", "passage": false}, {"type": "mcq", "sec": "Grammar — Choose the correct answer", "q": "My dad ___ a new car last week.", "options": ["buy", "is buying", "bought", "are buying"], "answer": 2, "ar": "والدي ___ سيارة جديدة الأسبوع الماضي.", "optionsAr": ["يشتري", "يشتري الآن", "اشترى", "يشترون الآن"], "why": "last week تدل على الماضي، وماضي buy هو bought.", "img": "review-book.png", "speak": "My dad blank a new car last week.. Options: buy, is buying, bought, are buying", "passage": false}, {"type": "mcq", "sec": "Grammar — Choose the correct answer", "q": "Do you have ___ water?", "options": ["where", "no", "some", "any"], "answer": 3, "ar": "هل لديك ___ ماء؟", "optionsAr": ["أين", "لا / لا يوجد", "بعض", "أيّ"], "why": "في السؤال نستخدم any مع water: Do you have any water?", "img": "review-book.png", "speak": "Do you have blank water?. Options: where, no, some, any", "passage": false}, {"type": "mcq", "sec": "Grammar — Choose the correct answer", "q": "She ___ to school every day.", "options": ["goes", "go", "going", "went"], "answer": 0, "ar": "هي ___ إلى المدرسة كل يوم.", "optionsAr": ["تذهب", "أذهب / يذهبون", "ذاهبة الآن", "ذهبت"], "why": "every day عادة متكررة، ومع She نضيف es: goes.", "img": "review-book.png", "speak": "She blank to school every day.. Options: goes, go, going, went", "passage": false}, {"type": "mcq", "sec": "Grammar — Choose the correct answer", "q": "They ___ football now.", "options": ["plays", "are playing", "played", "run"], "answer": 1, "ar": "هم ___ كرة القدم الآن.", "optionsAr": ["يلعب", "يلعبون الآن", "لعبوا", "يجري / يجرون"], "why": "now تدل على الحاضر المستمر: are playing.", "img": "review-book.png", "speak": "They blank football now.. Options: plays, are playing, played, run", "passage": false}, {"type": "mcq", "sec": "Reading — True or false", "q": "The class went to the city zoo today.", "options": ["True", "False"], "answer": 0, "ar": "ذهب الفصل إلى حديقة حيوان المدينة اليوم.", "optionsAr": ["صح", "خطأ"], "why": "في القطعة: We went to the city zoo with our class، إذن True.", "img": "review-zoo.jpg", "speak": "Today was amazing! We went to the city zoo with our class. I saw lions, elephants, giraffes, and even a red panda! My favorite part was watching the monkeys swing from tree to tree. We ate lunch near the peacock garden and took lots of pictures. I want to visit again with my family. What a fun day! The class went to the city zoo today. True or false?", "passage": true}, {"type": "mcq", "sec": "Reading — True or false", "q": "The writer didn’t take any pictures at the zoo.", "options": ["True", "False"], "answer": 1, "ar": "لم يلتقط الكاتب أي صور في حديقة الحيوان.", "optionsAr": ["صح", "خطأ"], "why": "في القطعة: took lots of pictures = التقط صورًا كثيرة، إذن False.", "img": "review-zoo.jpg", "speak": "The writer didn’t take any pictures at the zoo. True or false?", "passage": true}, {"type": "mcq", "sec": "Reading — Choose the correct answer", "q": "The writer saw lions, elephants, and giraffes at ___.", "options": ["the zoo", "home", "hospital", "his room"], "answer": 0, "ar": "رأى الكاتب الأسود والفيلة والزرافات في ___.", "optionsAr": ["حديقة الحيوان", "البيت", "المستشفى", "غرفته"], "why": "الحيوانات كانت في the zoo = حديقة الحيوان.", "img": "review-zoo.jpg", "speak": "The writer saw lions, elephants, and giraffes at blank. Options: the zoo, home, hospital, his room.", "passage": true}, {"type": "mcq", "sec": "Reading — Choose the correct answer", "q": "The writer wants to visit the zoo again with ___.", "options": ["teacher", "the family", "firemen", "police officer"], "answer": 1, "ar": "يريد الكاتب زيارة حديقة الحيوان مرة أخرى مع ___.", "optionsAr": ["المعلم", "العائلة", "رجال الإطفاء", "ضابط الشرطة"], "why": "في القطعة: I want to visit again with my family.", "img": "review-zoo.jpg", "speak": "The writer wants to visit the zoo again with blank. Options: teacher, the family, firemen, police officer.", "passage": true}, {"type": "open", "sec": "Reading — Answer from the passage", "q": "Name three animals the writer saw.", "ar": "اذكر ثلاثة حيوانات رآها الكاتب.", "why": "إجابة نموذجية: Lions, elephants, and giraffes. ويمكن أيضًا ذكر red panda أو monkeys أو peacock.", "img": "review-zoo.jpg", "speak": "Today was amazing! We went to the city zoo with our class. I saw lions, elephants, giraffes, and even a red panda! My favorite part was watching the monkeys swing from tree to tree. We ate lunch near the peacock garden and took lots of pictures. I want to visit again with my family. What a fun day! Name three animals the writer saw.", "passage": true, "animals": ["lion", "elephant", "giraffe", "red panda", "monkey", "peacock"], "model": "Lions, elephants, and giraffes."}, {"type": "open", "sec": "Reading — Answer from the passage", "q": "I want to visit again with ___.", "ar": "أريد أن أزور مرة أخرى مع ___.", "why": "في القطعة: with my family = مع عائلتي.", "img": "review-zoo.jpg", "speak": "I want to visit again with blank.", "passage": true, "keywords": ["family"], "model": "My family."}, {"type": "write", "sec": "Orthography — Write the correct word under the picture", "q": "Write the correct word under the picture.", "ar": "اكتب الكلمة الصحيحة تحت الصورة. المعنى: اذهب مستقيمًا", "why": "الكلمة الصحيحة: go straight = اذهب مستقيمًا", "img": "review-go-straight.png", "speak": "go straight", "answerText": "go straight", "bank": ["go straight", "Jacket", "traffic lights", "Sneakers", "kick", "Win"], "bankAr": ["اذهب مستقيمًا", "جاكيت / سترة", "إشارات المرور", "حذاء رياضي", "يركل", "يفوز"]}, {"type": "write", "sec": "Orthography — Write the correct word under the picture", "q": "Write the correct word under the picture.", "ar": "اكتب الكلمة الصحيحة تحت الصورة. المعنى: جاكيت / سترة", "why": "الكلمة الصحيحة: Jacket = جاكيت / سترة", "img": "review-jacket.png", "speak": "Jacket", "answerText": "Jacket", "bank": ["go straight", "Jacket", "traffic lights", "Sneakers", "kick", "Win"], "bankAr": ["اذهب مستقيمًا", "جاكيت / سترة", "إشارات المرور", "حذاء رياضي", "يركل", "يفوز"]}, {"type": "write", "sec": "Orthography — Write the correct word under the picture", "q": "Write the correct word under the picture.", "ar": "اكتب الكلمة الصحيحة تحت الصورة. المعنى: إشارات المرور", "why": "الكلمة الصحيحة: traffic lights = إشارات المرور", "img": "review-traffic-lights.png", "speak": "traffic lights", "answerText": "traffic lights", "bank": ["go straight", "Jacket", "traffic lights", "Sneakers", "kick", "Win"], "bankAr": ["اذهب مستقيمًا", "جاكيت / سترة", "إشارات المرور", "حذاء رياضي", "يركل", "يفوز"]}, {"type": "write", "sec": "Orthography — Write the correct word under the picture", "q": "Write the correct word under the picture.", "ar": "اكتب الكلمة الصحيحة تحت الصورة. المعنى: حذاء رياضي", "why": "الكلمة الصحيحة: Sneakers = حذاء رياضي", "img": "review-sneakers.png", "speak": "Sneakers", "answerText": "Sneakers", "bank": ["go straight", "Jacket", "traffic lights", "Sneakers", "kick", "Win"], "bankAr": ["اذهب مستقيمًا", "جاكيت / سترة", "إشارات المرور", "حذاء رياضي", "يركل", "يفوز"]}, {"type": "write", "sec": "Orthography — Write the correct word under the picture", "q": "Write the correct word under the picture.", "ar": "اكتب الكلمة الصحيحة تحت الصورة. المعنى: يركل", "why": "الكلمة الصحيحة: kick = يركل", "img": "review-kick.png", "speak": "kick", "answerText": "kick", "bank": ["go straight", "Jacket", "traffic lights", "Sneakers", "kick", "Win"], "bankAr": ["اذهب مستقيمًا", "جاكيت / سترة", "إشارات المرور", "حذاء رياضي", "يركل", "يفوز"]}, {"type": "composition", "sec": "Guided composition", "q": "Write a short paragraph about your favorite place.", "ar": "اكتب فقرة قصيرة عن مكانك المفضل، واستخدم العبارات المساعدة.", "why": "فقرة نموذجية: My favorite place is the zoo. I went to the zoo with my family last weekend. It is my favorite place because I like animals. We ate lunch and we took pictures of the animals. It was fun and I felt very happy.", "img": "review-pencil.png", "speak": "Write a short paragraph about your favorite place. went to. my favorite. we ate. we took pictures. it was fun.", "guide": ["went to", "my favorite", "we ate", "we took pictures", "it was fun"], "guideAr": ["ذهبت إلى", "المفضل لديّ", "أكلنا", "التقطنا صورًا", "كان ممتعًا"]}];
+var ER_PASSAGE="Today was amazing! We went to the city zoo with our class. I saw lions, elephants, giraffes, and even a red panda! My favorite part was watching the monkeys swing from tree to tree. We ate lunch near the peacock garden and took lots of pictures. I want to visit again with my family. What a fun day!";
+var ER_PASSAGE_AR="كان اليوم رائعًا! ذهبنا إلى حديقة حيوان المدينة مع فصلنا. رأيت أسودًا وفيلة وزرافات وحتى باندا حمراء! وكان الجزء المفضل لديّ مشاهدة القرود وهي تتأرجح من شجرة إلى أخرى. تناولنا الغداء قرب حديقة الطاووس والتقطنا صورًا كثيرة. أريد أن أزورها مرة أخرى مع عائلتي. يا له من يوم ممتع!";
+var erI=0,erScore=0,erAnswered=false,erWrong=[],erShowAr=false;
+function erEsc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function erSpeak(text){
+  try{
+    if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)throw new Error("no tts");
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=0.82;u.pitch=1;
+    var vs=speechSynthesis.getVoices?speechSynthesis.getVoices():[];
+    for(var i=0;i<vs.length;i++){if(/^en[-_]/i.test(vs[i].lang)){u.voice=vs[i];break;}}
+    speechSynthesis.speak(u);
+  }catch(e){if(typeof toast==="function")toast("🔊 النطق غير متاح في هذا المتصفح — جرّب كروم");}
+}
+function erHome(){
+  erI=0;erScore=0;erAnswered=false;erWrong=[];erShowAr=false;
+  var best="";try{best=localStorage.getItem("molhamEnglishReviewBest")||"";}catch(e){}
+  document.getElementById("erApp").innerHTML=
+  '<div class="card er-hero"><img src="review-zoo.jpg" alt="مراجعة اللغة الإنجليزية">'+
+  '<h3>جاهز يا بطل؟ 💪</h3><p>٢٤ سؤالًا في خمسة أجزاء، سؤالًا بعد سؤال مثل الاختبار، مع صورة ونطق ومعنى بالعربي عند الحاجة وتصحيح فوري.</p>'+
+  (best?'<p><b>أفضل نتيجة لك: '+erEsc(best)+' / ٢٤ ⭐</b></p>':'')+
+  '<div class="er-parts"><div>🔤 Vocabulary<br>٦ أسئلة</div><div>✏️ Grammar<br>٦ أسئلة</div><div>🦁 Reading<br>٦ أسئلة</div><div>🖼️ Orthography<br>٥ أسئلة</div><div>📝 Writing<br>سؤال واحد</div></div>'+
+  '<button class="btn gold block" onclick="erStart()">ابدأ المراجعة ▶️</button></div>';
+}
+function erStart(){erI=0;erScore=0;erWrong=[];erRender();}
+function erRender(){
+  if(erI>=ER_Q.length){erResult();return;}
+  erAnswered=false;erShowAr=false;
+  var q=ER_Q[erI],pct=Math.round(erI/ER_Q.length*100);
+  var h='<div class="card"><div class="er-progress"><i style="width:'+pct+'%"></i></div>'+
+  '<div class="er-meta"><span>السؤال '+(erI+1)+' من '+ER_Q.length+'</span><span>النتيجة: '+erScore+' ⭐</span></div>'+
+  '<div class="er-sec">'+erEsc(q.sec)+'</div>';
+  if(q.img)h+='<img class="er-img" src="'+q.img+'" alt="صورة السؤال">';
+  if(q.passage)h+='<div class="er-passage"><b>A Visit to the Zoo</b><br>'+erEsc(ER_PASSAGE)+'</div>';
+  h+='<div class="er-q">'+erEsc(q.q)+'</div>'+
+  '<div class="er-tools"><button class="btn soft" onclick="erSpeak(ER_Q[erI].speak)">🔊 اسمع النطق</button>'+
+  '<button class="btn soft" onclick="erToggleAr()">🇸🇦 المعنى بالعربي</button></div>'+
+  '<div class="er-meaning" id="erMeaning">'+erEsc(q.ar)+(q.passage?'<hr>'+erEsc(ER_PASSAGE_AR):'')+'</div>';
+  if(q.type==="mcq"){
+    h+='<div class="er-options" id="erOptions">'+q.options.map(function(o,i){
+      return '<button class="er-opt" onclick="erChoose('+i+')"><b>'+String.fromCharCode(65+i)+'.</b> '+erEsc(o)+'<small>'+erEsc(q.optionsAr[i]||"")+'</small></button>';
+    }).join("")+'</div>';
+  }else if(q.type==="open"){
+    h+='<label for="erText">اكتب إجابتك بالإنجليزية ✏️</label><input class="er-input" id="erText" type="text" autocomplete="off" placeholder="Write your answer here">'+
+    '<button class="btn gold block" id="erCheck" onclick="erCheckOpen()">صحّح إجابتي ✅</button>';
+  }else if(q.type==="write"){
+    h+='<div class="er-bank">'+q.bank.map(function(w,i){return '<button class="er-chip" onclick="erPickWord('+i+')">'+erEsc(w)+'</button>';}).join("")+'</div>'+
+    '<label for="erText">اكتب الكلمة الصحيحة تحت الصورة ✏️</label><input class="er-input" id="erText" type="text" autocomplete="off" placeholder="Write the word here">'+
+    '<button class="btn gold block" id="erCheck" onclick="erCheckWrite()">صحّح إجابتي ✅</button>';
+  }else if(q.type==="composition"){
+    h+='<div class="er-bank">'+q.guide.map(function(w,i){return '<button class="er-chip" onclick="erSpeak(ER_Q[erI].guide['+i+'])">🔊 '+erEsc(w)+'</button>';}).join("")+'</div>'+
+    '<label for="erText">اكتب فقرتك هنا ✏️</label><textarea class="er-input" id="erText" rows="7" placeholder="My favorite place is..."></textarea>'+
+    '<div class="hint" id="erWords">عدد الكلمات: ٠</div>'+
+    '<button class="btn gold block" id="erCheck" onclick="erCheckComposition()">صحّح فقرتي ✅</button>';
+  }
+  h+='<div class="er-feedback" id="erFeedback"></div>'+
+  '<button class="btn block" id="erNext" style="display:none" onclick="erNext()">'+(erI===ER_Q.length-1?'شوف النتيجة 🏆':'السؤال التالي ⬅')+'</button></div>';
+  document.getElementById("erApp").innerHTML=h;
+  var t=document.getElementById("erText");
+  if(t&&q.type==="composition"){t.addEventListener("input",function(){var n=t.value.trim()?t.value.trim().split(/\s+/).length:0;document.getElementById("erWords").textContent="عدد الكلمات: "+n;});}
+  if(t){t.addEventListener("keydown",function(e){if(e.key==="Enter"&&q.type!=="composition"){e.preventDefault();document.getElementById("erCheck").click();}});}
+}
+function erToggleAr(){
+  erShowAr=!erShowAr;
+  var m=document.getElementById("erMeaning");if(m)m.classList.toggle("show",erShowAr);
+  var card=document.querySelector("#erApp .card");if(card)card.classList.toggle("er-show-ar",erShowAr);
+}
+function erFinish(ok,extra){
+  if(erAnswered)return;erAnswered=true;
+  var q=ER_Q[erI];
+  if(ok)erScore++;else erWrong.push(q);
+  var f=document.getElementById("erFeedback");
+  f.className="er-feedback show "+(ok?"ok":"no");
+  f.innerHTML=(ok?"🎉 أحسنت يا بطل! إجابة صحيحة.":"💪 محاولة جميلة! راجع الإجابة الصحيحة.")+"<br>"+erEsc(q.why)+(extra?"<br>"+erEsc(extra):"");
+  document.getElementById("erNext").style.display="inline-flex";
+  var check=document.getElementById("erCheck");if(check)check.disabled=true;
+}
+function erChoose(i){
+  if(erAnswered)return;
+  var q=ER_Q[erI],opts=document.querySelectorAll(".er-opt");
+  opts.forEach(function(b,j){b.disabled=true;if(j===q.answer)b.classList.add("correct");if(j===i&&i!==q.answer)b.classList.add("wrong");});
+  erFinish(i===q.answer);
+}
+function erNorm(x){return String(x||"").toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
+function erCheckOpen(){
+  var q=ER_Q[erI],v=erNorm(document.getElementById("erText").value),ok=false;
+  if(q.animals){var found=q.animals.filter(function(a){return v.indexOf(a)>-1||v.indexOf(a+"s")>-1;});ok=found.length>=3;}
+  else if(q.keywords){ok=q.keywords.every(function(k){return v.indexOf(k)>-1;});}
+  erFinish(ok,"الإجابة النموذجية: "+q.model);
+}
+function erPickWord(i){var t=document.getElementById("erText");t.value=ER_Q[erI].bank[i];t.focus();}
+function erCheckWrite(){
+  var q=ER_Q[erI],v=erNorm(document.getElementById("erText").value);
+  erFinish(v===erNorm(q.answerText));
+}
+function erCheckComposition(){
+  var q=ER_Q[erI],raw=document.getElementById("erText").value,v=erNorm(raw);
+  var used=q.guide.filter(function(g){return v.indexOf(erNorm(g))>-1;});
+  var words=raw.trim()?raw.trim().split(/\s+/).length:0;
+  var ok=used.length>=4&&words>=25;
+  erFinish(ok,"استخدمت "+used.length+" من ٥ عبارات مساعدة، وكتبت "+words+" كلمة. الهدف: ٤ عبارات على الأقل و٢٥ كلمة على الأقل.");
+}
+function erNext(){erI++;erRender();window.scrollTo({top:0,behavior:"smooth"});}
+function erResult(){
+  var pct=Math.round(erScore/ER_Q.length*100),msg=pct>=90?"ممتاز! أنت جاهز للاختبار 🏆":pct>=75?"رائع! راجع الأخطاء وستكون جاهزًا 🌟":pct>=50?"أحسنت! تدرب مرة أخرى وستتحسن 💪":"بداية جميلة! راجع الشرح وحاول مرة أخرى 🌱";
+  try{var old=parseInt(localStorage.getItem("molhamEnglishReviewBest")||"0",10);if(erScore>old)localStorage.setItem("molhamEnglishReviewBest",String(erScore));}catch(e){}
+  var h='<div class="card er-result"><img class="er-img" src="review-pencil.png" alt="النتيجة"><div class="er-score">'+erScore+' / '+ER_Q.length+'</div><h3>'+pct+'٪ — '+msg+'</h3>';
+  if(erWrong.length){
+    h+='<h3>راجع هذه الأسئلة 📚</h3>'+erWrong.map(function(q){return '<div class="er-passage" style="margin:10px 0"><b>'+erEsc(q.q)+'</b><br><span dir="rtl" style="display:block;text-align:right">'+erEsc(q.why)+'</span></div>';}).join("");
+  }else h+='<p>كل الإجابات صحيحة! 🎉</p>';
+  h+='<button class="btn gold block" onclick="erStart()">العب المراجعة مرة أخرى 🔁</button><button class="btn soft block" onclick="go(\'home\')">رجوع للرئيسية 🏠</button></div>';
+  document.getElementById("erApp").innerHTML=h;
+}
+erHome();
 </script>
 </body>
 </html>
