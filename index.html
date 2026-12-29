@@ -5502,5 +5502,24 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
   if(typeof refreshAll==="function") refreshAll();
 })();
 </script>
+
+<script>
+/* v63: راكان فهد الثقفي ٣٧٠، تركي عبدالله الحربي ٣٦٨، عمر عبدالله الظفيري ٣٦٦ — الثلاثة الأوائل */
+(function(){
+  if(state.v63Top3) return;
+  var norm=function(x){ return String(x||"").trim().replace(/\s+/g," ").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه"); };
+  var SET={};
+  SET[norm("راكان فهد الثقفي")]=370;
+  SET[norm("تركي عبدالله الحربي")]=368;
+  SET[norm("عمر عبدالله الظفيري")]=366;
+  (state.students||[]).forEach(function(st){
+    var k=norm(st.name);
+    if(SET[k]!==undefined) st.points=SET[k];
+  });
+  state.v63Top3=true;
+  if(typeof save==="function") save();
+  if(typeof refreshAll==="function") refreshAll();
+})();
+</script>
 </body>
 </html>
