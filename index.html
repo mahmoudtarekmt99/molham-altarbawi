@@ -5487,5 +5487,20 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
   if(typeof refreshAll==="function") refreshAll();
 })();
 </script>
+
+<script>
+/* v62: سعد ناصر العرجاني ٣٥٠ نقطة */
+(function(){
+  if(state.v62PointsSaad) return;
+  var norm=function(x){ return String(x||"").trim().replace(/\s+/g," ").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه"); };
+  var target=norm("سعد ناصر العرجاني");
+  (state.students||[]).forEach(function(st){
+    if(norm(st.name)===target){ st.points=350; }
+  });
+  state.v62PointsSaad=true;
+  if(typeof save==="function") save();
+  if(typeof refreshAll==="function") refreshAll();
+})();
+</script>
 </body>
 </html>
