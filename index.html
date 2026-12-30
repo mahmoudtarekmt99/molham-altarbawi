@@ -5439,46 +5439,23 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
 </script>
 
 <style>
-/* v62: login gate + motivational notifications */
-#molhamLoginGate{position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#5b2a6e,#854b9a 55%,#b468a9);display:flex;align-items:center;justify-content:center;padding:18px;direction:rtl;font-family:inherit}
-#molhamLoginGate .box{background:#fff;border-radius:24px;max-width:430px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-#molhamLoginGate .logo{font-size:52px;line-height:1}
-#molhamLoginGate h2{color:#5b2a6e;margin:10px 0 4px;font-size:26px}
-#molhamLoginGate p{color:#555;margin:4px 0 16px;font-size:15px;line-height:1.7}
-#molhamLoginGate label{display:block;text-align:right;font-weight:800;color:#5b2a6e;margin:12px 2px 6px;font-size:15px}
-#molhamLoginGate input{width:100%;box-sizing:border-box;padding:14px 16px;border:2px solid #d9c2e3;border-radius:14px;font-size:17px;font-family:inherit;text-align:right;background:#fbf7fd}
-#molhamLoginGate input:focus{outline:none;border-color:#854b9a;background:#fff}
-#molhamLoginGate .enter{width:100%;margin-top:18px;padding:15px;border:none;border-radius:14px;background:linear-gradient(90deg,#854b9a,#b468a9);color:#fff;font-size:19px;font-weight:900;font-family:inherit;cursor:pointer}
-#molhamLoginGate .hint{font-size:13px;color:#888;margin-top:12px;line-height:1.8}
-#molhamLoginError{color:#c0392b;font-weight:800;min-height:22px;margin-top:10px;font-size:14px;line-height:1.7}
+/* v64: motivational notifications only (username/password gate removed) */
 #molhamBellWrap{position:fixed;top:12px;left:12px;z-index:99990;display:flex;gap:8px;direction:rtl}
 #molhamBellWrap button{border:none;cursor:pointer;font-family:inherit;font-weight:900;border-radius:999px;padding:10px 14px;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 #molhamBell{background:#854b9a;color:#fff;position:relative}
 #molhamBell .badge{position:absolute;top:-6px;inset-inline-end:-6px;background:#e74c3c;color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:12px;display:flex;align-items:center;justify-content:center;padding:0 5px}
-#molhamLogout{background:#fff;color:#5b2a6e}
 #molhamNotifPanel{position:fixed;top:62px;left:12px;z-index:99991;width:min(380px,calc(100vw - 24px));max-height:75vh;overflow:auto;background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:18px;direction:rtl;display:none}
 #molhamNotifPanel.open{display:block}
 #molhamNotifPanel h3{margin:0 0 12px;color:#5b2a6e;font-size:19px}
 #molhamNotifPanel .note{background:#f6eef9;border-inline-start:5px solid #854b9a;border-radius:12px;padding:12px 14px;margin-bottom:10px;line-height:1.8;font-size:15px;color:#333}
 #molhamNotifPanel .note b{color:#5b2a6e}
-#molhamNotifPanel textarea{width:100%;box-sizing:border-box;border:2px solid #d9c2e3;border-radius:12px;padding:11px;font-family:inherit;font-size:15px;min-height:70px}
 #molhamNotifPanel .send{width:100%;margin-top:8px;padding:12px;border:none;border-radius:12px;background:#854b9a;color:#fff;font-weight:900;font-family:inherit;font-size:16px;cursor:pointer}
-#molhamNotifPanel .small{font-size:12.5px;color:#888;line-height:1.7;margin-top:8px}
-#molhamNotifPanel .req{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14.5px}
-#molhamNotifPanel .req button{border:none;border-radius:9px;padding:7px 12px;font-family:inherit;font-weight:900;cursor:pointer}
-#molhamNotifPanel .ok{background:#27ae60;color:#fff}
-#molhamNotifPanel .no{background:#eee;color:#c0392b}
 #molhamToast{position:fixed;top:70px;right:12px;left:12px;max-width:520px;margin:auto;z-index:99992;background:linear-gradient(90deg,#5b2a6e,#964f99);color:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.35);direction:rtl;line-height:1.85;font-size:16px;display:none}
 #molhamToast.show{display:block}
 </style>
 <script>
-/* v63: username/password gate (student first + second name only + 123, teacher account) and motivational notifications.
-   Static-app gate: controls entry on the device; it is not server-side security. */
+/* v64: no username/password gate. App opens directly; motivational notifications remain. */
 (function(){
-  var STUDENTS=["أنس محمد","راكان فهد الثقفي","محمد مبارك القحطاني","عبد الرحمن فريج الدوسري","عبد الله سلطان المطيري","حمد بحيران العجمي","بدر عالي غزاي","فهد يزيد القحطاني","عمر عبدالله الظفيري","راكان فيحان العصيمي","بتال تركي الروقي","محمد مهدي آل سليمان","سعود عبد الله العجمي","يوسف سعيد المطيري","تركي عبدالله الحربي","قسورة حاتم الحربي","فهد متعب السبيعي","غيث حمزه الروقي"];
-  var TEACHER_NAMES=["محمود طارق","المعلم","teacher","أستاذ محمود","استاذ محمود"];
-  var STUDENT_PASS="123";
-  var TEACHER_PASS="itqan2026";
   var MOTIVATION=[
     "🌟 يا بطل، الاختبار فرصة توري فيها تعبك. راجع بهدوء، ونام بدري، وادخل واثق — إنت قدها!",
     "💪 كل سؤال تجاوبه خطوة لقدام. اقرأ السؤال مرتين، وابدأ بالسهل، وخليك هادي يا بطل.",
@@ -5488,16 +5465,6 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
     "📚 عشر دقائق مراجعة كل يوم تصنع فرق كبير. افتح «مراجعة اللغة الإنجليزية» وحل سؤال سؤال.",
     "🌈 إنت بطل من أبطال الملهم، وكل بطل له لحظة تألق. لحظتك في الاختبار جاية — استعد لها بابتسامة."
   ];
-  function norm(s){
-    return String(s||"")
-      .replace(/[ً-ٰٟ]/g,"").replace(/ـ/g,"")
-      .replace(/[إأآا]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
-      .replace(/عبد\s+الله/g,"عبدالله").replace(/عبد\s+الرحمن/g,"عبدالرحمن")
-      .replace(/\s+/g," ").trim().toLowerCase();
-  }
-  function digits(s){
-    return String(s||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).trim();
-  }
   function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
   function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
   function todayKey(){ var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
@@ -5505,34 +5472,11 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
     var d=new Date(); var n=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
     return MOTIVATION[n%MOTIVATION.length];
   }
-  function approvedUsers(){ return lsGet("molhamApprovedUsers",[]); }
-  function usernameOf(fullName){
-    return String(fullName||"").trim().split(/\s+/).slice(0,2).join(" ");
-  }
-  function findStudent(name){
-    var n=norm(name);
-    for(var i=0;i<STUDENTS.length;i++){ if(norm(usernameOf(STUDENTS[i]))===n) return STUDENTS[i]; }
-    var ap=approvedUsers();
-    for(var j=0;j<ap.length;j++){ if(norm(usernameOf(ap[j]))===n) return ap[j]; }
-    return null;
-  }
-  function isTeacher(name){
-    var n=norm(name);
-    for(var i=0;i<TEACHER_NAMES.length;i++){ if(norm(TEACHER_NAMES[i])===n) return true; }
-    return false;
-  }
-  function currentUser(){
-    try{
-      var u=localStorage.getItem("molhamAuthUser");
-      var r=localStorage.getItem("molhamAuthRole");
-      return u?{name:u,role:r||"student"}:null;
-    }catch(e){ return null; }
-  }
-  function notificationsFor(user){
+  function notifications(){
     var list=[
       {id:"mot-"+todayKey(),title:"🔔 رسالة تحفيزية لليوم",body:dailyMotivation()},
       {id:"exam-review",title:"📝 استعد للاختبار",body:"افتح «مراجعة اللغة الإنجليزية» في التطبيق: ٢٤ سؤالًا بالصور والنطق والمعنى بالعربي وتصحيح فوري. حلها مرة، ولو غلطت عيدها لحد ما تجيب الدرجة الكاملة."},
-      {id:"welcome-"+norm(user.name),title:"🏆 أهلًا بك في الملهم التربوي",body:"أهلًا يا "+user.name+"، مبسوطين بوجودك معانا. تابع نقاطك وشهاداتك، والمبادرة مستمرة بيك يا بطل."}
+      {id:"welcome",title:"🏆 أهلًا بك في الملهم التربوي",body:"أهلًا يا بطل، مبسوطين بوجودك معانا. تابع نقاطك وشهاداتك، والمبادرة مستمرة بيك يا بطل."}
     ];
     var custom=lsGet("molhamCustomNotifications",[]);
     custom.slice().reverse().forEach(function(c){
@@ -5540,9 +5484,9 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
     });
     return list;
   }
-  function unreadCount(user){
+  function unreadCount(){
     var seen=lsGet("molhamSeenNotifications",[]);
-    return notificationsFor(user).filter(function(n){ return seen.indexOf(n.id)===-1; }).length;
+    return notifications().filter(function(n){ return seen.indexOf(n.id)===-1; }).length;
   }
   function showToast(html){
     var t=document.getElementById("molhamToast");
@@ -5557,51 +5501,34 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
       }
     }catch(e){}
   }
-  function buildChrome(user){
+  function init(){
+    /* clear any saved login from the cancelled gate */
+    try{
+      localStorage.removeItem("molhamAuthUser");
+      localStorage.removeItem("molhamAuthRole");
+      localStorage.removeItem("molhamAccessRequests");
+      localStorage.removeItem("molhamApprovedUsers");
+    }catch(e){}
     if(document.getElementById("molhamBellWrap")) return;
     var wrap=document.createElement("div"); wrap.id="molhamBellWrap";
     var bell=document.createElement("button"); bell.id="molhamBell"; bell.type="button";
     bell.setAttribute("aria-label","الإشعارات");
     function paintBell(){
-      var c=unreadCount(user);
+      var c=unreadCount();
       bell.innerHTML="🔔 الإشعارات"+(c?'<span class="badge">'+c+"</span>":"");
     }
     paintBell();
-    var out=document.createElement("button"); out.id="molhamLogout"; out.type="button";
-    out.textContent="🚪 خروج ("+user.name.split(" ")[0]+")";
-    out.addEventListener("click",function(){
-      try{
-        localStorage.removeItem("molhamAuthUser");
-        localStorage.removeItem("molhamAuthRole");
-        sessionStorage.removeItem("molhamTeacherUnlocked");
-      }catch(e){}
-      location.reload();
-    });
-    wrap.appendChild(bell); wrap.appendChild(out);
+    wrap.appendChild(bell);
     document.body.appendChild(wrap);
-
     var panel=document.createElement("div"); panel.id="molhamNotifPanel";
     document.body.appendChild(panel);
     function renderPanel(){
-      var notes=notificationsFor(user);
-      var html="<h3>🔔 إشعاراتك يا "+user.name.split(" ")[0]+"</h3>";
-      notes.forEach(function(n){
+      var html="<h3>🔔 إشعاراتك يا بطل</h3>";
+      notifications().forEach(function(n){
         html+='<div class="note"><b>'+n.title+"</b><br>"+n.body+"</div>";
       });
       if("Notification" in window && Notification.permission==="default"){
         html+='<button class="send" id="molhamEnableNotif" type="button">تفعيل إشعارات الجهاز 🔔</button>';
-      }
-      if(user.role==="teacher"){
-        var reqs=lsGet("molhamAccessRequests",[]);
-        html+="<h3 style='margin-top:16px'>🙋 طلبات دخول جديدة</h3>";
-        if(!reqs.length) html+='<div class="note">لا توجد طلبات دخول على هذا الجهاز حتى الآن.</div>';
-        reqs.forEach(function(r,i){
-          html+='<div class="req"><span>👤 '+r.name+"<br><small>"+r.when+'</small></span><span><button class="ok" data-approve="'+i+'" type="button">قبول ✅</button> <button class="no" data-reject="'+i+'" type="button">رفض</button></span></div>';
-        });
-        html+="<h3 style='margin-top:16px'>📣 إرسال إشعار تحفيزي</h3>"+
-          '<textarea id="molhamCustomText" placeholder="اكتب رسالتك للأبطال… مثال: بالتوفيق في اختبار بكرة يا أبطال 💪"></textarea>'+
-          '<button class="send" id="molhamSendNotif" type="button">إرسال الإشعار 📣</button>'+
-          '<div class="small">ملحوظة: الإشعار يظهر داخل التطبيق على هذا الجهاز. الإشعارات الفورية لأجهزة الطلاب وهي مقفولة تحتاج خادم إشعارات (Push) — الرسائل التحفيزية اليومية الجاهزة تظهر لكل طالب عند دخوله.</div>';
       }
       panel.innerHTML=html;
       var en=document.getElementById("molhamEnableNotif");
@@ -5611,42 +5538,13 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
           renderPanel();
         });
       });
-      var send=document.getElementById("molhamSendNotif");
-      if(send) send.addEventListener("click",function(){
-        var txt=document.getElementById("molhamCustomText").value.trim();
-        if(!txt) return;
-        var custom=lsGet("molhamCustomNotifications",[]);
-        custom.push({id:"custom-"+Date.now(),text:txt});
-        lsSet("molhamCustomNotifications",custom);
-        showToast("📣 <b>تم إرسال الإشعار:</b><br>"+txt);
-        deviceNotify("📣 رسالة من أستاذ محمود",txt);
-        renderPanel(); paintBell();
-      });
-      panel.querySelectorAll("[data-approve]").forEach(function(b){
-        b.addEventListener("click",function(){
-          var reqs=lsGet("molhamAccessRequests",[]);
-          var r=reqs.splice(Number(b.getAttribute("data-approve")),1)[0];
-          lsSet("molhamAccessRequests",reqs);
-          if(r){ var ap=approvedUsers(); if(ap.indexOf(r.name)===-1){ ap.push(r.name); lsSet("molhamApprovedUsers",ap); } }
-          showToast("✅ تم قبول دخول: <b>"+(r?r.name:"")+"</b> — يقدر يدخل باسمه الأول والثاني فقط وكلمة المرور 123.");
-          renderPanel();
-        });
-      });
-      panel.querySelectorAll("[data-reject]").forEach(function(b){
-        b.addEventListener("click",function(){
-          var reqs=lsGet("molhamAccessRequests",[]);
-          reqs.splice(Number(b.getAttribute("data-reject")),1);
-          lsSet("molhamAccessRequests",reqs);
-          renderPanel();
-        });
-      });
     }
     bell.addEventListener("click",function(){
       var open=panel.classList.toggle("open");
       if(open){
         renderPanel();
         var seen=lsGet("molhamSeenNotifications",[]);
-        notificationsFor(user).forEach(function(n){ if(seen.indexOf(n.id)===-1) seen.push(n.id); });
+        notifications().forEach(function(n){ if(seen.indexOf(n.id)===-1) seen.push(n.id); });
         lsSet("molhamSeenNotifications",seen);
         setTimeout(paintBell,400);
       }
@@ -5656,94 +5554,11 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
         panel.classList.remove("open");
       }
     });
-  }
-  function enterApp(user,justLoggedIn){
-    var gate=document.getElementById("molhamLoginGate");
-    if(gate) gate.remove();
-    document.documentElement.style.overflow="";
-    document.body.style.overflow="";
-    if(user.role==="teacher"){
-      try{ sessionStorage.setItem("molhamTeacherUnlocked","1"); }catch(e){}
-      document.body.classList.add("teacher-mode");
-      var lb=document.getElementById("teacherLockBtn");
-      if(lb) lb.textContent="🔓 خروج المعلم";
+    var greeted=lsGet("molhamGreetedDay","");
+    if(greeted!==todayKey()){
+      lsSet("molhamGreetedDay",todayKey());
+      showToast("🌟 <b>أهلًا يا بطل!</b><br>"+dailyMotivation()+"<br>🔔 اضغط زر الإشعارات فوق عشان تشوف رسائلك.");
     }
-    buildChrome(user);
-    if(justLoggedIn){
-      var first=user.name.split(" ")[0];
-      showToast("🌟 <b>أهلًا يا "+first+"!</b><br>"+dailyMotivation()+"<br>🔔 اضغط زر الإشعارات فوق عشان تشوف رسائلك.");
-      deviceNotify("🌟 أهلًا يا "+first,dailyMotivation());
-    }
-  }
-  function buildGate(){
-    document.documentElement.style.overflow="hidden";
-    var gate=document.createElement("div"); gate.id="molhamLoginGate";
-    var options=STUDENTS.map(function(s){ return '<option value="'+usernameOf(s)+'">'; }).join("");
-    gate.innerHTML='<div class="box">'+
-      '<div class="logo">🏆</div>'+
-      "<h2>الملهم التربوي</h2>"+
-      "<p>أكثر من مجرد مبادرة ✨<br>سجّل دخولك عشان تدخل التطبيق</p>"+
-      '<label for="molhamUser">👤 اسم المستخدم (الاسم الأول والثاني فقط)</label>'+
-      '<input id="molhamUser" list="molhamNames" autocomplete="username" placeholder="اكتب اسمك الأول والثاني فقط أو اختره من القائمة">'+
-      '<datalist id="molhamNames">'+options+"</datalist>"+
-      '<label for="molhamPass">🔑 كلمة المرور</label>'+
-      '<input id="molhamPass" type="password" autocomplete="current-password" placeholder="كلمة المرور">'+
-      '<button class="enter" id="molhamEnter" type="button">دخول 🚀</button>'+
-      '<div id="molhamLoginError"></div>'+
-      '<div class="hint">الطالب: اسم المستخدم هو الاسم الأول والثاني فقط، وكلمة المرور 123<br>المعلم: يدخل بحساب المعلم الخاص به</div>'+
-      "</div>";
-    document.body.appendChild(gate);
-    var userInput=document.getElementById("molhamUser");
-    var passInput=document.getElementById("molhamPass");
-    var err=document.getElementById("molhamLoginError");
-    function tryLogin(){
-      var name=userInput.value.trim();
-      var pass=digits(passInput.value);
-      err.textContent="";
-      if(!name || !pass){ err.textContent="اكتب اسم المستخدم وكلمة المرور يا بطل."; return; }
-      if(isTeacher(name)){
-        if(passInput.value.trim().toLowerCase()===TEACHER_PASS){
-          try{
-            localStorage.setItem("molhamAuthUser","أستاذ محمود طارق");
-            localStorage.setItem("molhamAuthRole","teacher");
-          }catch(e){}
-          enterApp({name:"أستاذ محمود طارق",role:"teacher"},true);
-        }else{
-          err.textContent="كلمة مرور المعلم غير صحيحة.";
-        }
-        return;
-      }
-      var student=findStudent(name);
-      if(student){
-        if(pass===STUDENT_PASS){
-          try{
-            localStorage.setItem("molhamAuthUser",student);
-            localStorage.setItem("molhamAuthRole","student");
-          }catch(e){}
-          enterApp({name:student,role:"student"},true);
-        }else{
-          err.textContent="كلمة المرور غير صحيحة يا بطل، جرّب تاني.";
-        }
-        return;
-      }
-      var reqs=lsGet("molhamAccessRequests",[]);
-      var exists=reqs.some(function(r){ return norm(r.name)===norm(name); });
-      if(!exists){
-        reqs.push({name:name,when:new Date().toLocaleString("ar-EG")});
-        lsSet("molhamAccessRequests",reqs);
-      }
-      err.textContent="👋 أهلًا "+name+"، اسمك مش مسجل عندنا. بعتنا طلب دخول لأستاذ محمود، وبعد ما يقبلك تقدر تدخل باسمك الأول والثاني فقط وكلمة المرور 123.";
-    }
-    document.getElementById("molhamEnter").addEventListener("click",tryLogin);
-    [userInput,passInput].forEach(function(inp){
-      inp.addEventListener("keydown",function(e){ if(e.key==="Enter") tryLogin(); });
-    });
-    setTimeout(function(){ userInput.focus(); },300);
-  }
-  function init(){
-    var user=currentUser();
-    if(user) enterApp(user,false);
-    else buildGate();
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init);
   else init();
