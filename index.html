@@ -5472,7 +5472,7 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
 #molhamToast.show{display:block}
 </style>
 <script>
-/* v62: username/password gate (student name + 123, teacher account) and motivational notifications.
+/* v63: username/password gate (student first + second name only + 123, teacher account) and motivational notifications.
    Static-app gate: controls entry on the device; it is not server-side security. */
 (function(){
   var STUDENTS=["أنس محمد","راكان فهد الثقفي","محمد مبارك القحطاني","عبد الرحمن فريج الدوسري","عبد الله سلطان المطيري","حمد بحيران العجمي","بدر عالي غزاي","فهد يزيد القحطاني","عمر عبدالله الظفيري","راكان فيحان العصيمي","بتال تركي الروقي","محمد مهدي آل سليمان","سعود عبد الله العجمي","يوسف سعيد المطيري","تركي عبدالله الحربي","قسورة حاتم الحربي","فهد متعب السبيعي","غيث حمزه الروقي"];
@@ -5506,11 +5506,14 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
     return MOTIVATION[n%MOTIVATION.length];
   }
   function approvedUsers(){ return lsGet("molhamApprovedUsers",[]); }
+  function usernameOf(fullName){
+    return String(fullName||"").trim().split(/\s+/).slice(0,2).join(" ");
+  }
   function findStudent(name){
     var n=norm(name);
-    for(var i=0;i<STUDENTS.length;i++){ if(norm(STUDENTS[i])===n) return STUDENTS[i]; }
+    for(var i=0;i<STUDENTS.length;i++){ if(norm(usernameOf(STUDENTS[i]))===n) return STUDENTS[i]; }
     var ap=approvedUsers();
-    for(var j=0;j<ap.length;j++){ if(norm(ap[j])===n) return ap[j]; }
+    for(var j=0;j<ap.length;j++){ if(norm(usernameOf(ap[j]))===n) return ap[j]; }
     return null;
   }
   function isTeacher(name){
@@ -5625,7 +5628,7 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
           var r=reqs.splice(Number(b.getAttribute("data-approve")),1)[0];
           lsSet("molhamAccessRequests",reqs);
           if(r){ var ap=approvedUsers(); if(ap.indexOf(r.name)===-1){ ap.push(r.name); lsSet("molhamApprovedUsers",ap); } }
-          showToast("✅ تم قبول دخول: <b>"+(r?r.name:"")+"</b> — يقدر يدخل باسمه وكلمة المرور 123.");
+          showToast("✅ تم قبول دخول: <b>"+(r?r.name:"")+"</b> — يقدر يدخل باسمه الأول والثاني فقط وكلمة المرور 123.");
           renderPanel();
         });
       });
@@ -5675,19 +5678,19 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
   function buildGate(){
     document.documentElement.style.overflow="hidden";
     var gate=document.createElement("div"); gate.id="molhamLoginGate";
-    var options=STUDENTS.map(function(s){ return '<option value="'+s+'">'; }).join("");
+    var options=STUDENTS.map(function(s){ return '<option value="'+usernameOf(s)+'">'; }).join("");
     gate.innerHTML='<div class="box">'+
       '<div class="logo">🏆</div>'+
       "<h2>الملهم التربوي</h2>"+
       "<p>أكثر من مجرد مبادرة ✨<br>سجّل دخولك عشان تدخل التطبيق</p>"+
-      '<label for="molhamUser">👤 اسم المستخدم (اسم الطالب)</label>'+
-      '<input id="molhamUser" list="molhamNames" autocomplete="username" placeholder="اكتب اسمك أو اختره من القائمة">'+
+      '<label for="molhamUser">👤 اسم المستخدم (الاسم الأول والثاني فقط)</label>'+
+      '<input id="molhamUser" list="molhamNames" autocomplete="username" placeholder="اكتب اسمك الأول والثاني فقط أو اختره من القائمة">'+
       '<datalist id="molhamNames">'+options+"</datalist>"+
       '<label for="molhamPass">🔑 كلمة المرور</label>'+
       '<input id="molhamPass" type="password" autocomplete="current-password" placeholder="كلمة المرور">'+
       '<button class="enter" id="molhamEnter" type="button">دخول 🚀</button>'+
       '<div id="molhamLoginError"></div>'+
-      '<div class="hint">الطالب: اسم المستخدم هو اسمه، وكلمة المرور 123<br>المعلم: يدخل بحساب المعلم الخاص به</div>'+
+      '<div class="hint">الطالب: اسم المستخدم هو الاسم الأول والثاني فقط، وكلمة المرور 123<br>المعلم: يدخل بحساب المعلم الخاص به</div>'+
       "</div>";
     document.body.appendChild(gate);
     var userInput=document.getElementById("molhamUser");
@@ -5729,7 +5732,7 @@ body:not(.teacher-mode) button[onclick*="cycleSuggestion"]{display:none!importan
         reqs.push({name:name,when:new Date().toLocaleString("ar-EG")});
         lsSet("molhamAccessRequests",reqs);
       }
-      err.textContent="👋 أهلًا "+name+"، اسمك مش مسجل عندنا. بعتنا طلب دخول لأستاذ محمود، وبعد ما يقبلك تقدر تدخل باسمك وكلمة المرور 123.";
+      err.textContent="👋 أهلًا "+name+"، اسمك مش مسجل عندنا. بعتنا طلب دخول لأستاذ محمود، وبعد ما يقبلك تقدر تدخل باسمك الأول والثاني فقط وكلمة المرور 123.";
     }
     document.getElementById("molhamEnter").addEventListener("click",tryLogin);
     [userInput,passInput].forEach(function(inp){
